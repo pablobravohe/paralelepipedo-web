@@ -3,24 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paralelepípedo · Volumen 1</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1F3B'/%3E%3Cpolygon fill='%23F5B83D' points='32,8 54,20 32,31 10,20'/%3E%3Cpolygon fill='%238B88FF' points='9,25 29.5,36 29.5,57 9,45'/%3E%3Cpolygon fill='%23F2674A' points='34.5,36 56,23 55,45 34.5,57'/%3E%3C/svg%3E">
+<title>Paralelepípedo · Clases particulares</title>
+<link rel="icon" href="assets/logo/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cercano, juvenil y serio al momento de pagar.
-   IDEA: un cuaderno que se abre: tres planos (índigo, coral, ámbar) que se pliegan en volumen.
-   PICTURE: foto protagonista (marcador con dirección de arte) con los planos plegándose encima.
-   COLOUR y TYPE: dirección A «Tinta y sol»; Bricolage Grotesque titulares, Inter interfaz.
-   LAYOUT: portada con búsqueda primero, categorías como puertas, pruebas de confianza, recorrido conectado. */
-:root{color-scheme:light;--bg:#FFF9EF;--ink:#1B1F3B;--muted:#5B5F7A;--line:#8A8DA3;--soft:#EEEAE0;--card:#FFFFFF;--pri:#3A36D6;--pri-h:#2B27B0;--paes:#FFE1DA;--ref:#E4E2FF;--idi:#D4F3EE;--mus:#FFEFC2;--otr:#EEEAE0;--ok:#0B6B43;--ok-bg:#E1F5EA;--err:#B42318;--err-bg:#FDE8E6;--demo:#6B4E00;--demo-bg:#FFF4CC;--pd:#8A1C4A;--pd-bg:#FCE7F0;--coral:#C2412A;--r:16px;--hf:'Bricolage Grotesque','Inter',system-ui,sans-serif}
+   IDEA: cuatro diagonales de un paralelepípedo que se cruzan en el centro.
+   COLOUR y TYPE: negro #0B0B0C, blanco y naranjo #FF4500; Archivo (titulares) e Inter (interfaz).
+   LAYOUT: portada con titular gigante, buscador protagonista, selector «¿Qué necesitas?», tarjeta de reserva y cinta de materias. */
+:root{color-scheme:light;--bg:#FFFFFF;--ink:#0B0B0C;--muted:#52525B;--line:#8A8A93;--soft:#F2F2F3;--card:#FFFFFF;--pri:#0B0B0C;--pri-h:#26262A;--paes:#FF4500;--ref:#ECECEE;--idi:#ECECEE;--mus:#ECECEE;--otr:#ECECEE;--ok:#0B6B43;--ok-bg:#E1F5EA;--err:#991B1B;--err-bg:#FDE8E8;--demo:#5C4300;--demo-bg:#FFF4CC;--pd:#0B0B0C;--pd-bg:#E4E4E7;--coral:#9F1D1D;--orange:#FF4500;--r:16px;--hf:'Archivo','Inter',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--hf);line-height:1.08;margin:0 0 .4em;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
 h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px;font-weight:600}
 p{margin:0 0 1em;max-width:68ch}a{color:var(--pri);text-underline-offset:3px}a:hover{color:var(--pri-h)}
-:focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
 [tabindex="-1"]:focus{outline:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}.band{padding:clamp(32px,5vw,72px) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--pri);background:var(--pri);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
@@ -40,13 +39,14 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--pri);text-underline-offset:3px}a:h
 <style>.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;padding:12px 16px;border-radius:10px}.skip:focus{left:8px}</style><a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Saltar al contenido</a>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #E7E1D3}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
 .hd{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 22px var(--hf);min-height:44px}
-.logo svg{width:36px;height:36px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:900 22px var(--hf);letter-spacing:-.02em;min-height:44px}
+.logo svg{height:38px;width:auto;flex:none}
+.logo:hover{color:var(--ink)}
 nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
-nav.main a:hover,nav.main a[aria-current=page]{background:var(--ref);color:var(--ink)}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}
+nav.main a:hover,nav.main a[aria-current=page]{background:var(--soft);color:var(--ink);text-decoration:underline}
 @media(max-width:640px){.hd{gap:0;padding-bottom:4px}nav.main{margin:0 -12px;width:calc(100% + 24px);flex-wrap:nowrap;overflow-x:auto}nav.main a{flex:none;font-size:15px;padding:0 9px}nav.main .lg{display:none}}
 .sh{display:none}@media(max-width:640px){nav.main .sh{display:inline}}
 .proto{background:var(--ink);color:#fff;font-size:13px}.proto .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:40px;padding-block:4px}
@@ -59,7 +59,7 @@ nav.main a:hover,nav.main a[aria-current=page]{background:var(--ref);color:var(-
 </div></div>
 <header><div class="wrap hd">
   <a class="logo" href="#inicio" aria-label="Paralelepípedo, ir al inicio">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="#F5B83D" points="32,6 55,19 32,31 9,19"/><polygon fill="#3A36D6" points="8,23 30,35 30,60 8,47"/><polygon fill="#F2674A" points="35,35 59,20 58,45 35,60"/></svg>Paralelepípedo</a>
+    <svg viewBox="-5.2 -2.9 126.4 213.8" fill="none" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M71.3,67.6L79.8,25.1L68.1,22.8L58.7,69.5L47.9,-0.9L36.0,0.9L48.3,80.4L4.8,20.4L-4.8,27.5L50.8,104.4L-5.2,205.0L5.2,210.9L44.6,140.3L36.1,182.8L47.8,185.1L57.2,138.4L68.0,208.9L79.9,207.0L67.7,127.6L111.1,187.5L120.8,180.4L65.1,103.5L121.2,2.9L110.7,-2.9Z"/></svg>Paralelepípedo</a>
   <nav class="main" aria-label="Principal">
     <a href="#explorar">Explorar<span class="lg">&nbsp;clases</span></a><a href="#verificacion"><span class="lg">Cómo verificamos</span><span class="sh">Verificación</span></a><a href="#ayuda">Ayuda<span class="lg">&nbsp;y protección</span></a><a href="#portal-apoderado">Portales</a>
   </nav>
@@ -68,12 +68,12 @@ nav.main a:hover,nav.main a[aria-current=page]{background:var(--ref);color:var(-
 <main id="main" tabindex="-1"></main>
 
 <style>
-footer{background:var(--ink);color:#fff;padding:48px 0 24px;margin-top:0;overflow:hidden}.giant{font:800 clamp(48px,13vw,190px)/.85 var(--hf);letter-spacing:-.05em;margin:40px 0 0;color:#F5B83D;white-space:nowrap}footer a{color:#fff}
+footer{background:var(--ink);color:#fff;padding:48px 0 24px;margin-top:0;overflow:hidden;border-top:2px solid var(--ink)}.giant{font:900 clamp(34px,10vw,138px)/.9 var(--hf);letter-spacing:-.05em;margin:36px 0 0;color:var(--orange);white-space:nowrap}footer a{color:#fff}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
 footer ul{list-style:none;padding:0;margin:0}footer li a{display:inline-flex;min-height:44px;align-items:center}
 </style>
 <footer><div class="wrap fg">
-  <div><strong style="font:800 20px var(--hf)">Paralelepípedo</strong><p style="color:#D9DAE6;margin-top:8px">Clases particulares en Chile: PAES, reforzamiento, idiomas, música y más.</p></div>
+  <div><strong style="font:900 20px var(--hf)">Paralelepípedo</strong><p style="color:#D4D4D8;margin-top:8px">Clases particulares en Chile: PAES, reforzamiento, idiomas, música y más.</p></div>
   <ul aria-label="Explorar"><li><a href="#categoria-paes">Preparación PAES</a></li><li><a href="#categoria-reforzamiento">Reforzamiento escolar</a></li><li><a href="#categoria-idiomas">Idiomas</a></li><li><a href="#categoria-musica">Música</a></li></ul>
   <ul aria-label="Confianza"><li><a href="#verificacion">Cómo verificamos</a></li><li><a href="#ayuda">Ayuda y reglas con menores</a></li><li><a href="#condiciones">Condiciones comerciales</a></li><li><a href="#guia-fotos">Guía de fotografía</a></li></ul>
 </div><div class="wrap"><p class="giant" aria-hidden="true">Paralelepípedo</p></div></footer>
@@ -87,21 +87,21 @@ footer ul{list-style:none;padding:0;margin:0}footer li a{display:inline-flex;min
 .hero .lead{font-size:19px;color:var(--muted)}
 .chips-cat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
 .chips-cat a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 14px Inter;border:1px solid var(--line)}
-.search{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 8px 0 -2px #E7E1D3}
+.search{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 8px 0 -2px #E4E4E7}
 .search:focus-within{border-color:var(--pri)}
 .search input{flex:1 1 220px;border:0;font:17px Inter;min-height:48px;padding:0 12px;background:transparent;color:var(--ink);border-radius:10px}
 .search input:focus-visible{outline:none}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .sugg button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font:500 15px Inter;color:var(--ink);cursor:pointer}
 .sugg button:hover{background:#fff}
-.photo{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;background:repeating-linear-gradient(135deg,#F3EBDD 0 14px,#EFE5D4 14px 28px);border:2px dashed var(--line)}
+.photo{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;background:repeating-linear-gradient(135deg,#ECECEE 0 14px,#E4E4E7 14px 28px);border:2px dashed var(--line)}
 .photo .ph{position:absolute;inset:auto 16px 16px 16px;background:#fffffff2;border-radius:14px;padding:12px 14px;font-size:14px}
 .photo .ph strong{display:block;font-size:15px}
 .planes{position:absolute;inset:0;pointer-events:none}
 .planes polygon{transform-box:fill-box;animation:fold .9s cubic-bezier(.2,.8,.2,1) both}
 .planes .p2{animation-delay:.12s}.planes .p3{animation-delay:.24s}
 @keyframes fold{from{opacity:0;transform:perspective(400px) rotateY(-70deg) translateX(-20px)}to{opacity:1;transform:none}}
-.figs{position:absolute;left:8%;top:12%;width:60%;color:#B8AE9C}
+.figs{position:absolute;left:8%;top:12%;width:60%;color:#FF4500}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.hero .pic{order:3}}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
 .cat{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:var(--r);color:var(--ink);text-decoration:none;border:1px solid var(--line);min-height:170px;transition:transform .2s}
@@ -110,7 +110,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li a{display:inline-flex;min
 .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .more a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--otr);color:var(--ink);text-decoration:none;font-weight:500;border:1px solid var(--line)}
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;counter-reset:t}
-.tcard{background:#fff;border-radius:var(--r);padding:24px;border:1px solid #E7E1D3}
+.tcard{background:#fff;border-radius:var(--r);padding:24px;border:1px solid #E4E4E7}
 .tcard svg{width:44px;height:44px;margin-bottom:10px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;list-style:none;padding:0;margin:0}
 .steps li{border-top:3px solid var(--ink);padding-top:14px}
@@ -120,7 +120,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li a{display:inline-flex;min
 <style>
 /* Resultados */
 .resh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
-.filters{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 0;border-block:1px solid #E7E1D3;margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 0;border-block:1px solid #E4E4E7;margin-bottom:20px}
 .fgp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:0;margin:0;padding:0}
 .fgp legend{font:600 13px Inter;color:var(--muted);float:left;margin-right:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 15px Inter;cursor:pointer;transition:transform .12s}
@@ -130,7 +130,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li a{display:inline-flex;min
 @keyframes pop{50%{transform:scale(1.07)}}
 select.sel{min-height:44px;border-radius:10px;border:1px solid var(--line);font:15px Inter;padding:0 10px;background:#fff;color:var(--ink)}
 .list{display:grid;gap:16px}
-.tc{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;background:#fff;border:1px solid #E7E1D3;border-radius:var(--r);padding:18px;align-items:start}
+.tc{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;background:#fff;border:1px solid #E4E4E7;border-radius:var(--r);padding:18px;align-items:start}
 .tc h3{margin:0}.tc h3 a{color:var(--ink);text-decoration:none}.tc h3 a:hover{text-decoration:underline}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tag{font:500 13px Inter;padding:4px 9px;border-radius:999px;color:var(--ink)}
@@ -138,17 +138,17 @@ select.sel{min-height:44px;border-radius:10px;border:1px solid var(--line);font:
 .cmp{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
 .cmp input{width:22px;height:22px;accent-color:var(--pri)}
 @media(max-width:700px){.tc{grid-template-columns:72px minmax(0,1fr)}.act{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;min-width:0}.act .btn{flex:1}}
-.av{width:96px;aspect-ratio:1;border-radius:22px;background:repeating-linear-gradient(135deg,#F3EBDD 0 8px,#EFE5D4 8px 16px);border:2px dashed var(--line);display:grid;place-items:center;color:#8A8DA3;position:relative;overflow:hidden}
+.av{width:96px;aspect-ratio:1;border-radius:22px;background:repeating-linear-gradient(135deg,#ECECEE 0 8px,#E4E4E7 8px 16px);border:2px dashed var(--line);display:grid;place-items:center;color:#8A8A93;position:relative;overflow:hidden}
 .av svg{width:60%;height:60%}.av span{position:absolute;bottom:4px;font:600 10px Inter;color:var(--muted);background:#fffe;padding:1px 5px;border-radius:4px}
 @media(max-width:700px){.av{width:72px;border-radius:18px}}
-.skel{height:150px;border-radius:var(--r);background:linear-gradient(90deg,#F1EBDF 25%,#F8F3EA 50%,#F1EBDF 75%);background-size:200% 100%;animation:sh 1.2s infinite linear}
+.skel{height:150px;border-radius:var(--r);background:linear-gradient(90deg,#ECECEE 25%,#F7F7F8 50%,#ECECEE 75%);background-size:200% 100%;animation:sh 1.2s infinite linear}
 @keyframes sh{to{background-position:-200% 0}}
-.state{text-align:center;padding:40px 20px;background:#fff;border-radius:var(--r);border:1px solid #E7E1D3}
+.state{text-align:center;padding:40px 20px;background:#fff;border-radius:var(--r);border:1px solid #E4E4E7}
 .state svg{width:120px;height:90px}
 .state.err{background:var(--err-bg);border-color:var(--err)}.state.err h2{color:var(--err)}
 .tray{position:sticky;bottom:12px;z-index:15;margin-top:20px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .tray .btn{border-color:#fff;background:#fff;color:var(--ink)}.tray .btn.sec{background:transparent;color:#fff}
-.ctab{width:100%;border-collapse:collapse;font-size:15px}.ctab th,.ctab td{padding:12px;border-bottom:1px solid #E7E1D3;text-align:left;vertical-align:top}
+.ctab{width:100%;border-collapse:collapse;font-size:15px}.ctab th,.ctab td{padding:12px;border-bottom:1px solid #E4E4E7;text-align:left;vertical-align:top}
 .ctab thead th{font:700 16px var(--hf)}.ctab td,.ctab thead th{min-width:150px}
 @media(max-width:700px){.fgp{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.fgp legend{float:none;flex:none}.fgp .chip{flex:none}.filters{gap:6px}}
 </style>
@@ -159,7 +159,7 @@ select.sel{min-height:44px;border-radius:10px;border:1px solid var(--line);font:
 .prof{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
 @media(max-width:860px){.prof{grid-template-columns:1fr}}
 .ptop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.ptop .av{width:140px;border-radius:28px}
-.box{background:#fff;border:1px solid #E7E1D3;border-radius:var(--r);padding:22px;margin-bottom:20px}
+.box{background:#fff;border:1px solid #E4E4E7;border-radius:var(--r);padding:22px;margin-bottom:20px}
 .side{position:sticky;top:90px}
 @media(max-width:860px){.side{position:static;order:-1}}
 .days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -176,8 +176,8 @@ select.sel{min-height:44px;border-radius:10px;border:1px solid var(--line);font:
 .checks .i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-weight:700}
 .checks li.pend .i{background:var(--demo)}.checks li.venc{background:var(--err-bg)}.checks li.venc .i{background:var(--err)}
 dialog{border:0;border-radius:20px;padding:0;max-width:min(620px,94vw);width:100%;color:var(--ink);background:var(--bg)}
-dialog::backdrop{background:#1B1F3B99}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #E7E1D3}
+dialog::backdrop{background:#0B0B0C99}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #E4E4E7}
 .db{padding:20px 22px;max-height:70vh;overflow:auto}
 .x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--ink)}
 form .f{display:grid;gap:6px;margin-bottom:16px}
@@ -190,111 +190,148 @@ form input[aria-invalid=true]{border:2px solid var(--err)}
 .radio input,.cb input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--pri)}
 .cb{display:flex;gap:10px;align-items:flex-start;padding:10px 0;min-height:44px}
 .alert{padding:14px 16px;border-radius:12px;background:var(--err-bg);color:var(--err);border:1px solid var(--err);margin-bottom:16px;font-weight:500}
-.sumrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E7E1D3;flex-wrap:wrap}
+.sumrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E4E4E7;flex-wrap:wrap}
 .cond{border:2px solid var(--pd);background:#fff}
 .chead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;border-radius:28px;padding:clamp(24px,4vw,48px);margin-top:20px}
 @media(max-width:760px){.chead{grid-template-columns:1fr}}
 .doc h2{margin-top:1.4em}.doc table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
-.doc th,.doc td{padding:12px;border-bottom:1px solid #E7E1D3;text-align:left;vertical-align:top}
+.doc th,.doc td{padding:12px;border-bottom:1px solid #E4E4E7;text-align:left;vertical-align:top}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.toc a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid #E7E1D3}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid #E4E4E7}
 .rule b.n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ref);font:800 20px var(--hf)}
 .sos{background:var(--ink);color:#fff;border-radius:20px;padding:24px}.sos a{color:#fff}
 .sos .num{font:800 34px var(--hf);display:block}
 .done{text-align:center;max-width:640px;margin:0 auto}
-/* ---------- Portada juvenil ---------- */
+/* ---------- Portada 2026 ---------- */
 .btn{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn.sec{background:#fff;color:var(--ink);border-color:var(--ink)}.btn.sec:hover{background:#fff;color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--ink)}.btn.sec:hover{background:var(--soft);color:var(--ink)}
+.btn.org{background:var(--orange);color:var(--ink);border-color:var(--ink)}.btn.org:hover{background:#FF5A1A;color:var(--ink)}
 .btn[disabled]{box-shadow:none;transform:none}
+.alert::before{content:"⚠ ";font-weight:700}
+.red::before{content:"⚠ ";font-weight:700}
 .tc{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:22px}
 .ul{font-weight:600;text-decoration-thickness:2px}
-.hx{position:relative;overflow:hidden;padding:clamp(24px,4vw,56px) 0 clamp(32px,5vw,72px);background:radial-gradient(60% 70% at 85% 20%,#FFE1DA 0,transparent 60%),radial-gradient(50% 60% at 70% 90%,#E4E2FF 0,transparent 60%),radial-gradient(40% 50% at 10% 100%,#D4F3EE 0,transparent 60%),var(--bg)}
-.hxg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center}
-.kick{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;margin:0 0 18px}
-.kick .dot{width:10px;height:10px;border-radius:50%;background:#0B6B43;box-shadow:0 0 0 4px #E1F5EA}
-.mega{font-family:var(--hf);font-weight:800;font-size:clamp(44px,7.2vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 18px;text-wrap:balance}
-.hl{position:relative;display:inline-block;padding:0 .12em;background:#F5B83D;border:3px solid var(--ink);border-radius:.25em;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink)}
+.hxt .ul{display:inline-flex;align-items:center;min-height:44px}
+.hx{position:relative;overflow:hidden;padding:clamp(28px,4.5vw,64px) 0 clamp(36px,5vw,80px);background:#fff;border-bottom:2px solid var(--ink)}
+.hxg{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:var(--orange);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;margin:0 0 18px}
+.kick .dot{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.mega{font-family:var(--hf);font-weight:900;font-size:clamp(46px,7.4vw,104px);line-height:.92;letter-spacing:-.045em;margin:0 0 20px;text-wrap:balance}
+.hl{position:relative;display:inline-block;padding:0 .12em .04em;background:var(--orange);color:var(--ink);border:3px solid var(--ink);border-radius:.22em;transform:rotate(-1.5deg);box-shadow:5px 5px 0 var(--ink)}
 .lead2{font-size:clamp(17px,1.6vw,20px);max-width:560px;margin-bottom:22px}
-.sbig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:8px 8px 8px 16px;box-shadow:6px 6px 0 var(--ink);max-width:640px}
-.sbig:focus-within{box-shadow:6px 6px 0 var(--pri);border-color:var(--pri)}
+.sbig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 8px 8px 16px;box-shadow:7px 7px 0 var(--ink);max-width:680px}
+.sbig:focus-within{box-shadow:7px 7px 0 var(--orange)}
 .sbig .mag{width:22px;height:22px;flex:none;color:var(--ink)}
 .sbig input{flex:1 1 180px;border:0;background:transparent;font:18px Inter;min-height:52px;color:var(--ink)}.sbig input:focus-visible{outline:none}
 .sbig .btn{min-height:52px}
-.hxp{position:relative;min-height:420px}
-.stage{position:absolute;inset:0;perspective:900px;--rx:0deg;--ry:0deg}
-.bigp{position:absolute;inset:6% 8%;width:84%;height:88%;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;filter:drop-shadow(10px 12px 0 rgba(27,31,59,.9))}
-.bigp polygon{transform-box:fill-box;animation:fold .9s cubic-bezier(.2,.8,.2,1) both}.bigp .p2{animation-delay:.12s}.bigp .p3{animation-delay:.24s}
-.bigp .pl{animation:bob 6s ease-in-out 1s infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.stk{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font:600 14px Inter;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:pop2 .5s cubic-bezier(.3,1.6,.5,1) both}
-.s1{left:0;top:10%;transform:rotate(-6deg);background:#E1F5EA;color:#0B6B43;border-color:#0B6B43;box-shadow:3px 3px 0 #0B6B43;animation-delay:.5s}
-.s2{right:0;top:30%;transform:rotate(5deg);background:#FFE1DA;animation-delay:.65s}
-.s3{left:4%;bottom:12%;transform:rotate(3deg);background:#E4E2FF;animation-delay:.8s}
-.s4{right:6%;bottom:2%;transform:rotate(-4deg);background:#D4F3EE;animation-delay:.95s}
-@keyframes pop2{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
-@media(max-width:860px){.hxg{grid-template-columns:1fr}.hxp{min-height:300px;order:2}}
-@media(max-width:480px){.hxp{min-height:250px}.stk{font-size:12px;padding:6px 9px}}
+.need{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.need-l{font-weight:700;font-size:15px;margin-right:2px}
+.need button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:600 15px Inter;cursor:pointer}
+.need button:hover{background:var(--soft)}
+.need button[aria-pressed=true]{background:var(--ink);color:#fff}
+.need button[aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.hactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.hxp{position:relative}
+.bk{position:relative;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:26px;padding:clamp(18px,2.4vw,26px);box-shadow:8px 8px 0 var(--orange)}
+.bk-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.bk-tag{font:800 13px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--orange);border-radius:999px;padding:6px 10px}
+.bk-prof{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.bk-av{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:14px;background:#fff;color:var(--ink)}
+.bk-av svg{width:32px;height:32px}
+.bk-prof strong{font:800 20px var(--hf);letter-spacing:-.01em}
+.bk-ver{display:inline-flex;align-items:center;gap:4px;font:600 13px Inter;color:#0B6B43;background:#E1F5EA;border-radius:999px;padding:2px 8px;margin-left:4px}
+.bk-sub{font-size:14px;color:#D4D4D8}
+.bk-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.bk-rows>div{background:#1A1A1D;border:1px solid #3A3A40;border-radius:12px;padding:8px 10px}
+.bk-rows span{display:block;font-size:12px;color:#C8C8CE}
+.bk-rows strong{font-size:14px}
+.bk-price{background:#fff;color:var(--ink);border-radius:16px;padding:14px;margin-bottom:14px}
+.bk-prow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;font-size:14px;flex-wrap:wrap}
+.bk-prow strong{font-size:17px}
+.bk-fee{font-weight:600;text-align:right}
+.bk-fee s{color:var(--muted);font-weight:500}
+.bk-fee b{display:inline-block;background:var(--orange);color:var(--ink);border-radius:6px;padding:2px 6px;font-size:12px;font-weight:700}
+.bk-tot{border-top:2px solid var(--ink);margin-top:4px;padding-top:10px}
+.bk-tot strong{font-size:22px}
+.bk-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .mq{background:var(--ink);overflow:hidden;border-block:2px solid var(--ink)}
 .mqt{display:flex;width:max-content;animation:mq 38s linear infinite}
 .mq:hover .mqt,.mq:focus-within .mqt{animation-play-state:paused}
 .mqi{display:flex;align-items:center;gap:22px;padding:16px 11px}
-.mqi a{font:800 clamp(22px,2.6vw,34px) var(--hf);color:#fff;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
-.mqi a:nth-of-type(3n+1){color:#F5B83D}.mqi a:nth-of-type(3n+2){color:#7FE0CF}.mqi a:hover{text-decoration:underline}
-.mqi span{color:#F2674A;font-size:22px}
+.mqi a{display:inline-flex;align-items:center;min-height:44px;font:800 clamp(22px,2.6vw,34px) var(--hf);color:#fff;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.mqi a:nth-of-type(3n+1){color:var(--orange)}.mqi a:hover{text-decoration:underline}
+.mqi span{color:var(--orange);font-size:22px}
 @keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.mqt{width:auto;flex-wrap:wrap}.mqi[aria-hidden]{display:none}.mqi{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.mqt{width:auto;flex-wrap:wrap;animation:none}.mqi[aria-hidden]{display:none}.mqi{flex-wrap:wrap}}
+.stats{background:var(--orange);color:var(--ink);border-bottom:2px solid var(--ink);padding:clamp(26px,3.6vw,48px) 0}
+.stats-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:18px}
+.stats-h h2{font-size:clamp(26px,3.4vw,42px);margin:0;font-weight:900;letter-spacing:-.03em}
+.stats-h p{margin:0;font-weight:600;max-width:52ch}
+.st-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
+.stat b{display:block;font:900 clamp(30px,3.6vw,48px)/1 var(--hf);letter-spacing:-.03em;margin-bottom:6px}
+.stat span.lbl{font-weight:600;font-size:15px}
+.ej.on-orange{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:860px){.st-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.st-grid{grid-template-columns:1fr}}
 .sh2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:24px}
-.big2{font-family:var(--hf);font-weight:800;font-size:clamp(32px,4.6vw,58px);line-height:1;letter-spacing:-.03em;margin:0}
+.big2{font-family:var(--hf);font-weight:900;font-size:clamp(32px,4.6vw,58px);line-height:1;letter-spacing:-.03em;margin:0}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:16px}
 .bc{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;border:2px solid var(--ink);border-radius:26px;color:var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .2s,box-shadow .2s;overflow:hidden}
 .bc:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:8px 8px 0 var(--ink);color:var(--ink)}
 .bc .bi{width:64px;height:64px;transition:transform .3s}.bc:hover .bi{transform:rotate(-8deg) scale(1.08)}
-.bc .bt{font:800 clamp(24px,2.4vw,34px)/1 var(--hf);letter-spacing:-.02em;margin-top:auto}
+.bc .bt{font:900 clamp(24px,2.4vw,34px)/1 var(--hf);letter-spacing:-.02em;margin-top:auto}
 .bc .bs{font-size:15px}.bc .bn{font-weight:700;display:flex;align-items:center;gap:6px}
 .bc .arr{display:inline-block;transition:transform .2s}.bc:hover .arr{transform:translateX(6px)}
-.b0{grid-column:span 2;grid-row:span 2}.b0 .bi{width:110px;height:110px}.b0 .bt{font-size:clamp(34px,4vw,56px)}
-.b1{grid-column:span 2}.b4,.b5{grid-column:span 2}.b5:hover{color:#fff}
-@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b0{grid-row:span 1}}
-@media(max-width:520px){.bento{grid-template-columns:1fr}.b0,.b1,.b4,.b5{grid-column:auto}.sbig .btn{width:100%}}
+.bc.b0{grid-column:span 2;grid-row:span 2}.bc.b0 .bi{width:110px;height:110px}.bc.b0 .bt{font-size:clamp(34px,4vw,56px)}
+.bc.b1{grid-column:span 2}.bc.b4,.bc.b5{grid-column:span 2}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bc.b0{grid-row:span 1}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.bc.b0,.bc.b1,.bc.b4,.bc.b5{grid-column:auto}.sbig .btn{width:100%}}
 .dk{background:var(--ink);color:#fff}
 .trust2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.tc2{border:2px solid #4A4E70;border-radius:24px;padding:24px;background:#22264A;transition:border-color .2s,transform .2s}
-.tc2:hover{border-color:#F5B83D;transform:translateY(-3px)}
-.tc2 h3{color:#fff;font-size:24px;margin:8px 0}.tc2 p{color:#C9CBDA}.tc2 a{color:#7FE0CF;font-weight:600}
-.num2{font:800 44px var(--hf);color:#F2674A;line-height:1}
+.tc2{border:2px solid #3A3A40;border-radius:24px;padding:24px;background:#141416;transition:border-color .2s,transform .2s}
+.tc2:hover{border-color:var(--orange);transform:translateY(-3px)}
+.tc2 h3{color:#fff;font-size:24px;margin:8px 0}.tc2 p{color:#D4D4D8}.tc2 a{color:var(--orange);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.num2{font:900 44px var(--hf);color:var(--orange);line-height:1}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8px 16px 4px;scrollbar-width:thin}
 .pc{flex:none;width:240px;scroll-snap-align:start;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .2s}
 .pc:hover{transform:translateY(-4px) rotate(.8deg);color:var(--ink)}
-.pci{height:180px;background:var(--c);display:grid;place-items:center;position:relative;color:#1B1F3B99;border-bottom:2px solid var(--ink)}.pci svg{width:46%}.pci span{position:absolute;bottom:8px;font:600 11px Inter;background:#fffe;color:var(--muted);padding:2px 6px;border-radius:6px}
+.pci{height:180px;background:var(--c);display:grid;place-items:center;position:relative;border-bottom:2px solid var(--ink)}.pci svg{width:46%}.pci span{position:absolute;bottom:8px;font:600 11px Inter;background:#fff;color:var(--ink);padding:2px 6px;border-radius:6px}
 .pcb{display:flex;flex-direction:column;gap:2px;padding:14px 16px}.pcb strong{font:800 20px var(--hf)}.pcm{font-size:14px;color:var(--muted)}
 .railb{display:flex;gap:10px;margin-top:6px}.railb .btn{min-width:48px;padding:0}
 .steps2{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
-.steps2 li{border:2px solid var(--ink);border-radius:24px;padding:22px;background:#fff;position:relative}
-.steps2 b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);border:2px solid var(--ink);font:800 26px var(--hf);margin-bottom:10px}
+.steps2 li{border:2px solid var(--ink);border-radius:24px;padding:22px;background:#fff;position:relative;box-shadow:4px 4px 0 var(--ink)}
+.steps2 b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--orange);color:var(--ink);border:2px solid var(--ink);font:900 26px var(--hf);margin-bottom:10px}
 .steps2 h3{font-size:26px;margin:0 0 4px}.steps2 p{margin:0}
-.cta{background:#F5B83D;border-block:2px solid var(--ink);padding:clamp(40px,6vw,88px) 0;margin-top:clamp(24px,4vw,48px)}
-header{background:color-mix(in srgb,var(--bg) 88%,transparent)}
-nav.main a{border-radius:999px}
+.cta{background:var(--orange);color:var(--ink);border-block:2px solid var(--ink);padding:clamp(40px,6vw,88px) 0;margin-top:clamp(24px,4vw,48px)}
+.cta .mega{color:var(--ink)}
+.cta .btn.sec{background:#fff;color:var(--ink)}
+.cta p{color:var(--ink)}
+@media(max-width:860px){.hxg{grid-template-columns:1fr}.hxp{order:2}}
+@media(max-width:520px){.mega{font-size:clamp(40px,12vw,64px)}}
+@media(max-width:360px){.bk-rows{grid-template-columns:1fr}}
+.cta :focus-visible,.stats :focus-visible{outline-color:var(--ink)}
 
-.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 20px;padding:6px;background:#fff;border:1px solid #E7E1D3;border-radius:16px;width:max-content;max-width:100%}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 20px;padding:6px;background:#fff;border:1px solid #E4E4E7;border-radius:16px;width:max-content;max-width:100%}
 .ptabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
 .ptabs a[aria-current=page]{background:var(--ink);color:#fff}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
 .pgrid .box{margin:0}
 .also{display:block;font-size:13px;color:var(--muted);margin-top:10px}
-.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px 12px;padding:12px 0;border-top:1px solid #E7E1D3;align-items:center}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px 12px;padding:12px 0;border-top:1px solid #E4E4E7;align-items:center}
 .st{font:600 13px Inter;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .st.ok{background:var(--ok-bg);color:var(--ok)}.st.pe{background:var(--demo-bg);color:var(--demo)}.st.no{background:var(--soft);color:#595C78}
 .chat{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;padding:4px 2px}
 .msg{max-width:85%;padding:8px 12px;border-radius:14px;font-size:15px}.msg small{display:block;font-size:12px;color:var(--muted)}
 .msg.prof{background:var(--ref);align-self:flex-start}.msg.est{background:var(--idi);align-self:flex-end}.msg.sys{background:var(--err-bg);color:var(--err);align-self:center;font-size:13px}
 .red{background:var(--err)!important;border-color:var(--err)!important;color:#fff!important}
-.rec{aspect-ratio:16/9;border-radius:12px;background:#1B1F3B;color:#fff;display:grid;place-items:center;text-align:center;padding:12px;font-size:14px;position:relative}
+.rec{aspect-ratio:16/9;border-radius:12px;background:#0B0B0C;color:#fff;display:grid;place-items:center;text-align:center;padding:12px;font-size:14px;position:relative}
 .rec span{position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.75}
 form.inl .f{margin-bottom:10px}form.inl textarea{min-height:64px;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px Inter;width:100%}
 
-@media(max-width:600px){.cl{grid-template-columns:1fr}.cl .btn{justify-self:start}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:10px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #E7E1D3}.stack td{display:block;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
+@media(max-width:600px){.cl{grid-template-columns:1fr}.cl .btn{justify-self:start}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:10px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #E4E4E7}.stack td{display:block;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
 </style>
 
 <script>
@@ -315,20 +352,22 @@ const CATS={
 // Profesores ficticios. Todo lo de aquí es dato de ejemplo. p = precio por clase en CLP.
 const T=[
  {id:'camila-rojas',n:'Camila Rojas',cat:'paes',s:['Matemática M1','Matemática M2'],mod:['Online','Presencial'],com:'Providencia',p:30000,ped:true,exp:'6 años preparando PAES',bio:'Profesora de Matemática. Parto con un diagnóstico corto y trabajo por habilidad con ensayos breves.',lv:'3° y 4° medio',d:'12 nov 2026',cred:[['Pedagogía en Matemática','título revisado en registro público']],a:{Lun:['17:00','18:00','19:00'],Mié:['17:00','18:00'],Sáb:['10:00','11:00','12:00']},busy:['Lun 18:00']},
- {id:'matias-fuentes',n:'Matías Fuentes',cat:'paes',s:['Competencia Lectora'],mod:['Online','Presencial'],com:'Ñuñoa',p:28000,ped:true,exp:'4 años en preuniversitario',bio:'Profesor de Lenguaje. Lectura activa, vocabulario en contexto y manejo del tiempo en la prueba.',lv:'3° y 4° medio',d:'28 oct 2026',cred:[['Pedagogía en Lenguaje y Comunicación','título revisado en registro público'],['Profesor de preuniversitario','certificado laboral']],a:{Mar:['16:00','17:00'],Jue:['16:00','17:00','18:00'],Vie:['15:00']},busy:['Jue 17:00']},
- {id:'fernanda-diaz',n:'Fernanda Díaz',cat:'paes',s:['Ciencias: Biología'],mod:['Online'],com:'',p:26000,ped:false,exp:'3 años',bio:'Bióloga marina. Uso esquemas y preguntas de pruebas anteriores para fijar contenidos.',lv:'3° y 4° medio',d:'20 nov 2026',pend:true,cred:[['Biología Marina (carrera afín)','título revisado en registro público'],['Diplomado en docencia','pendiente: certificado en revisión','pend']],a:{Mié:['19:00','20:00'],Sáb:['09:00','10:00']},busy:[]},
+ {id:'matias-fuentes',n:'Matías Fuentes',cat:'paes',s:['Competencia Lectora'],mod:['Online','Presencial'],com:'Ñuñoa',p:30000,ped:true,exp:'4 años en preuniversitario',bio:'Profesor de Lenguaje. Lectura activa, vocabulario en contexto y manejo del tiempo en la prueba.',lv:'3° y 4° medio',d:'28 oct 2026',cred:[['Pedagogía en Lenguaje y Comunicación','título revisado en registro público'],['Profesor de preuniversitario','certificado laboral']],a:{Mar:['16:00','17:00'],Jue:['16:00','17:00','18:00'],Vie:['15:00']},busy:['Jue 17:00']},
+ {id:'fernanda-diaz',n:'Fernanda Díaz',cat:'paes',s:['Ciencias: Biología'],mod:['Online'],com:'',p:25000,ped:false,exp:'3 años',bio:'Bióloga marina. Uso esquemas y preguntas de pruebas anteriores para fijar contenidos.',lv:'3° y 4° medio',d:'20 nov 2026',pend:true,cred:[['Biología Marina (carrera afín)','título revisado en registro público'],['Diplomado en docencia','pendiente: certificado en revisión','pend']],a:{Mié:['19:00','20:00'],Sáb:['09:00','10:00']},busy:[]},
  {id:'valentina-soto',n:'Valentina Soto',cat:'reforzamiento',s:['Matemática básica','Lenguaje'],mod:['Presencial','Online'],com:'Maipú',p:25000,ped:true,exp:'8 años en aula',bio:'Profesora de educación básica. Clases cortas y activas, con objetivos claros y feedback para el apoderado después de cada clase.',lv:'1° a 8° básico',d:'5 nov 2026',cred:[['Pedagogía en Educación Básica','título revisado en registro público']],a:{Lun:['15:30','16:30'],Mar:['15:30','16:30'],Jue:['15:30']},busy:['Mar 15:30']},
- {id:'diego-araya',n:'Diego Araya',cat:'reforzamiento',s:['Química','Física'],mod:['Online'],com:'',p:27000,ped:false,exp:'5 años',bio:'Químico farmacéutico. Explico desde lo cotidiano y practicamos ejercicios tipo prueba.',lv:'1° a 4° medio',d:'2 dic 2026',cred:[['Química y Farmacia (carrera afín)','título revisado en registro público']],a:{Mar:['18:00','19:00'],Vie:['17:00','18:00'],Dom:['11:00']},busy:[]},
- {id:'antonia-munoz',n:'Antonia Muñoz',cat:'idiomas',s:['Inglés','Conversación'],mod:['Online'],com:'',p:27000,ped:true,exp:'7 años',bio:'Profesora de inglés. Clases en inglés desde el primer minuto, con temas que le interesen al estudiante.',lv:'Desde 6° básico y adultos',d:'15 nov 2026',cred:[['Pedagogía en Inglés','título revisado en registro público'],['Certificación de inglés nivel C2','certificado revisado']],a:{Lun:['19:00','20:00'],Mié:['19:00','20:00'],Vie:['18:00']},busy:['Mié 20:00']},
+ {id:'diego-araya',n:'Diego Araya',cat:'reforzamiento',s:['Química','Física'],mod:['Online'],com:'',p:25000,ped:false,exp:'5 años',bio:'Químico farmacéutico. Explico desde lo cotidiano y practicamos ejercicios tipo prueba.',lv:'1° a 4° medio',d:'2 dic 2026',cred:[['Química y Farmacia (carrera afín)','título revisado en registro público']],a:{Mar:['18:00','19:00'],Vie:['17:00','18:00'],Dom:['11:00']},busy:[]},
+ {id:'antonia-munoz',n:'Antonia Muñoz',cat:'idiomas',s:['Inglés','Conversación'],mod:['Online'],com:'',p:25000,ped:true,exp:'7 años',bio:'Profesora de inglés. Clases en inglés desde el primer minuto, con temas que le interesen al estudiante.',lv:'Desde 6° básico y adultos',d:'15 nov 2026',cred:[['Pedagogía en Inglés','título revisado en registro público'],['Certificación de inglés nivel C2','certificado revisado']],a:{Lun:['19:00','20:00'],Mié:['19:00','20:00'],Vie:['18:00']},busy:['Mié 20:00']},
  {id:'sebastian-perez',n:'Sebastián Pérez',cat:'idiomas',s:['Francés'],mod:['Online','Presencial'],com:'Santiago Centro',p:25000,ped:true,exp:'4 años',bio:'Viví seis años en Lyon. Francés para el colegio, viajes o certificaciones.',lv:'Todas las edades',d:'9 nov 2026',cred:[['Pedagogía en Francés (estudios cursados, 4° año)','certificado de alumno regular']],a:{Jue:['18:00','19:00'],Sáb:['11:00','12:00']},busy:[]},
  {id:'javiera-contreras',n:'Javiera Contreras',cat:'musica',s:['Guitarra','Canto'],mod:['Presencial','Online'],com:'Providencia',p:25000,ped:false,exp:'10 años',bio:'Música y profesora. Partimos con canciones que te gusten y sumamos técnica de a poco.',lv:'Desde 8 años',d:'30 oct 2026',cred:[['Licenciatura en Música (carrera afín)','título revisado en registro público']],a:{Mar:['17:00','18:00'],Jue:['17:00'],Sáb:['10:00','11:00']},busy:['Sáb 10:00']},
- {id:'tomas-herrera',n:'Tomás Herrera',cat:'musica',s:['Piano','Lectura musical'],mod:['Presencial'],com:'La Reina',p:28000,ped:false,exp:'6 años',bio:'Pianista. Lectura, técnica y repertorio, también preparación para audiciones.',lv:'Desde 7 años',d:'25 nov 2026',st:{ant:'venc'},vd:'1 dic 2026',cred:[['Interpretación en Piano (carrera afín)','título revisado en registro público']],a:{Lun:['16:00','17:00'],Mié:['16:00'],Vie:['16:00','17:00']},busy:[]},
- {id:'ignacio-vera',n:'Ignacio Vera',cat:'otras',s:['Programación','Python'],mod:['Online'],com:'',p:26000,ped:false,exp:'3 años',bio:'Ingeniero en computación. Proyectos pequeños: un juego, un bot, una página.',lv:'Desde 12 años',d:'18 nov 2026',cred:[['Ingeniería Civil en Computación (carrera afín)','título revisado en registro público']],a:{Mié:['18:00'],Sáb:['15:00','16:00']},busy:[]}
+ {id:'tomas-herrera',n:'Tomás Herrera',cat:'musica',s:['Piano','Lectura musical'],mod:['Presencial'],com:'La Reina',p:30000,ped:false,exp:'6 años',bio:'Pianista. Lectura, técnica y repertorio, también preparación para audiciones.',lv:'Desde 7 años',d:'25 nov 2026',st:{ant:'venc'},vd:'1 dic 2026',cred:[['Interpretación en Piano (carrera afín)','título revisado en registro público']],a:{Lun:['16:00','17:00'],Mié:['16:00'],Vie:['16:00','17:00']},busy:[]},
+ {id:'ignacio-vera',n:'Ignacio Vera',cat:'otras',s:['Programación','Python'],mod:['Online'],com:'',p:25000,ped:false,exp:'3 años',bio:'Ingeniero en computación. Proyectos pequeños: un juego, un bot, una página.',lv:'Desde 12 años',d:'18 nov 2026',cred:[['Ingeniería Civil en Computación (carrera afín)','título revisado en registro público']],a:{Mié:['18:00'],Sáb:['15:00','16:00']},busy:[]}
 ];
 const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 const clp=n=>'$'+n.toLocaleString('es-CL');
-// Reglas comerciales y de agenda (propuestas del equipo)
-const FEE=5000,HALF=FEE/2;
+// Reglas comerciales y de agenda
+const RATE=.10,DUR=60;
+const familyFee=p=>Math.round(p*RATE),profFee=p=>Math.round(p*RATE),profNet=p=>p-profFee(p);
+const priceLbl=t=>clp(t.p)+' · '+DUR+' min';
 const RULES={cancel:'hasta 48 horas antes de la clase. Entre 48 y 24 horas antes se cobra el 25% de la clase, y con menos de 24 horas o el mismo día, el 50%. Con una emergencia justificada no se cobra nada.',lead:'con al menos 2 horas de anticipación (o 30 minutos, si el profesor lo permite)',confirm:'en un máximo de 24 horas, y siempre antes de 2 horas previas a la clase. Si no confirma, la solicitud se anula sin cobro.',renov:'Cada 6 meses'};
 const charge=(h,p)=>h>=48?0:h>24?Math.round(p*.25):Math.round(p*.5);
 // [clave, nombre, qué hacemos, qué no cubre, tipo: obl | pub | prot, renovación]
@@ -367,43 +406,59 @@ function navCur(r){document.querySelectorAll('nav.main a').forEach(a=>{if(a.getA
 function vHome(){
  setTitle('Encuentra a quien te ayude a aprender');
  const subs=['Matemática M2','Guitarra','Inglés','Química','Piano','Competencia Lectora','Programación','Francés','Biología','Canto','Física','Historia'];
- const ico={paes:'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="#1B1F3B" stroke-width="6"/><circle cx="40" cy="40" r="16" fill="none" stroke="#1B1F3B" stroke-width="6"/><circle cx="40" cy="40" r="5" fill="#1B1F3B"/><path d="M58 8l-14 28" stroke="#1B1F3B" stroke-width="6" stroke-linecap="round"/></svg>',
-  reforzamiento:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 62l8-22 32-32 14 14-32 32z" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="5" stroke-linejoin="round"/><path d="M14 62l8-22 14 14z" fill="#1B1F3B"/><path d="M48 14l14 14" stroke="#1B1F3B" stroke-width="5"/></svg>',
-  idiomas:'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="6" y="10" width="44" height="30" rx="10" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="5"/><path d="M16 40v10l10-10" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="5" stroke-linejoin="round"/><rect x="30" y="34" width="44" height="28" rx="10" fill="#1B1F3B"/><path d="M64 62v10l-10-10" fill="#1B1F3B"/></svg>',
-  musica:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 40h8M24 26v28M36 14v52M48 22v36M60 30v20M72 36v8" stroke="#1B1F3B" stroke-width="6" stroke-linecap="round"/></svg>',
-  otras:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 20L10 40l18 20M52 20l18 20-18 20" fill="none" stroke="#1B1F3B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 14L34 66" stroke="#1B1F3B" stroke-width="6" stroke-linecap="round"/></svg>'};
- const bc={paes:'#F2674A',reforzamiento:'#B9B5FF',idiomas:'#7FE0CF',musica:'#F5B83D',otras:'#FFFFFF'};
+ const ico={paes:'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="40" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="40" cy="40" r="5" fill="currentColor"/><path d="M58 8l-14 28" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',
+  reforzamiento:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 62l8-22 32-32 14 14-32 32z" fill="#FFFFFF" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M14 62l8-22 14 14z" fill="currentColor"/><path d="M48 14l14 14" stroke="currentColor" stroke-width="5"/></svg>',
+  idiomas:'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="6" y="10" width="44" height="30" rx="10" fill="#FFFFFF" stroke="currentColor" stroke-width="5"/><path d="M16 40v10l10-10" fill="#FFFFFF" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><rect x="30" y="34" width="44" height="28" rx="10" fill="currentColor"/><path d="M64 62v10l-10-10" fill="currentColor"/></svg>',
+  musica:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 40h8M24 26v28M36 14v52M48 22v36M60 30v20M72 36v8" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',
+  otras:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 20L10 40l18 20M52 20l18 20-18 20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 14L34 66" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>'};
+ const bc={paes:'#FF4500',reforzamiento:'#FFFFFF',idiomas:'#0B0B0C',musica:'#FF4500',otras:'#FFFFFF'};
+ const dkc={idiomas:1};
  const n=c=>T.filter(t=>t.cat===c).length;
+ const cam=T[0];
+ const stats=[['1.200+','Clases realizadas'],['150+','Profes verificados'],['4,8 / 5','Evaluación promedio'],['24 h','Para confirmar tu reserva']];
+ const needs=[['','Todo'],['paes','Preparar la PAES'],['reforzamiento','Reforzar el colegio'],['idiomas','Aprender un idioma'],['musica','Música'],['otras','Otra materia']];
  M.innerHTML=`<section class="hx">
   <div class="wrap hxg">
    <div class="hxt">
-    <p class="kick"><span class="dot" aria-hidden="true"></span> Clases particulares online o presenciales</p>
+    <p class="kick"><span class="dot" aria-hidden="true"></span> Clases particulares · online o presenciales</p>
     <h1 class="mega">Encuentra a quien te ayude a <span class="hl">aprender</span></h1>
     <p class="lead2">PAES, el ramo que se te complica, ese idioma que siempre quisiste o la guitarra que está juntando polvo. Profes verificados, y tu apoderado tranquilo.</p>
-    <form class="sbig" role="search" id="hs"><label for="q" class="sr">¿Qué quieres aprender?</label><svg viewBox="0 0 24 24" aria-hidden="true" class="mag"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><input id="q" name="q" type="search" placeholder="¿Qué quieres aprender?" autocomplete="off"><button class="btn" type="submit">Buscar profesor</button></form>
+    <form class="sbig" role="search" id="hs"><label for="q" class="sr">¿Qué quieres aprender?</label><svg viewBox="0 0 24 24" aria-hidden="true" class="mag"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><input id="q" name="q" type="search" placeholder="¿Qué quieres aprender?" autocomplete="off"><button class="btn" type="submit">Buscar profe</button></form>
+    <div class="need" role="group" aria-labelledby="needL"><span id="needL" class="need-l">¿Qué necesitas?</span>${needs.map(([v,l])=>`<button type="button" data-need="${v}" aria-pressed="${v===''}">${l}</button>`).join('')}</div>
     <div class="sugg"><span class="small" style="font-weight:600">Lo más buscado:</span>${['Matemática M2','Inglés','Guitarra','Química'].map(x=>`<button type="button" data-sq="${x}">${x}</button>`).join('')}</div>
+    <div class="hactions"><button class="btn org" type="button" data-conv>Conversa gratis con un profe</button><a class="btn sec" href="#explorar">Explorar profes</a></div>
     <p style="margin-top:14px"><a href="#verificacion" class="ul">Cómo verificamos a los profesores</a></p>
    </div>
-   <div class="hxp" aria-hidden="true">
-    <div class="stage" id="stage">
-     <svg class="bigp" viewBox="0 0 64 64"><g class="pl"><polygon class="p1" fill="#F5B83D" points="32,6 55,19 32,31 9,19"/><polygon class="p2" fill="#3A36D6" points="8,23 30,35 30,60 8,47"/><polygon class="p3" fill="#F2674A" points="35,35 59,20 58,45 35,60"/></g></svg>
-     <span class="stk s1">✓ Profe verificado</span>
-     <span class="stk s2">M2 · sábado 10:00</span>
-     <span class="stk s3">Feedback de la clase listo</span>
-     <span class="stk s4">Guitarra · online</span>
-    </div>
+   <div class="hxp">
+    <article class="bk" aria-label="Ejemplo de tarjeta de reserva">
+     <div class="bk-h"><span class="bk-tag">Reserva</span>${EJ}</div>
+     <div class="bk-prof"><span class="bk-av" aria-hidden="true">${person}</span><div><strong>${esc(cam.n)}</strong> <span class="bk-ver"><span aria-hidden="true">✓</span> Verificada</span><br><span class="bk-sub">PAES · Matemática M2</span></div></div>
+     <div class="bk-rows"><div><span>Horario</span><strong>Sáb · 10:00</strong></div><div><span>Duración</span><strong>60 min</strong></div><div><span>Modalidad</span><strong>Online</strong></div></div>
+     <div class="bk-price">
+      <div class="bk-prow"><span>Precio de la clase</span><strong>${clp(cam.p)}</strong></div>
+      <div class="bk-prow"><span>Tarifa familia (10%)</span><span class="bk-fee"><s>${clp(familyFee(cam.p))}</s> <b>La cubre Paralelepípedo en la 1.ª clase</b></span></div>
+      <div class="bk-prow bk-tot"><span>Pagas en tu primera clase</span><strong>${clp(cam.p)}</strong></div>
+      <p class="bk-note">Desde la 2.ª clase: ${clp(cam.p+familyFee(cam.p))} (precio + 10%). El profe recibe ${clp(cam.p)} y paga su 10% aparte.</p>
+     </div>
+     <a class="btn org" href="#perfil-${cam.id}" style="width:100%">Reservar esta hora</a>
+    </article>
    </div>
   </div>
  </section>
  <div class="mq" aria-label="Algunas materias"><div class="mqt">${[0,1].map(k=>`<div class="mqi" ${k?'aria-hidden="true"':''}>${subs.map(x=>`<a href="#explorar" data-sq="${x}" ${k?'tabindex="-1"':''}>${x}</a><span aria-hidden="true">✦</span>`).join('')}</div>`).join('')}</div></div>
 
+ <section class="stats" aria-label="Cifras de ejemplo"><div class="wrap">
+  <div class="stats-h"><h2>Paralelepípedo en números</h2><p>Cifras de ejemplo para el prototipo. Los datos reales están ${PD}.</p></div>
+  <div class="st-grid">${stats.map(([v,l])=>`<div class="stat"><b>${v}</b><span class="lbl">${l}</span> <span class="ej on-orange" title="Dato ficticio para el prototipo">Ejemplo</span></div>`).join('')}</div>
+ </div></section>
+
  <section class="band"><div class="wrap">
   <div class="sh2"><h2 class="big2">¿Qué te tinca aprender?</h2><p class="muted" style="margin:0">La PAES es solo una de las puertas. Elige una y te mostramos profes listos para partir.</p></div>
-  <div class="bento">${['paes','reforzamiento','idiomas','musica','otras'].map((c,i)=>`<a class="bc b${i}" href="#categoria-${c}" style="background:${bc[c]}"><span class="bi">${ico[c]}</span><span class="bt">${CATS[c].n}</span><span class="bs">${CATS[c].sub.slice(0,3).join(' · ')}</span><span class="bn">${n(c)} ${n(c)===1?'profe':'profes'} <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}<a class="bc b5" href="#explorar" data-gocat="" style="background:#1B1F3B;color:#fff"><span class="bt" style="color:#F5B83D">¿No encuentras lo tuyo?</span><span class="bs" style="color:#fff">Mira todos los profes o pídenos que busquemos por ti.</span><span class="bn" style="color:#fff">Ver todo <span class="arr" aria-hidden="true">→</span></span></a></div>
+  <div class="bento">${['paes','reforzamiento','idiomas','musica','otras'].map((c,i)=>{const dark=dkc[c];return `<a class="bc b${i}" href="#categoria-${c}" style="background:${bc[c]};color:${dark?'#fff':'#0B0B0C'}"><span class="bi">${ico[c]}</span><span class="bt">${CATS[c].n}</span><span class="bs">${CATS[c].sub.slice(0,3).join(' · ')}</span><span class="bn">${n(c)} ${n(c)===1?'profe':'profes'} <span class="arr" aria-hidden="true">→</span></span></a>`}).join('')}<a class="bc b5" href="#explorar" data-gocat="" style="background:#0B0B0C;color:#fff"><span class="bt" style="color:#FF4500">¿No encuentras lo tuyo?</span><span class="bs" style="color:#fff">Mira todos los profes o pídenos que busquemos por ti.</span><span class="bn" style="color:#fff">Ver todo <span class="arr" aria-hidden="true">→</span></span></a></div>
  </div></section>
 
  <section class="band dk"><div class="wrap">
-  <div class="sh2"><h2 class="big2" style="color:#fff">Aprender tranquilo, <span style="color:#F5B83D">de verdad</span></h2><p style="margin:0;color:#C9CBDA">Tres cosas que tú y tu apoderado pueden revisar antes de reservar.</p></div>
+  <div class="sh2"><h2 class="big2" style="color:#fff">Aprender tranquilo, <span style="color:#FF4500">de verdad</span></h2><p style="margin:0;color:#D4D4D8">Tres cosas que tú y tu apoderado pueden revisar antes de reservar.</p></div>
   <div class="trust2">
    <div class="tc2"><span class="num2">01</span><h3>Profes revisados</h3><p>Nadie hace clases sin certificado de antecedentes ni con inhabilidades para trabajar con menores. Y vemos que haya estudiado pedagogía o una carrera afín.</p><a href="#verificacion">Ver qué revisamos →</a></div>
    <div class="tc2"><span class="num2">02</span><h3>Todo en un solo lugar</h3><p>Chat y videollamada dentro de la plataforma. Nada de pasar tu número ni tus redes. Tu apoderado puede ver el chat.</p><a href="#ayuda">Leer las reglas →</a></div>
@@ -413,28 +468,30 @@ function vHome(){
 
  <section class="band"><div class="wrap">
   <div class="sh2"><h2 class="big2">Algunos profes ${EJ}</h2><p class="muted" style="margin:0">Desliza para conocerlos.</p></div>
-  <div class="rail" id="rail">${T.filter(t=>level(t)!=='block').map((t,i)=>`<a class="pc" href="#perfil-${t.id}" style="--c:${['#F2674A','#B9B5FF','#7FE0CF','#F5B83D'][i%4]}"><div class="pci">${person}<span>Foto pendiente</span></div><div class="pcb"><strong>${esc(t.n)}</strong><span>${esc(t.s[0])}</span><span class="pcm">${t.ped?'Pedagogo/a':'Carrera afín'} · ${clp(t.p)}</span></div></a>`).join('')}</div>
+  <div class="rail" id="rail">${T.filter(t=>level(t)!=='block').map((t,i)=>{const bg=['#FF4500','#F2F2F3','#0B0B0C','#FF4500'][i%4],fg=bg==='#0B0B0C'?'#fff':'#0B0B0C';return `<a class="pc" href="#perfil-${t.id}" style="--c:${bg}"><div class="pci" style="color:${fg}">${person}<span style="color:#0B0B0C">Foto pendiente</span></div><div class="pcb"><strong>${esc(t.n)}</strong><span>${esc(t.s[0])}</span><span class="pcm">${t.ped?'Pedagogo/a':'Carrera afín'} · ${clp(t.p)} · 60 min</span></div></a>`}).join('')}</div>
   <div class="railb"><button class="btn sec" type="button" data-rail="-1" aria-label="Profes anteriores">←</button><button class="btn sec" type="button" data-rail="1" aria-label="Profes siguientes">→</button></div>
  </div></section>
 
  <section class="band" style="padding-top:0"><div class="wrap">
   <div class="sh2"><h2 class="big2">Así de simple</h2></div>
-  <ol class="steps2"><li style="--c:#F5B83D"><b>1</b><h3>Busca</h3><p>Filtra por ramo, modalidad y horario.</p></li><li style="--c:#7FE0CF"><b>2</b><h3>Compara</h3><p>Hasta 3 profes lado a lado.</p></li><li style="--c:#B9B5FF"><b>3</b><h3>Reserva</h3><p>Tu profe confirma y listo.</p></li><li style="--c:#F2674A"><b>4</b><h3>Avanza</h3><p>Próximos pasos después de cada clase.</p></li></ol>
+  <ol class="steps2"><li><b>1</b><h3>Busca</h3><p>Filtra por ramo, modalidad y horario.</p></li><li><b>2</b><h3>Conversa</h3><p>Diagnóstico gratis de 15 min, si el profe lo ofrece.</p></li><li><b>3</b><h3>Reserva</h3><p>Tu profe confirma y listo.</p></li><li><b>4</b><h3>Avanza</h3><p>Próximos pasos después de cada clase.</p></li></ol>
  </div></section>
 
- <section class="cta"><div class="wrap"><h2 class="mega" style="color:#1B1F3B">¿Partimos?</h2><p style="font-size:19px;max-width:560px">Busca lo que quieres aprender. Si eres apoderado, también tienes tu propio portal.</p><p><a class="btn" href="#explorar">Explorar profes</a> <a class="btn sec" href="#portal-apoderado">Soy apoderado</a></p></div></section>
+ <section class="cta"><div class="wrap"><h2 class="mega">¿Partimos?</h2><p style="font-size:19px;max-width:560px">Busca lo que quieres aprender o conversa gratis 15 minutos con un profe. Si eres apoderado, también tienes tu propio portal.</p><p><a class="btn" href="#explorar">Explorar profes</a> <button class="btn sec" type="button" data-conv>Conversa gratis con un profe</button> <a class="btn sec" href="#portal-apoderado">Soy apoderado</a></p></div></section>
  ${condBlock()}`;
- $('#hs').onsubmit=e=>{e.preventDefault();S.q=$('#q').value.trim();S.cat=detectCat(S.q);S.mod='';S.day='';S.vfull=false;save();go('explorar')};
- // placeholder que rota
+ let need='';
+ $('#hs').onsubmit=e=>{e.preventDefault();S.q=$('#q').value.trim();S.cat=need||detectCat(S.q);S.mod='';S.day='';S.vfull=false;save();go('explorar')};
+ M.querySelectorAll('[data-need]').forEach(b=>b.onclick=()=>{need=b.dataset.need;M.querySelectorAll('[data-need]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ M.querySelectorAll('[data-conv]').forEach(b=>b.onclick=convDlg);
  const ph=['¿Qué quieres aprender?','Prueba: Matemática M2','Prueba: guitarra','Prueba: inglés para viajar','Prueba: química'];let pi=0;
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){clearInterval(window.__ph);window.__ph=setInterval(()=>{const q=$('#q');if(!q){clearInterval(window.__ph);return}if(document.activeElement!==q&&!q.value){pi=(pi+1)%ph.length;q.placeholder=ph[pi]}},2600);
-  const st=$('#stage');st&&st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();st.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-14+'deg');st.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*18+'deg')});st&&st.addEventListener('pointerleave',()=>{st.style.setProperty('--rx','0deg');st.style.setProperty('--ry','0deg')})}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){clearInterval(window.__ph);window.__ph=setInterval(()=>{const q=$('#q');if(!q){clearInterval(window.__ph);return}if(document.activeElement!==q&&!q.value){pi=(pi+1)%ph.length;q.placeholder=ph[pi]}},2600)}
  M.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>{const r=$('#rail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})});
  $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('#rail').scrollBy({left:(e.key==='ArrowRight'?1:-1)*280,behavior:'smooth'})}});
 }
+function convDlg(){dlg('Conversa gratis con un profe',`<p>Es una <strong>conversación de diagnóstico de 15 minutos</strong>, online en la plataforma. Sirve para contarle al profe qué necesitas y ver si es buena combinación. Es voluntaria para el profesor y no se paga.</p><p class="small muted">No es una clase ni tiene costo: es una conversación para conocerse.</p><p><a class="btn" href="#explorar" data-close>Buscar un profe</a> <button class="btn sec" type="button" data-close>Volver</button></p>`)}
 function condBlock(){return `<section class="band" id="cond-home"><div class="wrap"><div class="box cond">
   <h2 style="font-size:26px">Condiciones comerciales</h2><p class="muted">Esto es lo que verá el apoderado al pagar. Lo marcado [POR DEFINIR] aún no está confirmado.</p>
-  <dl class="kv"><dt>Precio por clase</dt><dd>El que fija cada profesor, por ejemplo $25.000 a $30.000.</dd><dt>Tarifa del sitio</dt><dd>${clp(FEE)} por clase, en partes iguales. La familia paga el precio de la clase más ${clp(HALF)}. El profesor recibe el precio completo y paga aparte sus ${clp(HALF)}: por cada clase o todo junto a fin de mes, como prefiera. Ejemplo: clase de $30.000 → la familia paga $32.500, el profesor recibe $30.000 y paga $2.500.</dd><dt>Reserva</dt><dd>Cuando ambas partes coinciden, ${RULES.lead}. El profesor debe confirmarla ${RULES.confirm}</dd><dt>Cancelación de la familia</dt><dd>Gratis ${RULES.cancel} Si no hay respuesta, o no hay justificación, el cargo se aplica en el cobro de fin de mes.</dd><dt>Cancelación del profesor</dt><dd>Mismos porcentajes, que paga a Paralelepípedo. Además, avisar con menos de 24 horas o el mismo día suma una penalización. Con 3 penalizaciones la cuenta se cierra para siempre.</dd><dt>Medios de pago</dt><dd>${PD}</dd><dt>Cuándo se cobra</dt><dd>${PD}</dd><dt>Boleta o factura</dt><dd>${PD}</dd><dt>Ausencia o cambio de profesor</dt><dd>Reemplazo verificado solo con tu confirmación · plazos ${PD}</dd></dl>
+  <dl class="kv"><dt>Precio de la clase</dt><dd>Lo fija cada profesor: mínimo ${clp(10000)}, solo en escalones de ${clp(5000)}. Puede cobrar distinto según la duración (30, 60 o 90 min). La duración se muestra siempre junto al precio.</dd><dt>Tarifa del sitio</dt><dd>10% la familia y 10% el profesor, sobre el precio de la clase. La familia paga su 10% encima del precio (con el portal incluido). El profesor recibe el precio completo y paga su 10% aparte. Ejemplo: clase de $30.000 → la familia paga $33.000, al profesor le quedan $27.000 y Paralelepípedo recibe $6.000.</dd><dt>Primera clase de cada estudiante</dt><dd>Paralelepípedo cubre el 10% de la familia: pagas solo el precio de la clase. Desde la segunda clase se cobra la tarifa y se avisa al reservar, con la tarifa tachada.</dd><dt>Conversación de diagnóstico</dt><dd>Gratis, de 15 minutos, online en la plataforma. Es voluntaria para el profesor y no se paga. Es una conversación, no una clase.</dd><dt>Reserva</dt><dd>Cuando ambas partes coinciden, ${RULES.lead}. El profesor debe confirmarla ${RULES.confirm}</dd><dt>Cancelación de la familia</dt><dd>Gratis ${RULES.cancel} Si no hay respuesta, o no hay justificación, el cargo se aplica en el cobro de fin de mes.</dd><dt>Cancelación del profesor</dt><dd>Mismos porcentajes, que paga a Paralelepípedo. Además, avisar con menos de 24 horas o el mismo día suma una penalización. Con 3 penalizaciones la cuenta se cierra para siempre.</dd><dt>Grabaciones</dt><dd>Solo se graba la primera clase de cada profesor con un estudiante y las clases que pida el apoderado. En las clases online el apoderado puede entrar sin avisar, hay botón de alerta y queda registro del chat y de las entradas y salidas. La imagen del estudiante nunca se graba.</dd><dt>Medios de pago</dt><dd>${PD}</dd><dt>Cuándo se cobra</dt><dd>${PD}</dd><dt>Boleta o factura</dt><dd>${PD}</dd><dt>Ausencia o cambio de profesor</dt><dd>Reemplazo verificado solo con tu confirmación · plazos ${PD}</dd></dl>
  </div></div></section>`}
 
 function detectCat(q){const n=norm(q);if(!n)return '';for(const c in CATS){const cn=norm(CATS[c].n);if(n===c||n===cn||cn.split(' ').includes(n))return c}return ''}
@@ -476,7 +533,7 @@ function card(t){const on=S.cmp.includes(t.id);return `<article class="tc">${av(
    <div class="tags">${pedTag(t)}${ctag(t.cat)}${t.s.map(s=>`<span class="tag" style="background:var(--soft)">${esc(s)}</span>`).join('')}</div>
    <p class="small" style="margin:0 0 8px">${esc(modTxt(t))} · ${esc(t.lv)} · Próximo horario: <strong>${level(t)==='block'?'sin reservas por ahora':nextSlot(t)}</strong></p>
    ${badge(t)}</div>
-  <div class="act"><p class="small" style="margin:0">Precio por clase<br><strong style="font-size:18px;white-space:nowrap">${clp(t.p)}</strong> ${EJ}</p><a class="btn" href="#perfil-${t.id}">Ver perfil</a>
+  <div class="act"><p class="small" style="margin:0">Precio por clase<br><strong style="font-size:18px;white-space:nowrap">${priceLbl(t)}</strong> ${EJ}</p><a class="btn" href="#perfil-${t.id}">Ver perfil</a>
    <label class="cmp"><input type="checkbox" data-cmp="${t.id}" ${on?'checked':''}> Comparar</label></div></article>`}
 function vResults(){
  setTitle('Explorar clases');
@@ -507,7 +564,7 @@ function loadRes(){
   R.setAttribute('aria-busy','false');
   if(sim()==='err'){R.innerHTML=`<div class="state err" role="alert"><h2>No pudimos cargar los profesores</h2><p style="margin-inline:auto">Es un problema nuestro, no de tu conexión. Tus filtros quedaron guardados.</p><button class="btn" id="retry">Reintentar</button></div>`;$('#count').textContent='Error al cargar';$('#retry').onclick=()=>{$('#sim').value='ok';loadRes()};return}
   const r=filtered();$('#count').textContent=r.length+(r.length===1?' profesor':' profesores')+' · datos de ejemplo';$('#live').textContent=$('#count').textContent;
-  if(!r.length){R.innerHTML=`<div class="state"><svg viewBox="0 0 120 90" aria-hidden="true"><polygon fill="#FFEFC2" points="60,6 104,30 60,52 16,30"/><polygon fill="#E4E2FF" points="14,36 56,58 56,86 14,64"/><polygon fill="#FFE1DA" points="64,58 106,36 106,64 64,86"/></svg><h2>No encontramos profesores con esa combinación</h2><p style="margin-inline:auto">Prueba quitando un filtro o busca algo parecido.</p><div class="sugg" style="justify-content:center">${S.day?'<button data-unset="day">Quitar día</button>':''}${S.mod?'<button data-unset="mod">Quitar modalidad</button>':''}${S.vfull?'<button data-unset="vfull">Incluir carreras afines</button>':''}${S.q?'<button data-unset="q">Borrar búsqueda</button>':''}<a class="btn sec" href="#ayuda">Pedir que busquemos por ti</a></div></div>`;return}
+  if(!r.length){R.innerHTML=`<div class="state"><svg viewBox="0 0 120 90" aria-hidden="true"><polygon fill="#ECECEE" points="60,6 104,30 60,52 16,30"/><polygon fill="#ECECEE" points="14,36 56,58 56,86 14,64"/><polygon fill="#FF4500" points="64,58 106,36 106,64 64,86"/></svg><h2>No encontramos profesores con esa combinación</h2><p style="margin-inline:auto">Prueba quitando un filtro o busca algo parecido.</p><div class="sugg" style="justify-content:center">${S.day?'<button data-unset="day">Quitar día</button>':''}${S.mod?'<button data-unset="mod">Quitar modalidad</button>':''}${S.vfull?'<button data-unset="vfull">Incluir carreras afines</button>':''}${S.q?'<button data-unset="q">Borrar búsqueda</button>':''}<a class="btn sec" href="#ayuda">Pedir que busquemos por ti</a></div></div>`;return}
   R.innerHTML=`<div class="list">${r.map(card).join('')}</div>`;drawTray();
  },sim()==='slow'?2200:450);
 }
@@ -515,7 +572,7 @@ function drawTray(){const el=$('#tray');if(!el)return;const n=S.cmp.length;el.in
  if(n){$('#opencmp').onclick=openCmp;$('#clrcmp').onclick=()=>{S.cmp=[];save();document.querySelectorAll('[data-cmp]').forEach(i=>i.checked=false);drawTray()}}}
 function openCmp(){const L=S.cmp.map(id=>T.find(t=>t.id===id)).filter(Boolean);
  dlg('Comparar profesores',`<div style="overflow-x:auto"><table class="ctab"><thead><tr><th scope="col"><span class="sr">Dato</span></th>${L.map(t=>`<th scope="col">${esc(t.n)}</th>`).join('')}</tr></thead><tbody>
- ${[['Materia',t=>t.s.join(', ')],['Formación',t=>t.ped?'Pedagogo/a':'Carrera afín'],['Modalidad',modTxt],['Niveles',t=>t.lv],['Experiencia',t=>t.exp],['Verificación',verLine],['Credenciales',t=>t.cred.map(c=>esc(c[0])).join('<br>')],['Próximo horario',nextSlot],['Precio por clase',t=>clp(t.p)],['',t=>`<a class="btn" href="#perfil-${t.id}" data-close>Ver perfil</a>`]].map(([k,f])=>`<tr><th scope="row">${k}</th>${L.map(t=>`<td>${f(t)}</td>`).join('')}</tr>`).join('')}
+ ${[['Materia',t=>t.s.join(', ')],['Formación',t=>t.ped?'Pedagogo/a':'Carrera afín'],['Modalidad',modTxt],['Niveles',t=>t.lv],['Experiencia',t=>t.exp],['Verificación',verLine],['Credenciales',t=>t.cred.map(c=>esc(c[0])).join('<br>')],['Próximo horario',nextSlot],['Precio por clase',priceLbl],['',t=>`<a class="btn" href="#perfil-${t.id}" data-close>Ver perfil</a>`]].map(([k,f])=>`<tr><th scope="row">${k}</th>${L.map(t=>`<td>${f(t)}</td>`).join('')}</tr>`).join('')}
  </tbody></table></div><p class="small muted" style="margin-top:12px">Todos los profesores son datos de ejemplo.</p>`)}
 
 /* ---------- Diálogo ---------- */
@@ -542,7 +599,8 @@ function vProfile(id){
   <p class="small muted">${esc(modTxt(t))} · semana del 7 de diciembre ${EJ}</p>
   <div class="days" role="group" aria-label="Día">${days.map(d=>`<button class="day" data-day="${d}" aria-pressed="${d===sd}">${d}<br><span class="small">${(t.a[d]||[]).filter(h=>!t.busy.includes(d+' '+h)).length} libres</span></button>`).join('')}</div>
   <div class="slots" id="slots" role="group" aria-label="Hora"></div>
-  <div class="sumrow" style="margin-top:12px"><span>Precio por clase</span><strong>${clp(t.p)}</strong></div>
+  <div class="sumrow" style="margin-top:12px"><span>Precio por clase · ${DUR} min</span><strong>${clp(t.p)}</strong></div>
+  <p class="small muted" style="margin:8px 0 0">1.ª clase: pagas solo ${clp(t.p)} (Paralelepípedo cubre la tarifa de la familia). Desde la 2.ª: ${clp(t.p+familyFee(t.p))}.</p>
   <p id="pick" class="small" aria-live="polite" style="margin:12px 0"></p>
   ${level(t)==='block'?'<p class="alert" style="margin:0">Este perfil no recibe reservas por ahora.</p>':'<a class="btn" style="width:100%" id="toRes" href="#reserva">Continuar a la reserva</a>'}
   <p class="small muted" style="margin:10px 0 0">No se cobra nada en este paso. Reservas ${RULES.lead}; el profesor debe confirmar.</p></div></aside></div></div>`;
@@ -588,16 +646,16 @@ function vBook(){
   <div class="sumrow"><span>Verificación</span>${verLine(t)}</div>
   <a href="#perfil-${t.id}" class="small" style="display:inline-flex;min-height:44px;align-items:center">Cambiar horario</a>
   <h3 style="margin-top:12px">Pago</h3>
-  <div class="sumrow"><span>Precio del profesor</span><span>${clp(t.p)}</span></div>
-  <div class="sumrow"><span>Tu parte de la tarifa del sitio</span><span>${clp(HALF)}</span></div>
-  <div class="sumrow"><span><strong>Total a pagar</strong></span><strong>${clp(t.p+HALF)}</strong></div>
-  <p class="small muted" style="margin:6px 0">La tarifa del sitio es de ${clp(FEE)} por clase: ${clp(HALF)} los paga la familia y ${clp(HALF)} el profesor, aparte.</p>
+  <div class="sumrow"><span>Precio de la clase (${DUR} min)</span><span>${clp(t.p)}</span></div>
+  <div class="sumrow"><span>Tarifa familia (10%)</span><span><s>${clp(familyFee(t.p))}</s> cubierta en tu 1.ª clase</span></div>
+  <div class="sumrow"><span><strong>Total a pagar</strong></span><strong>${clp(t.p)}</strong></div>
+  <p class="small muted" style="margin:6px 0">Es tu primera clase con este estudiante: Paralelepípedo cubre el 10% de la familia, así que pagas solo el precio. Desde la segunda clase pagarás ${clp(t.p+familyFee(t.p))} (precio + 10%). El profesor recibe ${clp(t.p)} y paga su 10% (${clp(profFee(t.p))}) aparte.</p>
   <div class="sumrow"><span>Cancelación gratis</span><span>hasta 48 h antes</span></div><p class="small muted" style="margin:4px 0">Después: 25% entre 48 y 24 h, 50% con menos de 24 h. Sin cargo ante una emergencia justificada.</p><div class="sumrow"><span>Medio de pago</span>${PD}</div>
   <h3 style="margin-top:14px">Contacto y cambios</h3><p class="small" style="margin:6px 0">Toda la coordinación ocurre en el chat de la plataforma y el apoderado ve todos los mensajes. Si el profesor no puede hacer la clase, te proponemos un reemplazo verificado y <strong>solo cambia si tú lo confirmas</strong>.</p>
  </div></aside></div></div>`;
  const who=()=>M.querySelector('[name=who]:checked').value;
  const mod=()=>(M.querySelector('[name=mod]:checked')||{}).value||t.mod[0];
- const MN={Online:'Sala Paralelepípedo: videollamada y chat dentro de la plataforma. Se graba la imagen del profesor y el audio de ambos; la imagen del estudiante nunca.',Presencial:'En '+t.com+'. Se coordina por el chat de la plataforma y el profesor marca el inicio y término de la clase en la app. Un adulto responsable debe estar presente y atento durante toda la clase.'};
+ const MN={Online:'Sala Paralelepípedo: videollamada y chat dentro de la plataforma. Solo se graba la primera clase de este profesor con el estudiante y las clases que pida el apoderado; la imagen del estudiante nunca se graba. El apoderado puede entrar sin avisar.',Presencial:'En '+t.com+'. Se coordina por el chat de la plataforma y el profesor marca el inicio y término de la clase en la app. Un adulto responsable debe estar presente y atento durante toda la clase.'};
  const upd=()=>{$('#prescb').hidden=mod()!=='Presencial';$('#summod').textContent=mod()+(mod()==='Presencial'?' · '+t.com:' · Sala Paralelepípedo');$('#modnote').textContent=MN[mod()]};upd();
  M.querySelectorAll('[name=mod]').forEach(r=>r.onchange=upd);
  M.querySelectorAll('[name=who]').forEach(r=>r.onchange=()=>{$('#apo').hidden=who()==='yo'});
@@ -620,9 +678,9 @@ function vDone(){
  const r=S.res,t=r&&T.find(x=>x.id===r.t);setTitle('Reserva confirmada');
  if(!t){M.innerHTML=`<div class="wrap band"><div class="state"><h1 style="font-size:32px">No hay una reserva reciente</h1><a class="btn" href="#explorar">Explorar profesores</a></div></div>`;return}
  const on=r.mod!=='Presencial';
- M.innerHTML=`<div class="wrap band done"><svg viewBox="0 0 120 90" width="140" aria-hidden="true"><polygon fill="#F5B83D" points="60,6 104,30 60,52 16,30"/><polygon fill="#3A36D6" points="14,36 56,58 56,86 14,64"/><polygon fill="#F2674A" points="64,58 106,36 106,64 64,86"/></svg>
+ M.innerHTML=`<div class="wrap band done"><svg viewBox="0 0 120 90" width="140" aria-hidden="true"><polygon fill="#FF4500" points="60,6 104,30 60,52 16,30"/><polygon fill="#0B0B0C" points="14,36 56,58 56,86 14,64"/><polygon fill="#FF4500" points="64,58 106,36 106,64 64,86"/></svg>
  <h1>Solicitud enviada</h1><p class="small muted">El historial de reservas, pagos y cambios quedará en tu cuenta.</p><p style="margin-inline:auto;font-size:18px">Pediste una clase para ${esc(r.sn)} con <strong>${esc(t.n)}</strong> el <strong>${esc(r.slot)}</strong>, ${on?'online en la Sala Paralelepípedo':'presencial en '+esc(t.com)}.</p>
- <div class="box" style="text-align:left"><h2 style="font-size:22px">Qué pasa ahora</h2><ol style="padding-left:20px;margin:0"><li>${esc(t.n.split(' ')[0])} debe confirmar la clase ${RULES.confirm} Te avisamos apenas responda.</li>${r.who==='menor'?'<li>Revisamos el vínculo con los documentos. Si no podemos confirmar el parentesco, te pediremos un certificado antes de la clase.</li>':''}<li>${on?'La clase ocurre en la Sala Paralelepípedo, con videollamada y chat dentro de la plataforma. Se graba la imagen del profesor, lo compartido en pantalla y el audio de ambos; la imagen del estudiante nunca se graba.':'El profesor marca en la app el inicio y el término de la clase, y debe haber un adulto responsable en el lugar.'}</li><li>${r.who==='menor'?'Ves todos los mensajes entre el profesor y el estudiante en el chat.':'Recibirás los mensajes del profesor en el chat.'}</li><li>Después de cada clase, el profesor deja su feedback en <a href="#seguimiento">Seguimiento</a> y a fin de mes recibes el resumen.</li><li>Puedes cancelar gratis ${RULES.cancel}</li><li>Si el profesor no puede, te proponemos un reemplazo verificado; solo cambia si tú lo confirmas.</li></ol></div>
+ <div class="box" style="text-align:left"><h2 style="font-size:22px">Qué pasa ahora</h2><ol style="padding-left:20px;margin:0"><li>${esc(t.n.split(' ')[0])} debe confirmar la clase ${RULES.confirm} Te avisamos apenas responda.</li>${r.who==='menor'?'<li>Revisamos el vínculo con los documentos. Si no podemos confirmar el parentesco, te pediremos un certificado antes de la clase.</li>':''}<li>${on?'La clase ocurre en la Sala Paralelepípedo, con videollamada y chat dentro de la plataforma. Solo se graba la primera clase de este profesor con el estudiante y las clases que pida el apoderado; la imagen del estudiante nunca se graba. El apoderado puede entrar sin avisar.':'El profesor marca en la app el inicio y el término de la clase, y debe haber un adulto responsable en el lugar.'}</li><li>${r.who==='menor'?'Ves todos los mensajes entre el profesor y el estudiante en el chat.':'Recibirás los mensajes del profesor en el chat.'}</li><li>Después de cada clase, el profesor deja su feedback en <a href="#seguimiento">Seguimiento</a> y a fin de mes recibes el resumen.</li><li>Puedes cancelar gratis ${RULES.cancel}</li><li>Si el profesor no puede, te proponemos un reemplazo verificado; solo cambia si tú lo confirmas.</li></ol></div>
  <p><a class="btn" href="#portal-apoderado">Ir a mi portal</a> <a class="btn sec" href="#ayuda">Ayuda y reporte</a></p><p class="small muted">Prototipo: no se hizo ninguna reserva real.</p></div>`;
 }
 
@@ -690,7 +748,7 @@ const chatBox=(me,ro)=>`<div class="chat" id="chat" aria-live="polite">${chat().
 function bindChat(me){const f=$('#chatf');if(!f)return;f.onsubmit=e=>{e.preventDefault();const v=$('#chatin').value.trim();if(!v)return;S.msgs=S.msgs||[];
  if(/(\+?56)?\s?9\s?\d{4}\s?\d{4}|@|instagram|whatsapp|wsp|tiktok/i.test(v))S.msgs.push({w:'sys',x:'Ocultamos un mensaje porque tenía datos de contacto. Toda la comunicación ocurre aquí.',h:'ahora'});
  else S.msgs.push({w:me,x:v,h:'ahora'});save();route()}}
-function recList(){return REC.map(r=>`<div class="cl"><div><strong>${esc(r.c)}</strong><br><span class="small muted">${esc(r.r)} · ${r.hasta?'disponible hasta el '+r.hasta:esc(r.reg)}</span></div>${r.hasta?`<button class="btn sec" type="button" data-play="${esc(r.c)}">Ver</button>`:'<span class="st no">Archivada</span>'}</div>`).join('')+`<p class="small muted" style="margin:10px 0 0">Se graba la imagen del profesor, lo compartido en pantalla y el audio de ambos; la imagen del estudiante nunca. Solo se reproduce aquí, sin descarga, con tu nombre como marca de agua. Se borra sola después de una semana (clases semanales) o un mes (clase mensual).</p>`}
+function recList(){return REC.map(r=>`<div class="cl"><div><strong>${esc(r.c)}</strong><br><span class="small muted">${esc(r.r)} · ${r.hasta?'disponible hasta el '+r.hasta:esc(r.reg)}</span></div>${r.hasta?`<button class="btn sec" type="button" data-play="${esc(r.c)}">Ver</button>`:'<span class="st no">Archivada</span>'}</div>`).join('')+`<p class="small muted" style="margin:10px 0 0">Solo se graba la primera clase de cada profesor con un estudiante y las clases que pida el apoderado. Se graba la imagen del profesor, lo compartido en pantalla y el audio de ambos; la imagen del estudiante nunca. Solo se reproduce aquí, sin descarga, con tu nombre como marca de agua.</p>`}
 function portalHead(cur,title,sub){return `<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">Portales</span></nav>
  <p class="small muted" style="margin:0">Prototipo: cambia de portal para ver cómo se conecta cada acción ${EJ}</p>${ptabs(cur)}
  <div class="resh"><div><h1 style="font-size:clamp(30px,4vw,44px)">${title}</h1><p class="muted" style="margin:0">${sub}</p></div>`}
@@ -707,7 +765,7 @@ function vPortalApo(){
   <section class="box"><h2 style="font-size:22px">Feedback de los profesores</h2>${FB.map(f=>{const n=f.cls.length+(S.fbAdd||[]).filter(x=>x.r===f.id).length;return `<div class="cl"><div><strong>${esc(f.ramo)}</strong><br><span class="small muted">${n} clases con feedback</span></div><a class="btn sec" href="#seguimiento" data-fbgo="${f.id}">Ver</a></div>`}).join('')}<span class="also">Solo tú y cada profesor lo ven. El estudiante recibe solo los próximos pasos.</span></section>
   <section class="box"><h2 style="font-size:22px">Chat de Martina con Camila</h2>${chatBox('apo',true)}<span class="also">Lo escriben el estudiante y el profesor. Tú lo supervisas.</span></section>
   <section class="box"><h2 style="font-size:22px">Grabaciones</h2>${recList()}</section>
-  <section class="box"><h2 style="font-size:22px">Pagos</h2><div class="cl"><div>Clase 2 dic · Camila Rojas<br><span class="small muted">$30.000 + ${clp(HALF)} tarifa</span></div><strong>$32.500</strong></div><div class="cl"><div>Clase 20 nov · Antonia Muñoz<br><span class="small muted">$27.000 + ${clp(HALF)} tarifa</span></div><strong>$29.500</strong></div><span class="also">Medio de pago y comprobante ${PD}</span></section>
+  <section class="box"><h2 style="font-size:22px">Pagos</h2><div class="cl"><div>Clase 2 dic · Camila Rojas<br><span class="small muted">$30.000 + ${clp(familyFee(30000))} tarifa</span></div><strong>${clp(30000+familyFee(30000))}</strong></div><div class="cl"><div>Clase 20 nov · Antonia Muñoz<br><span class="small muted">$25.000 + ${clp(familyFee(25000))} tarifa</span></div><strong>${clp(25000+familyFee(25000))}</strong></div><span class="also">Medio de pago y comprobante ${PD}</span></section>
  </div></div>`;
  M.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>cancelDlg(b.dataset.cancel,'apo'));
  M.querySelector('[data-revoke]').onclick=()=>{if(S.revoked)return;dlg('¿Revocar la autorización de Martina?',`<p>Se cancelarán sus clases futuras y no podrá reservar hasta que vuelvas a autorizar. Las clases ya pagadas se reembolsan según la política ${PD}</p><p><button class="btn red" type="button" id="dorev">Sí, revocar</button> <button class="btn sec" type="button" data-close>Volver</button></p>`);$('#dorev').onclick=()=>{S.revoked=true;S.cst=S.cst||{};allCls().forEach(c=>{if(c.st!=='rechazada')S.cst[c.id]='cancelada'});save();closeDlgSilent();vPortalApo()}};
@@ -748,9 +806,9 @@ function vPortalProf(){
    <span class="also">Solo lo ve el apoderado. El estudiante recibe los próximos pasos. Se suma al resumen del mes.</span></section>
   <section class="box"><h2 style="font-size:22px">Chat con Martina</h2>${chatBox('prof',false)}<span class="also">El apoderado supervisa este chat.</span></section>
   <section class="box"><h2 style="font-size:22px">Mis documentos</h2><ul class="checks"><li><span class="i" aria-hidden="true">✓</span><div><strong>Inhabilidades con menores</strong> · vigente hasta el 12 may 2027</div></li><li><span class="i" aria-hidden="true">✓</span><div><strong>Certificado de antecedentes</strong> · vigente hasta el 12 may 2027</div></li><li><span class="i" aria-hidden="true">✓</span><div><strong>Pedagogía en Matemática</strong> · verificado</div></li></ul><span class="also">Se renuevan ${RULES.renov.toLowerCase()}. Te avisamos 30 días antes; si vencen, tu perfil se pausa. Solo el equipo de verificación ve tus documentos.</span></section>
-  <section class="box"><h2 style="font-size:22px">Ganancias de noviembre</h2><div class="sumrow"><span>Recibes por 3 clases × $30.000</span><strong>$90.000</strong></div><div class="sumrow"><span>Tu parte de la tarifa (3 × ${clp(HALF)})</span><span>$7.500</span></div>
+  <section class="box"><h2 style="font-size:22px">Ganancias de noviembre</h2><div class="sumrow"><span>Recibes por 3 clases × $30.000</span><strong>$90.000</strong></div><div class="sumrow"><span>Tu 10% (3 × ${clp(profFee(30000))})</span><span>−${clp(3*profFee(30000))}</span></div><div class="sumrow"><span>Te quedan</span><strong>${clp(3*profNet(30000))}</strong></div>
    <fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:600;margin-bottom:6px">¿Cómo pagas tu parte?</legend><div class="radio"><label><input type="radio" name="feem" value="clase" ${S.feem!=='mes'?'checked':''}> Se descuenta de cada clase</label><label><input type="radio" name="feem" value="mes" ${S.feem==='mes'?'checked':''}> Todo junto a fin de mes</label></div></fieldset>
-   <p class="small" id="feetxt" style="margin:8px 0 0">${S.feem==='mes'?'Recibes $90.000 por tus clases y el 30 de noviembre pagas $7.500.':'Recibes $27.500 por cada clase: $82.500 en total.'}</p><span class="also">Fecha de pago a profesores ${PD}</span></section>
+   <p class="small" id="feetxt" style="margin:8px 0 0">${S.feem==='mes'?'Recibes $90.000 por tus clases y el 30 de noviembre pagas $9.000.':'Recibes $27.000 por cada clase: $81.000 en total.'}</p><span class="also">Fecha de pago a profesores ${PD}</span></section>
  </div></div>`;
  M.querySelectorAll('[name=feem]').forEach(r=>r.onchange=()=>{S.feem=r.value;save();vPortalProf()});
  M.querySelectorAll('[data-pcancel]').forEach(b=>b.onclick=()=>cancelDlg(b.dataset.pcancel,'prof'));
@@ -813,7 +871,7 @@ function vVer(){
 /* ---------- Ayuda ---------- */
 function vHelp(){
  setTitle('Ayuda y protección');
- const R=[['Vínculo verificado con documento','Un estudiante menor de 18 solo toma clases si su apoderado lo autorizó. Verificamos el vínculo con los documentos de identidad; si no alcanza para confirmar el parentesco, pedimos un certificado de nacimiento o la resolución de tutela.'],['Online o presencial, a elección de la familia','Ustedes eligen la modalidad que el profesor ofrece. Las reglas cambian un poco en cada caso.'],['Online: todo pasa dentro de la Sala Paralelepípedo','Videollamada y chat ocurren dentro de la plataforma, sin apps externas. Solo entran el estudiante y su profesor, y el apoderado puede ver el chat.'],['Grabaciones sin la imagen del estudiante','Se graba la imagen del profesor, lo que comparte en pantalla y el audio de ambos; la imagen del estudiante nunca se graba ni se muestra. Se reproducen solo aquí, sin descarga ni envío, y se borran solas: una semana después si hay clases semanales, o un mes si la clase es mensual.'],['Presencial: coordinación en el chat y un adulto cerca','Todo se acuerda por el chat de la plataforma. El profesor marca en la app el inicio y el término de la clase, y debe haber un adulto responsable en el lugar.'],['Ningún cambio de profesor sin tu confirmación','Si el profesor falta o deja de hacer clases, te proponemos un reemplazo verificado y le traspasamos el objetivo y el feedback solo si tú lo apruebas.'],['Alerta roja: primero revisamos, después decidimos juntos','El apoderado tiene un botón de alerta roja en su portal. Llega de inmediato a los directores y al equipo, y una persona calificada contacta a la familia. Revisamos la grabación en el momento exacto y decidimos con el apoderado: aclarar y cerrar, tomar medidas con el profesor o, si es grave, ir a las autoridades. Si el estudiante pide ayuda, avisamos a su apoderado.'],['Presencial: la supervisión es de la familia','En las clases en la casa del estudiante, un adulto responsable debe estar presente y atento. Paralelepípedo no puede supervisar lo que ocurre ahí.']];
+ const R=[['Vínculo verificado con documento','Un estudiante menor de 18 solo toma clases si su apoderado lo autorizó. Verificamos el vínculo con los documentos de identidad; si no alcanza para confirmar el parentesco, pedimos un certificado de nacimiento o la resolución de tutela.'],['Online o presencial, a elección de la familia','Ustedes eligen la modalidad que el profesor ofrece. Las reglas cambian un poco en cada caso.'],['Online: todo pasa dentro de la Sala Paralelepípedo','Videollamada y chat ocurren dentro de la plataforma, sin apps externas. Entran el estudiante y su profesor. El apoderado puede ver el chat y entrar sin avisar.'],['Grabaciones: solo la primera clase y las que pidas','Solo se graba la primera clase de cada profesor con un estudiante y las clases que pida el apoderado. Se graba la imagen del profesor, lo compartido en pantalla y el audio de ambos; la imagen del estudiante nunca se graba ni se muestra. Se reproducen solo aquí, sin descarga ni envío. En las clases online hay botón de alerta y queda registro del chat y de las entradas y salidas.'],['Presencial: coordinación en el chat y un adulto cerca','Todo se acuerda por el chat de la plataforma. El profesor marca en la app el inicio y el término de la clase, y debe haber un adulto responsable en el lugar.'],['Ningún cambio de profesor sin tu confirmación','Si el profesor falta o deja de hacer clases, te proponemos un reemplazo verificado y le traspasamos el objetivo y el feedback solo si tú lo apruebas.'],['Alerta roja: primero revisamos, después decidimos juntos','El apoderado tiene un botón de alerta roja en su portal. Llega de inmediato a los directores y al equipo, y una persona calificada contacta a la familia. Revisamos la grabación en el momento exacto y decidimos con el apoderado: aclarar y cerrar, tomar medidas con el profesor o, si es grave, ir a las autoridades. Si el estudiante pide ayuda, avisamos a su apoderado.'],['Presencial: la supervisión es de la familia','En las clases en la casa del estudiante, un adulto responsable debe estar presente y atento. Paralelepípedo no puede supervisar lo que ocurre ahí.']];
  const P=[['Agenda','Clase que no se hizo, atraso o cambio de horario.','Confirmamos que lo recibimos, te decimos quién lo lleva y te proponemos una solución o un reemplazo.'],['Dinero','Cobro, devolución, reembolso o comprobante.','Confirmamos que lo recibimos, revisamos el pago y te decimos el siguiente paso y su plazo.'],['Conducta','Algo incómodo, inapropiado o que te preocupa.','Alerta roja. Te contactamos de inmediato, revisamos la grabación y decidimos contigo: aclarar, tomar medidas con el profesor o acudir a las autoridades si es grave.']];
  M.innerHTML=`<div class="wrap doc"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">Ayuda y protección</span></nav>
  <h1>Ayuda y protección</h1><p style="font-size:18px">Reglas claras para clases con menores de edad, y dónde pedir ayuda dentro y fuera de la plataforma.</p>
@@ -825,7 +883,7 @@ function vHelp(){
  <p class="small muted">Agenda y dinero: respuesta en horario de soporte, plazo ${PD} · Conducta: alerta roja, atención inmediata.</p>
  <h2 id="h">Contacto con Paralelepípedo</h2><div class="box"><dl class="kv"><dt>Horario de soporte</dt><dd>${PD}</dd><dt>Chat de ayuda</dt><dd>${PD}</dd><dt>Correo</dt><dd>${PD}</dd><dt>Alertas rojas</dt><dd>Las ve todo el equipo de administración. Cualquier persona calificada del equipo atiende a la familia de inmediato, y los directores deciden los pasos siguientes junto al apoderado.</dd></dl></div>
  <h2 id="u">Si hay riesgo para un niño, niña o adolescente</h2>
- <div class="sos"><p>No esperes nuestra respuesta: llama a las autoridades.</p><div class="fg"><div><span class="num">133</span>Carabineros, emergencias</div><div><span class="num">147</span>Fono Niños de Carabineros</div><div><span class="num">134</span>PDI</div></div><p class="small" style="margin:16px 0 0;color:#D9DAE6">Revisar números con el equipo legal antes de publicar.</p></div>
+ <div class="sos"><p>No esperes nuestra respuesta: llama a las autoridades.</p><div class="fg"><div><span class="num">133</span>Carabineros, emergencias</div><div><span class="num">147</span>Fono Niños de Carabineros</div><div><span class="num">134</span>PDI</div></div><p class="small" style="margin:16px 0 0;color:#D4D4D8">Revisar números con el equipo legal antes de publicar.</p></div>
  <h2 id="f">Preguntas frecuentes</h2>
  <details class="box"><summary style="min-height:44px;font-weight:600;cursor:pointer">¿Puedo cancelar una clase?</summary><p>Sí, gratis ${RULES.cancel} Si fue una emergencia, responde a nuestro mensaje con una constancia y no se cobra. Si no respondes o no hay justificación, el cargo se suma al cobro de fin de mes.</p></details>
  <details class="box"><summary style="min-height:44px;font-weight:600;cursor:pointer">¿Cómo pago?</summary><p>Medios de pago y momento del cobro ${PD}</p></details>
