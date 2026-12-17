@@ -1,43 +1,30 @@
-# Encargo: nuevo logo de Paralelepípedo
+# Logo de Paralelepípedo
 
-## Idea
-El logo **es un paralelepípedo** dibujado como figura geométrica de cuaderno: un volumen en perspectiva, con las aristas visibles en línea sólida y las ocultas en línea punteada. Puede ser un **cubo** en vez de un rectángulo, visto desde el mismo ángulo y perspectiva que la referencia.
+## Decisión vigente
+El logo son **cuatro diagonales de un paralelepípedo que se cruzan en el centro**. Va en un solo color (usa `currentColor`), sin caja y sin letras. Se reconoce a 16 px y a tamaño grande.
 
-Referencia: `docs/referencias/paralelepipedo-referencia.webp`.
+## Archivo oficial
+- Ruta: `assets/logo/logo.svg`.
+- Código exacto, sin modificarlo:
 
-## Qué tomar de la referencia
-- **Solo la estructura y los resaltados**, no los colores, letras ni estilo de ilustración:
-  - Volumen en alambre (wireframe) visto desde arriba y en diagonal.
-  - Aristas ocultas en línea punteada: es lo que lo hace leer como «geometría».
-  - **Un vértice resaltado** con un punto de color.
-  - **Una arista resaltada** con un trazo de color.
-- No copies la ilustración ni el diseño de esa imagen: es solo una referencia del concepto.
+```html
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.2 -2.9 126.4 213.8" fill="none"><path fill-rule="evenodd" fill="currentColor" d="M71.3,67.6L79.8,25.1L68.1,22.8L58.7,69.5L47.9,-0.9L36.0,0.9L48.3,80.4L4.8,20.4L-4.8,27.5L50.8,104.4L-5.2,205.0L5.2,210.9L44.6,140.3L36.1,182.8L47.8,185.1L57.2,138.4L68.0,208.9L79.9,207.0L67.7,127.6L111.1,187.5L120.8,180.4L65.1,103.5L121.2,2.9L110.7,-2.9Z"/></svg>
+```
 
-## Qué tiene que lograr
-- **Ultra identificable**: se reconoce a 16 px (favicon) y a 1.000 px.
-- **Moderno**, no escolar: trazos limpios, proporciones cuidadas y esquinas y terminaciones pensadas. Que se sienta marca de tecnología para jóvenes, no lámina de geometría.
-- Funciona en una tinta (monocromático), en positivo y en negativo.
-- El vértice y la arista resaltados pueden ser el sello de la marca: por ejemplo, el punto puede funcionar solo como isotipo mínimo o animarse en la web.
-
-## Exploración pedida
-1. Haz **al menos 6 variantes** en SVG, en `assets/logo/exploracion/`. Varía:
-   - Cubo frente a paralelepípedo alargado.
-   - Grosor del trazo, de fino a grueso.
-   - Punteado clásico frente a punteado más gráfico (puntos redondos o trazos cortos).
-   - Qué vértice y qué arista se resaltan, y cómo (punto relleno, anillo, trazo grueso, color).
-   - Versión con caras rellenas en tonos frente a solo alambre.
-2. Para cada variante, prueba cómo se ve a **16, 32, 64 y 256 px**, y descarta las que se empastan a 16 px.
-3. Elige **una** y entrégala en archivos separados, editables y con trazos convertidos a contornos:
-   - `assets/logo/nuevo/isotipo.svg` (solo el símbolo)
-   - `assets/logo/nuevo/logo-horizontal.svg` (símbolo + «Paralelepípedo»)
-   - `assets/logo/nuevo/logo-monocromatico.svg`
-   - `assets/logo/nuevo/favicon.svg` (simplificado para 16 px)
-4. Escribe en `docs/logo-decision.md` por qué elegiste esa variante y qué descartaste.
+## Uso
+- Favicon: `assets/logo/logo.svg`.
+- Header, footer y portada: el mismo símbolo en línea, heredando el color del texto o del fondo.
+- Uso horizontal: símbolo + «Paralelepípedo» en la grotesca fuerte de titulares.
+- Se usa en negro `#0B0B0C` sobre blanco, en blanco sobre negro o en naranjo `#FF4500`. Sobre naranjo, el texto y el logo van en negro.
+- Medida mínima: 16 px de alto. Objetivo táctil del enlace del header: al menos 44 px.
 
 ## Colores y tipografía
-- Usa la paleta de la marca: tinta `#1B1F3B` para el trazo, índigo `#3A36D6`, ámbar `#F5B83D` o coral `#F2674A` para el vértice y la arista resaltados, y fondo crema `#FFF9EF`.
-- El logotipo va en Bricolage Grotesque.
-- Mide el contraste del resaltado contra el fondo: mínimo 3:1.
+- Paleta: negro `#0B0B0C`, blanco y naranjo fuerte `#FF4500` como único color protagonista.
+- Sobre naranjo, el texto va siempre en negro. Nunca texto chico naranjo sobre blanco.
+- La alerta roja usa un rojo más oscuro, siempre con ícono y texto.
+- Tipografías: grotesca fuerte de licencia abierta en titulares (Archivo sugerida) e Inter en la interfaz. Ya no se exige Bricolage Grotesque.
 
 ## Después
-Muéstrame las 6 variantes y espera mi elección antes de reemplazar el logo en `index.html`. Luego actualiza el favicon, el header, el footer y la animación de la portada para que usen el logo nuevo (por ejemplo: las aristas se dibujan solas al cargar y el vértice aparece al final; con prefers-reduced-motion, se muestra estático).
+- Actualiza el favicon, el header, el footer y la portada en `index.html`.
+- El símbolo puede animarse en la portada (por ejemplo, las diagonales se dibujan al cargar). Con `prefers-reduced-motion`, se muestra estático y todo el contenido aparece de inmediato.
+- No hay que explorar variantes ni esperar elección: esta es la versión aprobada.
