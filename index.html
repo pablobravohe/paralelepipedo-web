@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paralelepípedo · Volumen 1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1F3B'/%3E%3Cpolygon fill='%23F5B83D' points='32,8 54,20 32,31 10,20'/%3E%3Cpolygon fill='%238B88FF' points='9,25 29.5,36 29.5,57 9,45'/%3E%3Cpolygon fill='%23F2674A' points='34.5,36 56,23 55,45 34.5,57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano, juvenil y serio al momento de pagar.
+   IDEA: un cuaderno que se abre: tres planos (índigo, coral, ámbar) que se pliegan en volumen.
+   PICTURE: foto protagonista (marcador con dirección de arte) con los planos plegándose encima.
+   COLOUR y TYPE: dirección A «Tinta y sol»; Bricolage Grotesque titulares, Inter interfaz.
+   LAYOUT: portada con búsqueda primero, categorías como puertas, pruebas de confianza, recorrido conectado. */
+:root{color-scheme:light;--bg:#FFF9EF;--ink:#1B1F3B;--muted:#5B5F7A;--line:#8A8DA3;--soft:#EEEAE0;--card:#FFFFFF;--pri:#3A36D6;--pri-h:#2B27B0;--paes:#FFE1DA;--ref:#E4E2FF;--idi:#D4F3EE;--mus:#FFEFC2;--otr:#EEEAE0;--ok:#0B6B43;--ok-bg:#E1F5EA;--err:#B42318;--err-bg:#FDE8E6;--demo:#6B4E00;--demo-bg:#FFF4CC;--pd:#8A1C4A;--pd-bg:#FCE7F0;--coral:#C2412A;--r:16px;--hf:'Bricolage Grotesque','Inter',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);line-height:1.08;margin:0 0 .4em;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--pri);text-underline-offset:3px}a:hover{color:var(--pri-h)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}.band{padding:clamp(32px,5vw,72px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--pri);background:var(--pri);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--pri-h);color:#fff}.btn:active{transform:scale(.97)}.btn.sec{background:transparent;color:var(--pri)}.btn.sec:hover{background:var(--ref);color:var(--pri-h)}
+.btn[disabled]{background:#595C78;border-color:#595C78;cursor:not-allowed}
+.muted{color:var(--muted)}.small{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Etiquetas que separan lo de ejemplo de lo comercial */
+.ej{display:inline-flex;align-items:center;gap:4px;font:600 12px/1 Inter;padding:5px 8px;border-radius:999px;background:var(--demo-bg);color:var(--demo);border:1px dashed var(--demo);white-space:nowrap;vertical-align:middle}
+.pd{display:inline-block;font:700 13px/1.2 Inter;padding:4px 8px;border-radius:6px;background:var(--pd-bg);color:var(--pd);white-space:nowrap}
+.ver{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font:600 14px Inter;border:1px solid var(--ok);cursor:pointer}
+.ver.partial{background:var(--demo-bg);color:var(--demo);border-color:var(--demo)}.ver.block{background:var(--err-bg);color:var(--err);border-color:var(--err)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;padding:12px 16px;border-radius:10px}.skip:focus{left:8px}</style><a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Saltar al contenido</a>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #E7E1D3}
+.hd{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 22px var(--hf);min-height:44px}
+.logo svg{width:36px;height:36px}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
+nav.main a:hover,nav.main a[aria-current=page]{background:var(--ref);color:var(--ink)}
+@media(max-width:640px){.hd{gap:0;padding-bottom:4px}nav.main{margin:0 -12px;width:calc(100% + 24px);flex-wrap:nowrap;overflow-x:auto}nav.main a{flex:none;font-size:15px;padding:0 9px}nav.main .lg{display:none}}
+.sh{display:none}@media(max-width:640px){nav.main .sh{display:inline}}
+.proto{background:var(--ink);color:#fff;font-size:13px}.proto .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:40px;padding-block:4px}
+.proto a{color:#fff}.proto select{font:14px Inter;min-height:44px;border-radius:8px;padding:0 6px}
+@media(max-width:640px){.proto .why{display:none}}
+</style>
+<div class="proto" role="region" aria-label="Controles del prototipo"><div class="wrap">
+  <strong>Prototipo Volumen 1</strong><span class="why">Los datos marcados <span class="ej" style="background:#FFF4CC">Ejemplo</span> son ficticios; lo <span class="pd">[POR DEFINIR]</span> espera tu decisión.</span>
+  <label style="margin-left:auto">Simular: <select id="sim" aria-label="Simular estado de la búsqueda y la reserva"><option value="ok">Todo normal</option><option value="slow">Conexión lenta</option><option value="err">Error de servidor</option></select></label>
+</div></div>
+<header><div class="wrap hd">
+  <a class="logo" href="#inicio" aria-label="Paralelepípedo, ir al inicio">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><polygon fill="#F5B83D" points="32,6 55,19 32,31 9,19"/><polygon fill="#3A36D6" points="8,23 30,35 30,60 8,47"/><polygon fill="#F2674A" points="35,35 59,20 58,45 35,60"/></svg>Paralelepípedo</a>
+  <nav class="main" aria-label="Principal">
+    <a href="#explorar">Explorar<span class="lg">&nbsp;clases</span></a><a href="#verificacion"><span class="lg">Cómo verificamos</span><span class="sh">Verificación</span></a><a href="#ayuda">Ayuda<span class="lg">&nbsp;y protección</span></a><a href="#portal-apoderado">Portales</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1"></main>
+
+<style>
+footer{background:var(--ink);color:#fff;padding:48px 0 24px;margin-top:0;overflow:hidden}.giant{font:800 clamp(48px,13vw,190px)/.85 var(--hf);letter-spacing:-.05em;margin:40px 0 0;color:#F5B83D;white-space:nowrap}footer a{color:#fff}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+footer ul{list-style:none;padding:0;margin:0}footer li a{display:inline-flex;min-height:44px;align-items:center}
+</style>
+<footer><div class="wrap fg">
+  <div><strong style="font:800 20px var(--hf)">Paralelepípedo</strong><p style="color:#D9DAE6;margin-top:8px">Clases particulares en Chile: PAES, reforzamiento, idiomas, música y más.</p></div>
+  <ul aria-label="Explorar"><li><a href="#categoria-paes">Preparación PAES</a></li><li><a href="#categoria-reforzamiento">Reforzamiento escolar</a></li><li><a href="#categoria-idiomas">Idiomas</a></li><li><a href="#categoria-musica">Música</a></li></ul>
+  <ul aria-label="Confianza"><li><a href="#verificacion">Cómo verificamos</a></li><li><a href="#ayuda">Ayuda y reglas con menores</a></li><li><a href="#condiciones">Condiciones comerciales</a></li><li><a href="#guia-fotos">Guía de fotografía</a></li></ul>
+</div><div class="wrap"><p class="giant" aria-hidden="true">Paralelepípedo</p></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<style>
+/* Portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,56px)}
+.hero .lead{font-size:19px;color:var(--muted)}
+.chips-cat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chips-cat a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 14px Inter;border:1px solid var(--line)}
+.search{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 8px 0 -2px #E7E1D3}
+.search:focus-within{border-color:var(--pri)}
+.search input{flex:1 1 220px;border:0;font:17px Inter;min-height:48px;padding:0 12px;background:transparent;color:var(--ink);border-radius:10px}
+.search input:focus-visible{outline:none}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.sugg button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font:500 15px Inter;color:var(--ink);cursor:pointer}
+.sugg button:hover{background:#fff}
+.photo{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;background:repeating-linear-gradient(135deg,#F3EBDD 0 14px,#EFE5D4 14px 28px);border:2px dashed var(--line)}
+.photo .ph{position:absolute;inset:auto 16px 16px 16px;background:#fffffff2;border-radius:14px;padding:12px 14px;font-size:14px}
+.photo .ph strong{display:block;font-size:15px}
+.planes{position:absolute;inset:0;pointer-events:none}
+.planes polygon{transform-box:fill-box;animation:fold .9s cubic-bezier(.2,.8,.2,1) both}
+.planes .p2{animation-delay:.12s}.planes .p3{animation-delay:.24s}
+@keyframes fold{from{opacity:0;transform:perspective(400px) rotateY(-70deg) translateX(-20px)}to{opacity:1;transform:none}}
+.figs{position:absolute;left:8%;top:12%;width:60%;color:#B8AE9C}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .pic{order:3}}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.cat{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:var(--r);color:var(--ink);text-decoration:none;border:1px solid var(--line);min-height:170px;transition:transform .2s}
+.cat:hover{transform:translateY(-3px) rotate(-.4deg);color:var(--ink)}
+.cat .t{font:800 24px var(--hf)}.cat .go{margin-top:auto;font-weight:600;color:var(--pri)}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--otr);color:var(--ink);text-decoration:none;font-weight:500;border:1px solid var(--line)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;counter-reset:t}
+.tcard{background:#fff;border-radius:var(--r);padding:24px;border:1px solid #E7E1D3}
+.tcard svg{width:44px;height:44px;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;list-style:none;padding:0;margin:0}
+.steps li{border-top:3px solid var(--ink);padding-top:14px}
+.steps b{font:800 40px var(--hf);display:block;color:var(--pri)}
+</style>
+
+<style>
+/* Resultados */
+.resh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 0;border-block:1px solid #E7E1D3;margin-bottom:20px}
+.fgp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:0;margin:0;padding:0}
+.fgp legend{font:600 13px Inter;color:var(--muted);float:left;margin-right:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 15px Inter;cursor:pointer;transition:transform .12s}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip[aria-pressed=true]::before{content:"✓"}
+.chip.pop{animation:pop .22s}
+@keyframes pop{50%{transform:scale(1.07)}}
+select.sel{min-height:44px;border-radius:10px;border:1px solid var(--line);font:15px Inter;padding:0 10px;background:#fff;color:var(--ink)}
+.list{display:grid;gap:16px}
+.tc{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;background:#fff;border:1px solid #E7E1D3;border-radius:var(--r);padding:18px;align-items:start}
+.tc h3{margin:0}.tc h3 a{color:var(--ink);text-decoration:none}.tc h3 a:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font:500 13px Inter;padding:4px 9px;border-radius:999px;color:var(--ink)}
+.act{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:170px}
+.cmp{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.cmp input{width:22px;height:22px;accent-color:var(--pri)}
+@media(max-width:700px){.tc{grid-template-columns:72px minmax(0,1fr)}.act{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;min-width:0}.act .btn{flex:1}}
+.av{width:96px;aspect-ratio:1;border-radius:22px;background:repeating-linear-gradient(135deg,#F3EBDD 0 8px,#EFE5D4 8px 16px);border:2px dashed var(--line);display:grid;place-items:center;color:#8A8DA3;position:relative;overflow:hidden}
+.av svg{width:60%;height:60%}.av span{position:absolute;bottom:4px;font:600 10px Inter;color:var(--muted);background:#fffe;padding:1px 5px;border-radius:4px}
+@media(max-width:700px){.av{width:72px;border-radius:18px}}
+.skel{height:150px;border-radius:var(--r);background:linear-gradient(90deg,#F1EBDF 25%,#F8F3EA 50%,#F1EBDF 75%);background-size:200% 100%;animation:sh 1.2s infinite linear}
+@keyframes sh{to{background-position:-200% 0}}
+.state{text-align:center;padding:40px 20px;background:#fff;border-radius:var(--r);border:1px solid #E7E1D3}
+.state svg{width:120px;height:90px}
+.state.err{background:var(--err-bg);border-color:var(--err)}.state.err h2{color:var(--err)}
+.tray{position:sticky;bottom:12px;z-index:15;margin-top:20px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tray .btn{border-color:#fff;background:#fff;color:var(--ink)}.tray .btn.sec{background:transparent;color:#fff}
+.ctab{width:100%;border-collapse:collapse;font-size:15px}.ctab th,.ctab td{padding:12px;border-bottom:1px solid #E7E1D3;text-align:left;vertical-align:top}
+.ctab thead th{font:700 16px var(--hf)}.ctab td,.ctab thead th{min-width:150px}
+@media(max-width:700px){.fgp{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.fgp legend{float:none;flex:none}.fgp .chip{flex:none}.filters{gap:6px}}
+</style>
+
+<style>
+/* Perfil, reserva, páginas de texto */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:20px 0 12px}.crumbs a{display:inline-flex;min-height:44px;align-items:center}
+.prof{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.prof{grid-template-columns:1fr}}
+.ptop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.ptop .av{width:140px;border-radius:28px}
+.box{background:#fff;border:1px solid #E7E1D3;border-radius:var(--r);padding:22px;margin-bottom:20px}
+.side{position:sticky;top:90px}
+@media(max-width:860px){.side{position:static;order:-1}}
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{flex:none;scroll-snap-align:start;min-width:64px;min-height:56px;border-radius:12px;border:1px solid var(--line);background:#fff;font:500 14px Inter;color:var(--ink);cursor:pointer;line-height:1.2}
+.day[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.slot{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 15px Inter;color:var(--ink);cursor:pointer}
+.slot[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri);animation:pop .22s}
+.slot:disabled{background:var(--soft);color:#595C78;text-decoration:line-through;cursor:not-allowed}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:500}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:14px;border-radius:12px;background:var(--ok-bg)}
+.checks li.pend{background:var(--demo-bg)}
+.checks .i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-weight:700}
+.checks li.pend .i{background:var(--demo)}.checks li.venc{background:var(--err-bg)}.checks li.venc .i{background:var(--err)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(620px,94vw);width:100%;color:var(--ink);background:var(--bg)}
+dialog::backdrop{background:#1B1F3B99}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #E7E1D3}
+.db{padding:20px 22px;max-height:70vh;overflow:auto}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--ink)}
+form .f{display:grid;gap:6px;margin-bottom:16px}
+form label.l{font-weight:600}
+form input[type=text],form input[type=email],form input[type=tel],form select{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px Inter;background:#fff;color:var(--ink)}
+form input[aria-invalid=true]{border:2px solid var(--err)}
+.ferr{color:var(--err);font-size:14px;font-weight:500}
+.radio{display:flex;flex-wrap:wrap;gap:8px}
+.radio label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.radio input,.cb input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--pri)}
+.cb{display:flex;gap:10px;align-items:flex-start;padding:10px 0;min-height:44px}
+.alert{padding:14px 16px;border-radius:12px;background:var(--err-bg);color:var(--err);border:1px solid var(--err);margin-bottom:16px;font-weight:500}
+.sumrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E7E1D3;flex-wrap:wrap}
+.cond{border:2px solid var(--pd);background:#fff}
+.chead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;border-radius:28px;padding:clamp(24px,4vw,48px);margin-top:20px}
+@media(max-width:760px){.chead{grid-template-columns:1fr}}
+.doc h2{margin-top:1.4em}.doc table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+.doc th,.doc td{padding:12px;border-bottom:1px solid #E7E1D3;text-align:left;vertical-align:top}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.toc a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid #E7E1D3}
+.rule b.n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ref);font:800 20px var(--hf)}
+.sos{background:var(--ink);color:#fff;border-radius:20px;padding:24px}.sos a{color:#fff}
+.sos .num{font:800 34px var(--hf);display:block}
+.done{text-align:center;max-width:640px;margin:0 auto}
+/* ---------- Portada juvenil ---------- */
+.btn{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--ink)}.btn.sec:hover{background:#fff;color:var(--ink)}
+.btn[disabled]{box-shadow:none;transform:none}
+.tc{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:22px}
+.ul{font-weight:600;text-decoration-thickness:2px}
+.hx{position:relative;overflow:hidden;padding:clamp(24px,4vw,56px) 0 clamp(32px,5vw,72px);background:radial-gradient(60% 70% at 85% 20%,#FFE1DA 0,transparent 60%),radial-gradient(50% 60% at 70% 90%,#E4E2FF 0,transparent 60%),radial-gradient(40% 50% at 10% 100%,#D4F3EE 0,transparent 60%),var(--bg)}
+.hxg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;margin:0 0 18px}
+.kick .dot{width:10px;height:10px;border-radius:50%;background:#0B6B43;box-shadow:0 0 0 4px #E1F5EA}
+.mega{font-family:var(--hf);font-weight:800;font-size:clamp(44px,7.2vw,96px);line-height:.95;letter-spacing:-.035em;margin:0 0 18px;text-wrap:balance}
+.hl{position:relative;display:inline-block;padding:0 .12em;background:#F5B83D;border:3px solid var(--ink);border-radius:.25em;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink)}
+.lead2{font-size:clamp(17px,1.6vw,20px);max-width:560px;margin-bottom:22px}
+.sbig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:8px 8px 8px 16px;box-shadow:6px 6px 0 var(--ink);max-width:640px}
+.sbig:focus-within{box-shadow:6px 6px 0 var(--pri);border-color:var(--pri)}
+.sbig .mag{width:22px;height:22px;flex:none;color:var(--ink)}
+.sbig input{flex:1 1 180px;border:0;background:transparent;font:18px Inter;min-height:52px;color:var(--ink)}.sbig input:focus-visible{outline:none}
+.sbig .btn{min-height:52px}
+.hxp{position:relative;min-height:420px}
+.stage{position:absolute;inset:0;perspective:900px;--rx:0deg;--ry:0deg}
+.bigp{position:absolute;inset:6% 8%;width:84%;height:88%;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;filter:drop-shadow(10px 12px 0 rgba(27,31,59,.9))}
+.bigp polygon{transform-box:fill-box;animation:fold .9s cubic-bezier(.2,.8,.2,1) both}.bigp .p2{animation-delay:.12s}.bigp .p3{animation-delay:.24s}
+.bigp .pl{animation:bob 6s ease-in-out 1s infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.stk{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font:600 14px Inter;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;animation:pop2 .5s cubic-bezier(.3,1.6,.5,1) both}
+.s1{left:0;top:10%;transform:rotate(-6deg);background:#E1F5EA;color:#0B6B43;border-color:#0B6B43;box-shadow:3px 3px 0 #0B6B43;animation-delay:.5s}
+.s2{right:0;top:30%;transform:rotate(5deg);background:#FFE1DA;animation-delay:.65s}
+.s3{left:4%;bottom:12%;transform:rotate(3deg);background:#E4E2FF;animation-delay:.8s}
+.s4{right:6%;bottom:2%;transform:rotate(-4deg);background:#D4F3EE;animation-delay:.95s}
+@keyframes pop2{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+@media(max-width:860px){.hxg{grid-template-columns:1fr}.hxp{min-height:300px;order:2}}
+@media(max-width:480px){.hxp{min-height:250px}.stk{font-size:12px;padding:6px 9px}}
+.mq{background:var(--ink);overflow:hidden;border-block:2px solid var(--ink)}
+.mqt{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq:hover .mqt,.mq:focus-within .mqt{animation-play-state:paused}
+.mqi{display:flex;align-items:center;gap:22px;padding:16px 11px}
+.mqi a{font:800 clamp(22px,2.6vw,34px) var(--hf);color:#fff;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.mqi a:nth-of-type(3n+1){color:#F5B83D}.mqi a:nth-of-type(3n+2){color:#7FE0CF}.mqi a:hover{text-decoration:underline}
+.mqi span{color:#F2674A;font-size:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mqt{width:auto;flex-wrap:wrap}.mqi[aria-hidden]{display:none}.mqi{flex-wrap:wrap}}
+.sh2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:24px}
+.big2{font-family:var(--hf);font-weight:800;font-size:clamp(32px,4.6vw,58px);line-height:1;letter-spacing:-.03em;margin:0}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:16px}
+.bc{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;border:2px solid var(--ink);border-radius:26px;color:var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.bc:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:8px 8px 0 var(--ink);color:var(--ink)}
+.bc .bi{width:64px;height:64px;transition:transform .3s}.bc:hover .bi{transform:rotate(-8deg) scale(1.08)}
+.bc .bt{font:800 clamp(24px,2.4vw,34px)/1 var(--hf);letter-spacing:-.02em;margin-top:auto}
+.bc .bs{font-size:15px}.bc .bn{font-weight:700;display:flex;align-items:center;gap:6px}
+.bc .arr{display:inline-block;transition:transform .2s}.bc:hover .arr{transform:translateX(6px)}
+.b0{grid-column:span 2;grid-row:span 2}.b0 .bi{width:110px;height:110px}.b0 .bt{font-size:clamp(34px,4vw,56px)}
+.b1{grid-column:span 2}.b4,.b5{grid-column:span 2}.b5:hover{color:#fff}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b0{grid-row:span 1}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.b0,.b1,.b4,.b5{grid-column:auto}.sbig .btn{width:100%}}
+.dk{background:var(--ink);color:#fff}
+.trust2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.tc2{border:2px solid #4A4E70;border-radius:24px;padding:24px;background:#22264A;transition:border-color .2s,transform .2s}
+.tc2:hover{border-color:#F5B83D;transform:translateY(-3px)}
+.tc2 h3{color:#fff;font-size:24px;margin:8px 0}.tc2 p{color:#C9CBDA}.tc2 a{color:#7FE0CF;font-weight:600}
+.num2{font:800 44px var(--hf);color:#F2674A;line-height:1}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8px 16px 4px;scrollbar-width:thin}
+.pc{flex:none;width:240px;scroll-snap-align:start;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .2s}
+.pc:hover{transform:translateY(-4px) rotate(.8deg);color:var(--ink)}
+.pci{height:180px;background:var(--c);display:grid;place-items:center;position:relative;color:#1B1F3B99;border-bottom:2px solid var(--ink)}.pci svg{width:46%}.pci span{position:absolute;bottom:8px;font:600 11px Inter;background:#fffe;color:var(--muted);padding:2px 6px;border-radius:6px}
+.pcb{display:flex;flex-direction:column;gap:2px;padding:14px 16px}.pcb strong{font:800 20px var(--hf)}.pcm{font-size:14px;color:var(--muted)}
+.railb{display:flex;gap:10px;margin-top:6px}.railb .btn{min-width:48px;padding:0}
+.steps2{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.steps2 li{border:2px solid var(--ink);border-radius:24px;padding:22px;background:#fff;position:relative}
+.steps2 b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);border:2px solid var(--ink);font:800 26px var(--hf);margin-bottom:10px}
+.steps2 h3{font-size:26px;margin:0 0 4px}.steps2 p{margin:0}
+.cta{background:#F5B83D;border-block:2px solid var(--ink);padding:clamp(40px,6vw,88px) 0;margin-top:clamp(24px,4vw,48px)}
+header{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+nav.main a{border-radius:999px}
+
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 20px;padding:6px;background:#fff;border:1px solid #E7E1D3;border-radius:16px;width:max-content;max-width:100%}
+.ptabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600}
+.ptabs a[aria-current=page]{background:var(--ink);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.pgrid .box{margin:0}
+.also{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px 12px;padding:12px 0;border-top:1px solid #E7E1D3;align-items:center}
+.st{font:600 13px Inter;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.ok{background:var(--ok-bg);color:var(--ok)}.st.pe{background:var(--demo-bg);color:var(--demo)}.st.no{background:var(--soft);color:#595C78}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;padding:4px 2px}
+.msg{max-width:85%;padding:8px 12px;border-radius:14px;font-size:15px}.msg small{display:block;font-size:12px;color:var(--muted)}
+.msg.prof{background:var(--ref);align-self:flex-start}.msg.est{background:var(--idi);align-self:flex-end}.msg.sys{background:var(--err-bg);color:var(--err);align-self:center;font-size:13px}
+.red{background:var(--err)!important;border-color:var(--err)!important;color:#fff!important}
+.rec{aspect-ratio:16/9;border-radius:12px;background:#1B1F3B;color:#fff;display:grid;place-items:center;text-align:center;padding:12px;font-size:14px;position:relative}
+.rec span{position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.75}
+form.inl .f{margin-bottom:10px}form.inl textarea{min-height:64px;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px Inter;width:100%}
+
+@media(max-width:600px){.cl{grid-template-columns:1fr}.cl .btn{justify-self:start}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:10px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #E7E1D3}.stack td{display:block;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s), M=$('#main');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const EJ='<span class="ej" title="Dato ficticio para el prototipo">Ejemplo</span>';
+const PD='<span class="pd">[POR DEFINIR]</span>';
+
+const CATS={
+ paes:{seg:'Diagnóstico breve al empezar, plan de práctica y seguimiento por habilidad según el temario DEMRE vigente.',n:'Preparación PAES',c:'var(--paes)',k:'paes psu matematica m1 m2 competencia lectora lenguaje ciencias biologia quimica fisica historia ensayo',d:'Matemática M1 y M2, Competencia Lectora, Ciencias e Historia con profesores que conocen el temario vigente.',sub:['Matemática M1','Matemática M2','Competencia Lectora','Ciencias','Historia y Cs. Sociales']},
+ reforzamiento:{seg:'Objetivo acordado en la primera clase y evidencia de avance adecuada a la materia.',n:'Reforzamiento escolar',c:'var(--ref)',k:'reforzamiento colegio basica media matematica ciencias quimica lenguaje tareas prueba',d:'Para ponerse al día, preparar una prueba o entender de verdad una materia, de 1° básico a 4° medio.',sub:['Matemática básica','Matemática media','Química','Física','Lenguaje']},
+ idiomas:{seg:'Objetivo acordado en la primera clase y evidencia de avance adecuada a la materia.',n:'Idiomas',c:'var(--idi)',k:'idiomas ingles frances aleman portugues conversacion toefl ielts',d:'Inglés, francés y otros idiomas: conversación, apoyo escolar o certificaciones.',sub:['Inglés','Francés','Portugués','Conversación','Certificaciones']},
+ musica:{seg:'Objetivo acordado en la primera clase y evidencia de avance adecuada a la materia.',n:'Música',c:'var(--mus)',k:'musica guitarra piano canto violin bateria lectura musical teoria',d:'Guitarra, piano, canto y teoría, desde el primer acorde hasta preparar una audición.',sub:['Guitarra','Piano','Canto','Lectura musical','Bajo']},
+ otras:{seg:'Objetivo acordado en la primera clase y evidencia de avance adecuada a la materia.',n:'Otras materias',c:'var(--otr)',k:'programacion python ajedrez dibujo',d:'Programación, ajedrez, dibujo y más.',sub:['Programación','Ajedrez','Dibujo']}
+};
+// Profesores ficticios. Todo lo de aquí es dato de ejemplo. p = precio por clase en CLP.
+const T=[
+ {id:'camila-rojas',n:'Camila Rojas',cat:'paes',s:['Matemática M1','Matemática M2'],mod:['Online','Presencial'],com:'Providencia',p:30000,ped:true,exp:'6 años preparando PAES',bio:'Profesora de Matemática. Parto con un diagnóstico corto y trabajo por habilidad con ensayos breves.',lv:'3° y 4° medio',d:'12 nov 2026',cred:[['Pedagogía en Matemática','título revisado en registro público']],a:{Lun:['17:00','18:00','19:00'],Mié:['17:00','18:00'],Sáb:['10:00','11:00','12:00']},busy:['Lun 18:00']},
+ {id:'matias-fuentes',n:'Matías Fuentes',cat:'paes',s:['Competencia Lectora'],mod:['Online','Presencial'],com:'Ñuñoa',p:28000,ped:true,exp:'4 años en preuniversitario',bio:'Profesor de Lenguaje. Lectura activa, vocabulario en contexto y manejo del tiempo en la prueba.',lv:'3° y 4° medio',d:'28 oct 2026',cred:[['Pedagogía en Lenguaje y Comunicación','título revisado en registro público'],['Profesor de preuniversitario','certificado laboral']],a:{Mar:['16:00','17:00'],Jue:['16:00','17:00','18:00'],Vie:['15:00']},busy:['Jue 17:00']},
+ {id:'fernanda-diaz',n:'Fernanda Díaz',cat:'paes',s:['Ciencias: Biología'],mod:['Online'],com:'',p:26000,ped:false,exp:'3 años',bio:'Bióloga marina. Uso esquemas y preguntas de pruebas anteriores para fijar contenidos.',lv:'3° y 4° medio',d:'20 nov 2026',pend:true,cred:[['Biología Marina (carrera afín)','título revisado en registro público'],['Diplomado en docencia','pendiente: certificado en revisión','pend']],a:{Mié:['19:00','20:00'],Sáb:['09:00','10:00']},busy:[]},
+ {id:'valentina-soto',n:'Valentina Soto',cat:'reforzamiento',s:['Matemática básica','Lenguaje'],mod:['Presencial','Online'],com:'Maipú',p:25000,ped:true,exp:'8 años en aula',bio:'Profesora de educación básica. Clases cortas y activas, con objetivos claros y feedback para el apoderado después de cada clase.',lv:'1° a 8° básico',d:'5 nov 2026',cred:[['Pedagogía en Educación Básica','título revisado en registro público']],a:{Lun:['15:30','16:30'],Mar:['15:30','16:30'],Jue:['15:30']},busy:['Mar 15:30']},
+ {id:'diego-araya',n:'Diego Araya',cat:'reforzamiento',s:['Química','Física'],mod:['Online'],com:'',p:27000,ped:false,exp:'5 años',bio:'Químico farmacéutico. Explico desde lo cotidiano y practicamos ejercicios tipo prueba.',lv:'1° a 4° medio',d:'2 dic 2026',cred:[['Química y Farmacia (carrera afín)','título revisado en registro público']],a:{Mar:['18:00','19:00'],Vie:['17:00','18:00'],Dom:['11:00']},busy:[]},
+ {id:'antonia-munoz',n:'Antonia Muñoz',cat:'idiomas',s:['Inglés','Conversación'],mod:['Online'],com:'',p:27000,ped:true,exp:'7 años',bio:'Profesora de inglés. Clases en inglés desde el primer minuto, con temas que le interesen al estudiante.',lv:'Desde 6° básico y adultos',d:'15 nov 2026',cred:[['Pedagogía en Inglés','título revisado en registro público'],['Certificación de inglés nivel C2','certificado revisado']],a:{Lun:['19:00','20:00'],Mié:['19:00','20:00'],Vie:['18:00']},busy:['Mié 20:00']},
+ {id:'sebastian-perez',n:'Sebastián Pérez',cat:'idiomas',s:['Francés'],mod:['Online','Presencial'],com:'Santiago Centro',p:25000,ped:true,exp:'4 años',bio:'Viví seis años en Lyon. Francés para el colegio, viajes o certificaciones.',lv:'Todas las edades',d:'9 nov 2026',cred:[['Pedagogía en Francés (estudios cursados, 4° año)','certificado de alumno regular']],a:{Jue:['18:00','19:00'],Sáb:['11:00','12:00']},busy:[]},
+ {id:'javiera-contreras',n:'Javiera Contreras',cat:'musica',s:['Guitarra','Canto'],mod:['Presencial','Online'],com:'Providencia',p:25000,ped:false,exp:'10 años',bio:'Música y profesora. Partimos con canciones que te gusten y sumamos técnica de a poco.',lv:'Desde 8 años',d:'30 oct 2026',cred:[['Licenciatura en Música (carrera afín)','título revisado en registro público']],a:{Mar:['17:00','18:00'],Jue:['17:00'],Sáb:['10:00','11:00']},busy:['Sáb 10:00']},
+ {id:'tomas-herrera',n:'Tomás Herrera',cat:'musica',s:['Piano','Lectura musical'],mod:['Presencial'],com:'La Reina',p:28000,ped:false,exp:'6 años',bio:'Pianista. Lectura, técnica y repertorio, también preparación para audiciones.',lv:'Desde 7 años',d:'25 nov 2026',st:{ant:'venc'},vd:'1 dic 2026',cred:[['Interpretación en Piano (carrera afín)','título revisado en registro público']],a:{Lun:['16:00','17:00'],Mié:['16:00'],Vie:['16:00','17:00']},busy:[]},
+ {id:'ignacio-vera',n:'Ignacio Vera',cat:'otras',s:['Programación','Python'],mod:['Online'],com:'',p:26000,ped:false,exp:'3 años',bio:'Ingeniero en computación. Proyectos pequeños: un juego, un bot, una página.',lv:'Desde 12 años',d:'18 nov 2026',cred:[['Ingeniería Civil en Computación (carrera afín)','título revisado en registro público']],a:{Mié:['18:00'],Sáb:['15:00','16:00']},busy:[]}
+];
+const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const clp=n=>'$'+n.toLocaleString('es-CL');
+// Reglas comerciales y de agenda (propuestas del equipo)
+const FEE=5000,HALF=FEE/2;
+const RULES={cancel:'hasta 48 horas antes de la clase. Entre 48 y 24 horas antes se cobra el 25% de la clase, y con menos de 24 horas o el mismo día, el 50%. Con una emergencia justificada no se cobra nada.',lead:'con al menos 2 horas de anticipación (o 30 minutos, si el profesor lo permite)',confirm:'en un máximo de 24 horas, y siempre antes de 2 horas previas a la clase. Si no confirma, la solicitud se anula sin cobro.',renov:'Cada 6 meses'};
+const charge=(h,p)=>h>=48?0:h>24?Math.round(p*.25):Math.round(p*.5);
+// [clave, nombre, qué hacemos, qué no cubre, tipo: obl | pub | prot, renovación]
+const CHECKS=[
+ ['inh','Inhabilidades para trabajar con menores','Consultamos con el RUN del profesor el registro de inhabilidades para trabajar con menores de edad. Debe salir sin inhabilidades.','Solo informa lo inscrito en ese registro a la fecha de la consulta.','obl',RULES.renov],
+ ['ant','Certificado de antecedentes','El profesor sube su certificado de antecedentes y validamos su código de verificación. Una persona del equipo revisa cada anotación, nunca de forma automática: una infracción de tránsito no descarta a nadie, pero una ligada a alcohol o drogas sí se evalúa.','Refleja la fecha de emisión del certificado.','obl',RULES.renov],
+ ['cred','Formación académica','Título o estudios cursados de pedagogía, o de una carrera afín a la materia. Priorizamos a quienes estudiaron pedagogía.','No mide la calidad de su enseñanza.','pub','Cuando agrega una materia nueva'],
+ ['id','Identidad','Comparamos la cédula vigente con una selfie y confirmamos que quien hace las clases es el titular del perfil.','No confirma estudios ni experiencia.','prot','Según protocolo'],
+ ['ent','Entrevista y clase de muestra','Entrevista y clase breve con una pauta común: claridad, adaptación al alumno y manejo de límites.','No garantiza resultados.','prot','Según protocolo']
+];
+const TIPO={obl:'Obligatoria',pub:'Obligatoria para publicar',prot:'Según protocolo'};
+const stOf=(t,k)=>(t.st&&t.st[k])||'ok';
+const level=t=>CHECKS.some(c=>c[4]!=='prot'&&stOf(t,c[0])!=='ok')?'block':(t.pend||CHECKS.some(c=>stOf(t,c[0])!=='ok'))?'partial':'full';
+const stTxt=(t,k)=>{const s=stOf(t,k);return s==='ok'?'vigente · revisado el '+t.d:s==='pend'?'pendiente':'vencido el '+(t.vd||'')};
+const stIco=s=>s==='ok'?'✓':s==='pend'?'…':'!';
+const verLine=t=>({full:'<span style="color:var(--ok);font-weight:600">✓ Vigente</span>',partial:'<span style="color:var(--demo);font-weight:600">◐ Con pendientes</span>',block:'<span style="color:var(--err);font-weight:600">! Perfil pausado: requisito obligatorio vencido</span>'})[level(t)];
+const pedTag=t=>t.ped?'<span class="tag" style="background:#E1F5EA;color:#0B6B43;font-weight:600">Pedagogo/a</span>':'<span class="tag" style="background:var(--soft)">Carrera afín</span>';
+const modTxt=t=>t.mod.join(' o ')+(t.mod.includes('Presencial')&&t.com?' · '+t.com:'');
+const S={q:'',cat:'',mod:'',day:'',vfull:false,sort:'rel',cmp:[],t:null,slot:null,res:null};
+try{Object.assign(S,JSON.parse(sessionStorage.getItem('pp-v1')||'{}'))}catch(e){}
+if(S.sort==='ver')S.sort='rel';
+const save=()=>{try{sessionStorage.setItem('pp-v1',JSON.stringify(S))}catch(e){}};
+const sim=()=>$('#sim').value;
+
+const person='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="11" fill="currentColor"/><path d="M8 58c2-14 11-21 22-21s20 7 22 21z" fill="currentColor"/></svg>';
+const av=(t,big)=>`<div class="av" role="img" aria-label="Marcador de foto de ${esc(t.n)}">${person}<span>Foto pendiente</span></div>`;
+const badge=t=>{const l=level(t);return l==='full'?`<button class="ver" data-ver="${t.id}" aria-haspopup="dialog"><span aria-hidden="true">✓</span> Verificado · ver qué</button>`:l==='partial'?`<button class="ver partial" data-ver="${t.id}" aria-haspopup="dialog"><span aria-hidden="true">◐</span> Verificado con pendientes · ver qué</button>`:`<button class="ver block" data-ver="${t.id}" aria-haspopup="dialog"><span aria-hidden="true">!</span> Perfil pausado · ver por qué</button>`};
+const ctag=c=>`<span class="tag" style="background:${CATS[c].c}">${CATS[c].n}</span>`;
+const nextSlot=t=>{for(const d of DAYS){const f=(t.a[d]||[]).find(h=>!t.busy.includes(d+' '+h));if(f)return d+' '+f}return 'Sin horarios'};
+
+function setTitle(t){document.title=t+' · Paralelepípedo'}
+function focusTop(){const h=M.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo(0,0)}
+function navCur(r){document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+
+/* ---------- Inicio ---------- */
+function vHome(){
+ setTitle('Encuentra a quien te ayude a aprender');
+ const subs=['Matemática M2','Guitarra','Inglés','Química','Piano','Competencia Lectora','Programación','Francés','Biología','Canto','Física','Historia'];
+ const ico={paes:'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="#1B1F3B" stroke-width="6"/><circle cx="40" cy="40" r="16" fill="none" stroke="#1B1F3B" stroke-width="6"/><circle cx="40" cy="40" r="5" fill="#1B1F3B"/><path d="M58 8l-14 28" stroke="#1B1F3B" stroke-width="6" stroke-linecap="round"/></svg>',
+  reforzamiento:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 62l8-22 32-32 14 14-32 32z" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="5" stroke-linejoin="round"/><path d="M14 62l8-22 14 14z" fill="#1B1F3B"/><path d="M48 14l14 14" stroke="#1B1F3B" stroke-width="5"/></svg>',
+  idiomas:'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="6" y="10" width="44" height="30" rx="10" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="5"/><path d="M16 40v10l10-10" fill="#FFFFFF" stroke="#1B1F3B" stroke-width="5" stroke-linejoin="round"/><rect x="30" y="34" width="44" height="28" rx="10" fill="#1B1F3B"/><path d="M64 62v10l-10-10" fill="#1B1F3B"/></svg>',
+  musica:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 40h8M24 26v28M36 14v52M48 22v36M60 30v20M72 36v8" stroke="#1B1F3B" stroke-width="6" stroke-linecap="round"/></svg>',
+  otras:'<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 20L10 40l18 20M52 20l18 20-18 20" fill="none" stroke="#1B1F3B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 14L34 66" stroke="#1B1F3B" stroke-width="6" stroke-linecap="round"/></svg>'};
+ const bc={paes:'#F2674A',reforzamiento:'#B9B5FF',idiomas:'#7FE0CF',musica:'#F5B83D',otras:'#FFFFFF'};
+ const n=c=>T.filter(t=>t.cat===c).length;
+ M.innerHTML=`<section class="hx">
+  <div class="wrap hxg">
+   <div class="hxt">
+    <p class="kick"><span class="dot" aria-hidden="true"></span> Clases particulares online o presenciales</p>
+    <h1 class="mega">Encuentra a quien te ayude a <span class="hl">aprender</span></h1>
+    <p class="lead2">PAES, el ramo que se te complica, ese idioma que siempre quisiste o la guitarra que está juntando polvo. Profes verificados, y tu apoderado tranquilo.</p>
+    <form class="sbig" role="search" id="hs"><label for="q" class="sr">¿Qué quieres aprender?</label><svg viewBox="0 0 24 24" aria-hidden="true" class="mag"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><input id="q" name="q" type="search" placeholder="¿Qué quieres aprender?" autocomplete="off"><button class="btn" type="submit">Buscar profesor</button></form>
+    <div class="sugg"><span class="small" style="font-weight:600">Lo más buscado:</span>${['Matemática M2','Inglés','Guitarra','Química'].map(x=>`<button type="button" data-sq="${x}">${x}</button>`).join('')}</div>
+    <p style="margin-top:14px"><a href="#verificacion" class="ul">Cómo verificamos a los profesores</a></p>
+   </div>
+   <div class="hxp" aria-hidden="true">
+    <div class="stage" id="stage">
+     <svg class="bigp" viewBox="0 0 64 64"><g class="pl"><polygon class="p1" fill="#F5B83D" points="32,6 55,19 32,31 9,19"/><polygon class="p2" fill="#3A36D6" points="8,23 30,35 30,60 8,47"/><polygon class="p3" fill="#F2674A" points="35,35 59,20 58,45 35,60"/></g></svg>
+     <span class="stk s1">✓ Profe verificado</span>
+     <span class="stk s2">M2 · sábado 10:00</span>
+     <span class="stk s3">Feedback de la clase listo</span>
+     <span class="stk s4">Guitarra · online</span>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div class="mq" aria-label="Algunas materias"><div class="mqt">${[0,1].map(k=>`<div class="mqi" ${k?'aria-hidden="true"':''}>${subs.map(x=>`<a href="#explorar" data-sq="${x}" ${k?'tabindex="-1"':''}>${x}</a><span aria-hidden="true">✦</span>`).join('')}</div>`).join('')}</div></div>
+
+ <section class="band"><div class="wrap">
+  <div class="sh2"><h2 class="big2">¿Qué te tinca aprender?</h2><p class="muted" style="margin:0">La PAES es solo una de las puertas. Elige una y te mostramos profes listos para partir.</p></div>
+  <div class="bento">${['paes','reforzamiento','idiomas','musica','otras'].map((c,i)=>`<a class="bc b${i}" href="#categoria-${c}" style="background:${bc[c]}"><span class="bi">${ico[c]}</span><span class="bt">${CATS[c].n}</span><span class="bs">${CATS[c].sub.slice(0,3).join(' · ')}</span><span class="bn">${n(c)} ${n(c)===1?'profe':'profes'} <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}<a class="bc b5" href="#explorar" data-gocat="" style="background:#1B1F3B;color:#fff"><span class="bt" style="color:#F5B83D">¿No encuentras lo tuyo?</span><span class="bs" style="color:#fff">Mira todos los profes o pídenos que busquemos por ti.</span><span class="bn" style="color:#fff">Ver todo <span class="arr" aria-hidden="true">→</span></span></a></div>
+ </div></section>
+
+ <section class="band dk"><div class="wrap">
+  <div class="sh2"><h2 class="big2" style="color:#fff">Aprender tranquilo, <span style="color:#F5B83D">de verdad</span></h2><p style="margin:0;color:#C9CBDA">Tres cosas que tú y tu apoderado pueden revisar antes de reservar.</p></div>
+  <div class="trust2">
+   <div class="tc2"><span class="num2">01</span><h3>Profes revisados</h3><p>Nadie hace clases sin certificado de antecedentes ni con inhabilidades para trabajar con menores. Y vemos que haya estudiado pedagogía o una carrera afín.</p><a href="#verificacion">Ver qué revisamos →</a></div>
+   <div class="tc2"><span class="num2">02</span><h3>Todo en un solo lugar</h3><p>Chat y videollamada dentro de la plataforma. Nada de pasar tu número ni tus redes. Tu apoderado puede ver el chat.</p><a href="#ayuda">Leer las reglas →</a></div>
+   <div class="tc2"><span class="num2">03</span><h3>Ayuda cuando la necesites</h3><p>Un botón para pedir ayuda en tu portal. Lo revisa el equipo junto a tu apoderado, nunca tu profe.</p><a href="#ayuda">Cómo funciona →</a></div>
+  </div>
+ </div></section>
+
+ <section class="band"><div class="wrap">
+  <div class="sh2"><h2 class="big2">Algunos profes ${EJ}</h2><p class="muted" style="margin:0">Desliza para conocerlos.</p></div>
+  <div class="rail" id="rail">${T.filter(t=>level(t)!=='block').map((t,i)=>`<a class="pc" href="#perfil-${t.id}" style="--c:${['#F2674A','#B9B5FF','#7FE0CF','#F5B83D'][i%4]}"><div class="pci">${person}<span>Foto pendiente</span></div><div class="pcb"><strong>${esc(t.n)}</strong><span>${esc(t.s[0])}</span><span class="pcm">${t.ped?'Pedagogo/a':'Carrera afín'} · ${clp(t.p)}</span></div></a>`).join('')}</div>
+  <div class="railb"><button class="btn sec" type="button" data-rail="-1" aria-label="Profes anteriores">←</button><button class="btn sec" type="button" data-rail="1" aria-label="Profes siguientes">→</button></div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh2"><h2 class="big2">Así de simple</h2></div>
+  <ol class="steps2"><li style="--c:#F5B83D"><b>1</b><h3>Busca</h3><p>Filtra por ramo, modalidad y horario.</p></li><li style="--c:#7FE0CF"><b>2</b><h3>Compara</h3><p>Hasta 3 profes lado a lado.</p></li><li style="--c:#B9B5FF"><b>3</b><h3>Reserva</h3><p>Tu profe confirma y listo.</p></li><li style="--c:#F2674A"><b>4</b><h3>Avanza</h3><p>Próximos pasos después de cada clase.</p></li></ol>
+ </div></section>
+
+ <section class="cta"><div class="wrap"><h2 class="mega" style="color:#1B1F3B">¿Partimos?</h2><p style="font-size:19px;max-width:560px">Busca lo que quieres aprender. Si eres apoderado, también tienes tu propio portal.</p><p><a class="btn" href="#explorar">Explorar profes</a> <a class="btn sec" href="#portal-apoderado">Soy apoderado</a></p></div></section>
+ ${condBlock()}`;
+ $('#hs').onsubmit=e=>{e.preventDefault();S.q=$('#q').value.trim();S.cat=detectCat(S.q);S.mod='';S.day='';S.vfull=false;save();go('explorar')};
+ // placeholder que rota
+ const ph=['¿Qué quieres aprender?','Prueba: Matemática M2','Prueba: guitarra','Prueba: inglés para viajar','Prueba: química'];let pi=0;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){clearInterval(window.__ph);window.__ph=setInterval(()=>{const q=$('#q');if(!q){clearInterval(window.__ph);return}if(document.activeElement!==q&&!q.value){pi=(pi+1)%ph.length;q.placeholder=ph[pi]}},2600);
+  const st=$('#stage');st&&st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();st.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-14+'deg');st.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*18+'deg')});st&&st.addEventListener('pointerleave',()=>{st.style.setProperty('--rx','0deg');st.style.setProperty('--ry','0deg')})}
+ M.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>{const r=$('#rail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})});
+ $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('#rail').scrollBy({left:(e.key==='ArrowRight'?1:-1)*280,behavior:'smooth'})}});
+}
+function condBlock(){return `<section class="band" id="cond-home"><div class="wrap"><div class="box cond">
+  <h2 style="font-size:26px">Condiciones comerciales</h2><p class="muted">Esto es lo que verá el apoderado al pagar. Lo marcado [POR DEFINIR] aún no está confirmado.</p>
+  <dl class="kv"><dt>Precio por clase</dt><dd>El que fija cada profesor, por ejemplo $25.000 a $30.000.</dd><dt>Tarifa del sitio</dt><dd>${clp(FEE)} por clase, en partes iguales. La familia paga el precio de la clase más ${clp(HALF)}. El profesor recibe el precio completo y paga aparte sus ${clp(HALF)}: por cada clase o todo junto a fin de mes, como prefiera. Ejemplo: clase de $30.000 → la familia paga $32.500, el profesor recibe $30.000 y paga $2.500.</dd><dt>Reserva</dt><dd>Cuando ambas partes coinciden, ${RULES.lead}. El profesor debe confirmarla ${RULES.confirm}</dd><dt>Cancelación de la familia</dt><dd>Gratis ${RULES.cancel} Si no hay respuesta, o no hay justificación, el cargo se aplica en el cobro de fin de mes.</dd><dt>Cancelación del profesor</dt><dd>Mismos porcentajes, que paga a Paralelepípedo. Además, avisar con menos de 24 horas o el mismo día suma una penalización. Con 3 penalizaciones la cuenta se cierra para siempre.</dd><dt>Medios de pago</dt><dd>${PD}</dd><dt>Cuándo se cobra</dt><dd>${PD}</dd><dt>Boleta o factura</dt><dd>${PD}</dd><dt>Ausencia o cambio de profesor</dt><dd>Reemplazo verificado solo con tu confirmación · plazos ${PD}</dd></dl>
+ </div></div></section>`}
+
+function detectCat(q){const n=norm(q);if(!n)return '';for(const c in CATS){const cn=norm(CATS[c].n);if(n===c||n===cn||cn.split(' ').includes(n))return c}return ''}
+
+/* ---------- Categoría ---------- */
+function vCat(c){
+ const C=CATS[c];if(!C)return vNF();
+ setTitle(C.n);
+ const list=T.filter(t=>t.cat===c);
+ M.innerHTML=`<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">${C.n}</span></nav>
+ <section class="chead" style="background:${C.c}"><div><h1>${C.n}</h1><p style="font-size:18px">${C.d}</p>
+  <div class="sugg">${C.sub.map(s=>`<button type="button" data-sub="${esc(s)}" data-c="${c}">${esc(s)}</button>`).join('')}</div>
+  <p style="margin-top:20px"><a class="btn" href="#explorar" data-gocat="${c}">Ver ${list.length} profesores de ${C.n.toLowerCase()}</a></p></div>
+  <div class="box" style="margin:0"><h3>Cómo se sigue el avance</h3><p class="small">${C.seg}</p><h3>Lo que verás en cada perfil</h3><ul style="padding-left:20px;margin:0"><li>Qué se verificó y cuándo</li><li>Si es pedagogo/a o de una carrera afín</li><li>Horarios disponibles esta semana</li><li>Precio por clase, sin cargos extra</li></ul></div>
+ </section>
+ <section class="band"><h2>Algunos profesores ${EJ}</h2><div class="list">${list.slice(0,2).map(card).join('')}</div>
+ <p style="margin-top:16px"><a href="#explorar" data-gocat="${c}">Ver todos con el filtro ${C.n} →</a></p></section></div>`;
+}
+
+/* ---------- Resultados ---------- */
+function filtered(){
+ const n=norm(S.q);
+ let r=T.filter(t=>{
+  if(S.cat&&t.cat!==S.cat)return false;
+  if(S.mod&&!t.mod.includes(S.mod))return false;
+  if(S.day&&!(t.a[S.day]||[]).some(h=>!t.busy.includes(S.day+' '+h)))return false;
+  if(S.vfull&&!t.ped)return false;
+  if(n&&!detectCat(S.q)){const hay=norm([t.n,t.s.join(' '),CATS[t.cat].n,t.bio].join(' '));if(!n.split(/\s+/).every(w=>hay.includes(w)))return false}
+  return true});
+ const o={full:0,partial:1,block:2};
+ if(S.sort==='rel')r.sort((a,b)=>o[level(a)]-o[level(b)]||(b.ped-a.ped));
+ if(S.sort==='az')r.sort((a,b)=>a.n.localeCompare(b.n));
+ if(S.sort==='pa')r.sort((a,b)=>a.p-b.p);
+ 
+ return r;
+}
+function card(t){const on=S.cmp.includes(t.id);return `<article class="tc">${av(t)}
+  <div><h3><a href="#perfil-${t.id}">${esc(t.n)}</a> ${EJ}</h3>
+   <div class="tags">${pedTag(t)}${ctag(t.cat)}${t.s.map(s=>`<span class="tag" style="background:var(--soft)">${esc(s)}</span>`).join('')}</div>
+   <p class="small" style="margin:0 0 8px">${esc(modTxt(t))} · ${esc(t.lv)} · Próximo horario: <strong>${level(t)==='block'?'sin reservas por ahora':nextSlot(t)}</strong></p>
+   ${badge(t)}</div>
+  <div class="act"><p class="small" style="margin:0">Precio por clase<br><strong style="font-size:18px;white-space:nowrap">${clp(t.p)}</strong> ${EJ}</p><a class="btn" href="#perfil-${t.id}">Ver perfil</a>
+   <label class="cmp"><input type="checkbox" data-cmp="${t.id}" ${on?'checked':''}> Comparar</label></div></article>`}
+function vResults(){
+ setTitle('Explorar clases');
+ M.innerHTML=`<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">Explorar clases</span></nav>
+ <div class="resh"><div><h1 style="font-size:clamp(30px,4vw,42px)">${S.q?`Resultados para «${esc(S.q)}»`:S.cat?CATS[S.cat].n:'Todos los profesores'}</h1><p class="muted" id="count" style="margin:0"></p></div>
+  <form class="search" role="search" id="rs" style="flex:1 1 320px;max-width:520px"><label for="rq" class="sr">¿Qué quieres aprender?</label><input id="rq" type="search" placeholder="¿Qué quieres aprender?" value="${esc(S.q)}"><button class="btn" type="submit">Buscar</button></form></div>
+ <div class="filters" aria-label="Filtros">
+  <fieldset class="fgp"><legend>Materia</legend>${Object.keys(CATS).map(c=>`<button type="button" class="chip" data-f="cat" data-v="${c}" aria-pressed="${S.cat===c}">${CATS[c].n}</button>`).join('')}</fieldset>
+  <fieldset class="fgp"><legend>Modalidad</legend>${['Online','Presencial'].map(m=>`<button type="button" class="chip" data-f="mod" data-v="${m}" aria-pressed="${S.mod===m}">${m}</button>`).join('')}</fieldset>
+  <label class="fgp"><span class="small muted" style="font-weight:600">Día</span><select class="sel" id="fday"><option value="">Cualquiera</option>${DAYS.map(d=>`<option ${S.day===d?'selected':''}>${d}</option>`).join('')}</select></label>
+  <button type="button" class="chip" data-f="vfull" aria-pressed="${S.vfull}">Solo pedagogos</button>
+  <label class="fgp"><span class="small muted" style="font-weight:600">Ordenar</span><select class="sel" id="fsort"><option value="rel">Recomendados</option><option value="pa" ${S.sort==='pa'?'selected':''}>Precio: menor a mayor</option><option value="az" ${S.sort==='az'?'selected':''}>Nombre</option></select></label>
+  <button type="button" class="btn sec" id="clr" style="min-height:44px">Limpiar filtros</button>
+ </div>
+ <div id="res" aria-busy="true"></div><div id="tray"></div></div>`;
+ $('#rs').onsubmit=e=>{e.preventDefault();S.q=$('#rq').value.trim();S.cat=detectCat(S.q);save();vResults();focusTop()};
+ $('#fday').onchange=e=>{S.day=e.target.value;save();loadRes()};
+ $('#fsort').onchange=e=>{S.sort=e.target.value;save();loadRes()};
+ $('#clr').onclick=()=>{Object.assign(S,{q:'',cat:'',mod:'',day:'',vfull:false});save();vResults()};
+ loadRes();
+}
+let tmr;
+function loadRes(){
+ const R=$('#res');if(!R)return;R.setAttribute('aria-busy','true');
+ R.innerHTML=`<div class="list" aria-label="Cargando resultados">${'<div class="skel"></div>'.repeat(3)}</div>`;
+ $('#count').textContent='Buscando profesores…';
+ clearTimeout(tmr);tmr=setTimeout(()=>{
+  R.setAttribute('aria-busy','false');
+  if(sim()==='err'){R.innerHTML=`<div class="state err" role="alert"><h2>No pudimos cargar los profesores</h2><p style="margin-inline:auto">Es un problema nuestro, no de tu conexión. Tus filtros quedaron guardados.</p><button class="btn" id="retry">Reintentar</button></div>`;$('#count').textContent='Error al cargar';$('#retry').onclick=()=>{$('#sim').value='ok';loadRes()};return}
+  const r=filtered();$('#count').textContent=r.length+(r.length===1?' profesor':' profesores')+' · datos de ejemplo';$('#live').textContent=$('#count').textContent;
+  if(!r.length){R.innerHTML=`<div class="state"><svg viewBox="0 0 120 90" aria-hidden="true"><polygon fill="#FFEFC2" points="60,6 104,30 60,52 16,30"/><polygon fill="#E4E2FF" points="14,36 56,58 56,86 14,64"/><polygon fill="#FFE1DA" points="64,58 106,36 106,64 64,86"/></svg><h2>No encontramos profesores con esa combinación</h2><p style="margin-inline:auto">Prueba quitando un filtro o busca algo parecido.</p><div class="sugg" style="justify-content:center">${S.day?'<button data-unset="day">Quitar día</button>':''}${S.mod?'<button data-unset="mod">Quitar modalidad</button>':''}${S.vfull?'<button data-unset="vfull">Incluir carreras afines</button>':''}${S.q?'<button data-unset="q">Borrar búsqueda</button>':''}<a class="btn sec" href="#ayuda">Pedir que busquemos por ti</a></div></div>`;return}
+  R.innerHTML=`<div class="list">${r.map(card).join('')}</div>`;drawTray();
+ },sim()==='slow'?2200:450);
+}
+function drawTray(){const el=$('#tray');if(!el)return;const n=S.cmp.length;el.innerHTML=n?`<div class="tray" role="region" aria-label="Comparación"><span><strong>${n}</strong> de 3 para comparar</span><button class="btn" id="opencmp" ${n<2?'disabled':''}>${n<2?'Elige otro más':'Comparar ahora'}</button><button class="btn sec" id="clrcmp">Quitar</button></div>`:'';
+ if(n){$('#opencmp').onclick=openCmp;$('#clrcmp').onclick=()=>{S.cmp=[];save();document.querySelectorAll('[data-cmp]').forEach(i=>i.checked=false);drawTray()}}}
+function openCmp(){const L=S.cmp.map(id=>T.find(t=>t.id===id)).filter(Boolean);
+ dlg('Comparar profesores',`<div style="overflow-x:auto"><table class="ctab"><thead><tr><th scope="col"><span class="sr">Dato</span></th>${L.map(t=>`<th scope="col">${esc(t.n)}</th>`).join('')}</tr></thead><tbody>
+ ${[['Materia',t=>t.s.join(', ')],['Formación',t=>t.ped?'Pedagogo/a':'Carrera afín'],['Modalidad',modTxt],['Niveles',t=>t.lv],['Experiencia',t=>t.exp],['Verificación',verLine],['Credenciales',t=>t.cred.map(c=>esc(c[0])).join('<br>')],['Próximo horario',nextSlot],['Precio por clase',t=>clp(t.p)],['',t=>`<a class="btn" href="#perfil-${t.id}" data-close>Ver perfil</a>`]].map(([k,f])=>`<tr><th scope="row">${k}</th>${L.map(t=>`<td>${f(t)}</td>`).join('')}</tr>`).join('')}
+ </tbody></table></div><p class="small muted" style="margin-top:12px">Todos los profesores son datos de ejemplo.</p>`)}
+
+/* ---------- Diálogo ---------- */
+let lastF;
+function dlg(title,html){const d=$('#dlg');lastF=document.activeElement;d.innerHTML=`<div class="dh"><h2 id="dlgT" style="font-size:22px;margin:0">${title}</h2><button class="x" data-close aria-label="Cerrar">×</button></div><div class="db">${html}</div>`;try{d.showModal()}catch(e){d.setAttribute('open','')}d.querySelector('.x').focus()}
+function closeDlg(){const d=$('#dlg');if(d.open)d.close();else d.removeAttribute('open');lastF&&lastF.focus&&lastF.focus()}
+function verDlg(t){dlg(`Qué verificamos de ${esc(t.n)}`,`<p>Última revisión: <strong>${t.d}</strong> ${EJ}</p>${level(t)==='block'?'<div class="alert">Un requisito obligatorio está vencido. El perfil queda pausado y no recibe nuevas reservas hasta renovarlo.</div>':''}<ul class="checks">${CHECKS.map(([k,n,a,,g])=>{const s=stOf(t,k);return `<li class="${s==='ok'?'':s==='pend'?'pend':'venc'}"><span class="i" aria-hidden="true">${stIco(s)}</span><div><strong>${n}: ${stTxt(t,k)}</strong> <span class="small">(${TIPO[g].toLowerCase()})</span><br><span class="small">${a}</span></div></li>`}).join('')}</ul><p style="margin-top:16px"><a href="#verificacion" data-close>Ver el alcance completo y lo que no cubre</a></p>`)}
+
+/* ---------- Perfil ---------- */
+function vProfile(id){
+ const t=T.find(x=>x.id===id);if(!t)return vNF();
+ if(S.t!==id){S.t=id;S.slot=null;save()}
+ setTitle(t.n);
+ const days=DAYS.filter(d=>t.a[d]);const sd=S.slot?S.slot.split(' ')[0]:days[0];
+ M.innerHTML=`<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <a href="#explorar">Explorar</a> / <a href="#categoria-${t.cat}">${CATS[t.cat].n}</a> / <span aria-current="page">${esc(t.n)}</span></nav>
+ <div class="prof"><div>
+  <div class="ptop">${av(t,1)}<div><h1 style="font-size:clamp(30px,4vw,44px);margin-bottom:6px">${esc(t.n)} ${EJ}</h1><div class="tags">${pedTag(t)}${ctag(t.cat)}${t.s.map(s=>`<span class="tag" style="background:var(--soft)">${esc(s)}</span>`).join('')}</div>${badge(t)}</div></div>
+  <div class="box" style="margin-top:24px"><h2 style="font-size:24px">Sobre mí</h2><p>${esc(t.bio)}</p><dl class="kv"><dt>Experiencia</dt><dd>${esc(t.exp)}</dd><dt>Niveles</dt><dd>${esc(t.lv)}</dd><dt>Modalidad</dt><dd>${esc(modTxt(t))}</dd></dl></div>
+  <div class="box"><h2 style="font-size:24px">Qué verificamos</h2>${level(t)==='block'?'<div class="alert">Perfil pausado: su certificado de antecedentes venció el '+t.vd+'. No recibe nuevas reservas hasta renovarlo.</div>':''}<ul class="checks">${CHECKS.map(([k,n])=>{const s=stOf(t,k);return `<li class="${s==='ok'?'':s==='pend'?'pend':'venc'}"><span class="i" aria-hidden="true">${stIco(s)}</span><div><strong>${n}</strong> · ${stTxt(t,k)}</div></li>`}).join('')}</ul>
+  <h3 style="margin-top:18px">Formación y su evidencia</h3><ul style="padding-left:20px;margin:0">${t.cred.map(c=>`<li><strong>${esc(c[0])}</strong>: ${esc(c[1])}</li>`).join('')}</ul><p style="margin:14px 0 0"><a href="#verificacion">Qué cubre y qué no cada comprobación</a></p></div>
+  <div class="box"><h2 style="font-size:24px">Reseñas</h2><p class="muted" style="margin:0">Aún no hay reseñas. No mostramos opiniones inventadas: aparecerán cuando haya clases completadas. Formato de reseña ${PD}</p></div>
+ </div>
+ <aside class="side"><div class="box"><h2 style="font-size:22px">Elige un horario</h2>
+  <p class="small muted">${esc(modTxt(t))} · semana del 7 de diciembre ${EJ}</p>
+  <div class="days" role="group" aria-label="Día">${days.map(d=>`<button class="day" data-day="${d}" aria-pressed="${d===sd}">${d}<br><span class="small">${(t.a[d]||[]).filter(h=>!t.busy.includes(d+' '+h)).length} libres</span></button>`).join('')}</div>
+  <div class="slots" id="slots" role="group" aria-label="Hora"></div>
+  <div class="sumrow" style="margin-top:12px"><span>Precio por clase</span><strong>${clp(t.p)}</strong></div>
+  <p id="pick" class="small" aria-live="polite" style="margin:12px 0"></p>
+  ${level(t)==='block'?'<p class="alert" style="margin:0">Este perfil no recibe reservas por ahora.</p>':'<a class="btn" style="width:100%" id="toRes" href="#reserva">Continuar a la reserva</a>'}
+  <p class="small muted" style="margin:10px 0 0">No se cobra nada en este paso. Reservas ${RULES.lead}; el profesor debe confirmar.</p></div></aside></div></div>`;
+ drawSlots(t,sd);
+ M.querySelectorAll('.day').forEach(b=>b.onclick=()=>{M.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSlots(t,b.dataset.day)});
+ if($('#toRes'))$('#toRes').onclick=e=>{if(!S.slot){e.preventDefault();$('#pick').innerHTML='<span class="ferr">Elige un horario para continuar.</span>';$('#slots button:not(:disabled)')?.focus()}};
+}
+function drawSlots(t,d){$('#slots').innerHTML=(t.a[d]||[]).map(h=>{const b=level(t)==='block'||t.busy.includes(d+' '+h),k=d+' '+h;return `<button class="slot" data-slot="${k}" ${b?'disabled aria-label="'+h+', ocupado"':''} aria-pressed="${S.slot===k}">${h}</button>`}).join('');
+ $('#slots').querySelectorAll('.slot:not(:disabled)').forEach(b=>b.onclick=()=>{S.slot=b.dataset.slot;save();$('#slots').querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pick').textContent='Elegiste '+S.slot+'.'});
+ $('#pick').textContent=S.slot?'Elegiste '+S.slot+'.':''}
+
+/* ---------- Reserva ---------- */
+const docSel=id=>`<select id="${id}t" aria-label="Tipo de documento"><option>Cédula de identidad (RUN)</option><option>Pasaporte</option><option>Cédula de extranjero</option></select>`;
+function vBook(){
+ const t=T.find(x=>x.id===S.t);setTitle('Reserva');
+ if(!t||!S.slot||level(t)==='block'){M.innerHTML=`<div class="wrap band"><div class="state"><h1 style="font-size:32px">${t&&level(t)==='block'?'Este perfil no recibe reservas por ahora':'Todavía no eliges profesor y horario'}</h1><p style="margin-inline:auto">${t&&level(t)==='block'?'Tiene un requisito obligatorio vencido. Elige otro profesor de la misma materia.':'Para reservar, primero elige un profesor y un horario en su perfil.'}</p><a class="btn" href="${t&&level(t)!=='block'?'#perfil-'+t.id:'#explorar'}">${t&&level(t)!=='block'?'Volver al perfil de '+esc(t.n):'Explorar profesores'}</a></div></div>`;return}
+ M.innerHTML=`<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <a href="#perfil-${t.id}">${esc(t.n)}</a> / <span aria-current="page">Reserva</span></nav>
+ <div class="prof"><form id="bf" novalidate><h1 style="font-size:clamp(30px,4vw,42px)">Revisa y reserva</h1><div id="ferr"></div>
+  <fieldset class="f" style="border:0;padding:0"><legend class="l" style="font-weight:600;margin-bottom:6px">¿Quién tomará la clase?</legend><div class="radio"><label><input type="radio" name="who" value="menor" checked> Mi hijo, hija o pupilo (menor de 18)</label><label><input type="radio" name="who" value="yo"> Yo (mayor de 18)</label></div></fieldset>
+  <div class="f"><label class="l" for="sn">Nombre del estudiante</label><input type="text" id="sn" autocomplete="off" aria-describedby="sn-e"><span id="sn-e" class="ferr"></span></div>
+  <div id="apo"><div class="f"><label class="l" for="cu">Curso del estudiante</label><select id="cu"><option>1° a 6° básico</option><option>7° u 8° básico</option><option>1° o 2° medio</option><option selected>3° o 4° medio</option></select><span class="small muted">No pedimos teléfono, correo ni redes del estudiante.</span></div>
+  <fieldset class="box" style="margin:0 0 16px"><legend style="font:700 18px var(--hf);padding:0 6px">Vínculo con el estudiante</legend>
+   <p class="small" style="margin-top:0">Lo verificamos una sola vez con los documentos de identidad. Si los datos no permiten confirmar el parentesco, te pediremos un certificado de nacimiento o la resolución de tutela antes de la primera clase.</p>
+   <div class="f"><label class="l" for="an">Nombre del apoderado</label><input type="text" id="an" autocomplete="name" aria-describedby="an-e"><span id="an-e" class="ferr"></span></div>
+   <div class="f"><label class="l" for="ad">Documento del apoderado</label>${docSel('ad')}<input type="text" id="ad" inputmode="text" placeholder="Ej.: 12.345.678-9" aria-describedby="ad-e"><span id="ad-e" class="ferr"></span></div>
+   <div class="f"><label class="l" for="sd">Documento del estudiante</label>${docSel('sd')}<input type="text" id="sd" inputmode="text" placeholder="Ej.: 23.456.789-0" aria-describedby="sd-e"><span id="sd-e" class="ferr"></span></div>
+   <label class="cb"><input type="checkbox" id="vin" aria-describedby="vin-e"><span>Soy madre, padre o tutor legal y autorizo la participación del estudiante. Puedo revocar esta autorización cuando quiera.</span></label><span id="vin-e" class="ferr"></span>
+   <p class="small muted" style="margin:6px 0 0">Los documentos solo los ve el equipo de verificación y no se comparten con el profesor. Plazo de conservación ${PD}</p>
+  </fieldset></div>
+  <div class="f"><label class="l" for="em">Correo para avisos</label><input type="email" id="em" autocomplete="email" aria-describedby="em-e em-h"><span id="em-h" class="small muted">Es el correo del apoderado: aquí llega copia de cada mensaje, reserva, cambio y feedback.</span><span id="em-e" class="ferr"></span></div>
+  ${t.mod.length>1?`<fieldset class="f" style="border:0;padding:0"><legend class="l" style="font-weight:600;margin-bottom:6px">Modalidad</legend><div class="radio">${t.mod.map((m,i)=>`<label><input type="radio" name="mod" value="${m}" ${i?'':'checked'}> ${m}${m==='Presencial'?' · '+esc(t.com):''}</label>`).join('')}</div></fieldset>`:''}
+  <p class="small" id="modnote" style="margin:-4px 0 12px"></p>
+  <label class="cb" id="prescb" hidden><input type="checkbox" id="pres" aria-describedby="pres-e"><span>En las clases presenciales, me comprometo a que un adulto responsable esté presente y atento durante toda la clase. Entiendo que esa supervisión es responsabilidad de la familia.</span></label><span id="pres-e" class="ferr"></span>
+  <label class="cb"><input type="checkbox" id="rules" aria-describedby="rules-e"><span>Leí las <a href="#ayuda" target="_self">reglas de comunicación con menores</a>: la comunicación ocurre en el chat de la plataforma y no se comparten datos de contacto personales.</span></label><span id="rules-e" class="ferr"></span>
+  <button class="btn" type="submit" id="sub" style="width:100%;margin-top:12px">Enviar solicitud al profesor</button>
+  <p class="small" style="margin:8px 0 0">La clase queda reservada cuando el profesor la confirma ${RULES.confirm}</p>
+  <p class="small muted">Prototipo: no se cobra ni se envía nada.</p>
+ </form>
+ <aside class="side"><div class="box"><h2 style="font-size:22px">Resumen</h2>
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">${av(t)}<div><strong>${esc(t.n)}</strong> ${EJ}<br><span class="small">${esc(t.s.join(', '))}</span></div></div>
+  <div class="sumrow"><span>Horario</span><strong>${S.slot} · 60 min</strong></div>
+  <div class="sumrow"><span>Modalidad</span><strong id="summod"></strong></div>
+  <div class="sumrow"><span>Verificación</span>${verLine(t)}</div>
+  <a href="#perfil-${t.id}" class="small" style="display:inline-flex;min-height:44px;align-items:center">Cambiar horario</a>
+  <h3 style="margin-top:12px">Pago</h3>
+  <div class="sumrow"><span>Precio del profesor</span><span>${clp(t.p)}</span></div>
+  <div class="sumrow"><span>Tu parte de la tarifa del sitio</span><span>${clp(HALF)}</span></div>
+  <div class="sumrow"><span><strong>Total a pagar</strong></span><strong>${clp(t.p+HALF)}</strong></div>
+  <p class="small muted" style="margin:6px 0">La tarifa del sitio es de ${clp(FEE)} por clase: ${clp(HALF)} los paga la familia y ${clp(HALF)} el profesor, aparte.</p>
+  <div class="sumrow"><span>Cancelación gratis</span><span>hasta 48 h antes</span></div><p class="small muted" style="margin:4px 0">Después: 25% entre 48 y 24 h, 50% con menos de 24 h. Sin cargo ante una emergencia justificada.</p><div class="sumrow"><span>Medio de pago</span>${PD}</div>
+  <h3 style="margin-top:14px">Contacto y cambios</h3><p class="small" style="margin:6px 0">Toda la coordinación ocurre en el chat de la plataforma y el apoderado ve todos los mensajes. Si el profesor no puede hacer la clase, te proponemos un reemplazo verificado y <strong>solo cambia si tú lo confirmas</strong>.</p>
+ </div></aside></div></div>`;
+ const who=()=>M.querySelector('[name=who]:checked').value;
+ const mod=()=>(M.querySelector('[name=mod]:checked')||{}).value||t.mod[0];
+ const MN={Online:'Sala Paralelepípedo: videollamada y chat dentro de la plataforma. Se graba la imagen del profesor y el audio de ambos; la imagen del estudiante nunca.',Presencial:'En '+t.com+'. Se coordina por el chat de la plataforma y el profesor marca el inicio y término de la clase en la app. Un adulto responsable debe estar presente y atento durante toda la clase.'};
+ const upd=()=>{$('#prescb').hidden=mod()!=='Presencial';$('#summod').textContent=mod()+(mod()==='Presencial'?' · '+t.com:' · Sala Paralelepípedo');$('#modnote').textContent=MN[mod()]};upd();
+ M.querySelectorAll('[name=mod]').forEach(r=>r.onchange=upd);
+ M.querySelectorAll('[name=who]').forEach(r=>r.onchange=()=>{$('#apo').hidden=who()==='yo'});
+ M.querySelectorAll('#bf input').forEach(i=>i.addEventListener('input',()=>{const er=$('#'+i.id+'-e');if(er&&i.getAttribute('aria-invalid')==='true'){i.removeAttribute('aria-invalid');er.textContent=''}}));
+ $('#rules').addEventListener('change',()=>{if($('#rules').checked)$('#rules-e').textContent=''});
+ $('#bf').onsubmit=e=>{e.preventDefault();
+  const errs=[];const chk=(id,ok,msg)=>{const el=$('#'+id);el.setAttribute('aria-invalid',!ok);$('#'+id+'-e').textContent=ok?'':msg;if(!ok)errs.push([id,msg])};
+  chk('sn',$('#sn').value.trim().length>1,'Escribe el nombre del estudiante.');
+  if(who()==='menor'){chk('an',$('#an').value.trim().length>1,'Escribe el nombre del apoderado.');chk('ad',$('#ad').value.trim().length>=6,'Escribe el número de tu documento.');chk('sd',$('#sd').value.trim().length>=6,'Escribe el número del documento del estudiante.');
+   const v=$('#vin').checked;$('#vin-e').textContent=v?'':'Confirma el vínculo y la autorización.';if(!v)errs.push(['vin','Vínculo'])}
+  chk('em',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#em').value),'Escribe un correo válido, por ejemplo nombre@correo.cl.');
+  if(mod()==='Presencial'){const pz=$('#pres').checked;$('#pres-e').textContent=pz?'':'Confirma que habrá un adulto presente.';if(!pz)errs.push(['pres','Adulto presente'])}
+  const r=$('#rules').checked;$('#rules-e').textContent=r?'':'Confirma que leíste las reglas.';if(!r)errs.push(['rules','Confirma las reglas']);
+  if(errs.length){$('#ferr').innerHTML=`<div class="alert" role="alert" tabindex="-1">Revisa ${errs.length===1?'1 campo':errs.length+' campos'} antes de continuar.</div>`;$('#'+errs[0][0]).focus();return}
+  const b=$('#sub');b.disabled=true;b.textContent='Confirmando…';b.setAttribute('aria-busy','true');$('#ferr').innerHTML='';
+  setTimeout(()=>{if(sim()==='err'){b.disabled=false;b.textContent='Reintentar';b.removeAttribute('aria-busy');$('#ferr').innerHTML='<div class="alert" role="alert">No pudimos confirmar la reserva. No se hizo ningún cobro y tus datos siguen aquí. Intenta de nuevo en un momento.</div>';return}
+   S.res={who:who(),sn:$('#sn').value.trim(),t:t.id,slot:S.slot,mod:mod()};save();go('confirmacion')},sim()==='slow'?2200:700)};
+}
+function vDone(){
+ const r=S.res,t=r&&T.find(x=>x.id===r.t);setTitle('Reserva confirmada');
+ if(!t){M.innerHTML=`<div class="wrap band"><div class="state"><h1 style="font-size:32px">No hay una reserva reciente</h1><a class="btn" href="#explorar">Explorar profesores</a></div></div>`;return}
+ const on=r.mod!=='Presencial';
+ M.innerHTML=`<div class="wrap band done"><svg viewBox="0 0 120 90" width="140" aria-hidden="true"><polygon fill="#F5B83D" points="60,6 104,30 60,52 16,30"/><polygon fill="#3A36D6" points="14,36 56,58 56,86 14,64"/><polygon fill="#F2674A" points="64,58 106,36 106,64 64,86"/></svg>
+ <h1>Solicitud enviada</h1><p class="small muted">El historial de reservas, pagos y cambios quedará en tu cuenta.</p><p style="margin-inline:auto;font-size:18px">Pediste una clase para ${esc(r.sn)} con <strong>${esc(t.n)}</strong> el <strong>${esc(r.slot)}</strong>, ${on?'online en la Sala Paralelepípedo':'presencial en '+esc(t.com)}.</p>
+ <div class="box" style="text-align:left"><h2 style="font-size:22px">Qué pasa ahora</h2><ol style="padding-left:20px;margin:0"><li>${esc(t.n.split(' ')[0])} debe confirmar la clase ${RULES.confirm} Te avisamos apenas responda.</li>${r.who==='menor'?'<li>Revisamos el vínculo con los documentos. Si no podemos confirmar el parentesco, te pediremos un certificado antes de la clase.</li>':''}<li>${on?'La clase ocurre en la Sala Paralelepípedo, con videollamada y chat dentro de la plataforma. Se graba la imagen del profesor, lo compartido en pantalla y el audio de ambos; la imagen del estudiante nunca se graba.':'El profesor marca en la app el inicio y el término de la clase, y debe haber un adulto responsable en el lugar.'}</li><li>${r.who==='menor'?'Ves todos los mensajes entre el profesor y el estudiante en el chat.':'Recibirás los mensajes del profesor en el chat.'}</li><li>Después de cada clase, el profesor deja su feedback en <a href="#seguimiento">Seguimiento</a> y a fin de mes recibes el resumen.</li><li>Puedes cancelar gratis ${RULES.cancel}</li><li>Si el profesor no puede, te proponemos un reemplazo verificado; solo cambia si tú lo confirmas.</li></ol></div>
+ <p><a class="btn" href="#portal-apoderado">Ir a mi portal</a> <a class="btn sec" href="#ayuda">Ayuda y reporte</a></p><p class="small muted">Prototipo: no se hizo ninguna reserva real.</p></div>`;
+}
+
+/* ---------- Seguimiento (feedback por clase y resumen mensual) ---------- */
+const FB=[
+ {id:'paes-m2',ramo:'PAES Matemática M2',t:'camila-rojas',cls:[
+  {f:'4 nov',m:'nov',a:true,tema:'Diagnóstico inicial',apr:'Identificamos que domina álgebra básica y le cuesta probabilidad.',fu:['Álgebra','Constancia'],me:['Probabilidad','Leer el enunciado completo'],co:'Se frustra cuando no ve el camino rápido.',mj:''},
+  {f:'11 nov',m:'nov',a:true,tema:'Probabilidad condicional',apr:'Resolvió 6 de 10 ejercicios con diagramas de árbol.',fu:['Diagramas de árbol','Pregunta cuando no entiende'],me:['Probabilidad','Manejo del tiempo'],co:'',mj:'Ya no deja preguntas en blanco.'},
+  {f:'18 nov',m:'nov',a:false,tema:'Clase no realizada',apr:'',fu:[],me:[],co:'',mj:'',aus:'Ausencia avisada con 24 horas.'},
+  {f:'25 nov',m:'nov',a:true,tema:'Ensayo corto de 20 preguntas',apr:'14 de 20 correctas, 3 más que en el diagnóstico.',fu:['Álgebra','Funciones'],me:['Manejo del tiempo','Geometría'],co:'Dejó 2 preguntas de geometría sin intentar.',mj:'Mejoró en probabilidad.'},
+  {f:'2 dic',m:'dic',a:true,tema:'Geometría: áreas y perímetros',apr:'Entendió descomposición de figuras.',fu:['Funciones','Constancia'],me:['Geometría'],co:'',mj:'Intenta todas las preguntas.'}],
+  com:{nov:'Noviembre fue un buen inicio: subió de 11 a 14 respuestas correctas en el ensayo corto. En diciembre nos enfocamos en geometría y en trabajar con tiempo.'}},
+ {id:'ingles',ramo:'Inglés',t:'antonia-munoz',cls:[
+  {f:'6 nov',m:'nov',a:true,tema:'Conversación: rutinas',apr:'Usa el presente simple con seguridad.',fu:['Vocabulario','Pronunciación'],me:['Pasado simple'],co:'Le da vergüenza hablar los primeros minutos.',mj:''},
+  {f:'20 nov',m:'nov',a:true,tema:'Contar un viaje',apr:'Narró un viaje usando pasado simple con apoyo.',fu:['Vocabulario','Participación'],me:['Pasado simple','Conectores'],co:'',mj:'Habla desde el inicio de la clase.'}],
+  com:{nov:'Más confianza para hablar. El próximo mes: pasado simple y conectores para contar historias.'}}
+];
+function tally(arr){const m={};arr.forEach(x=>m[x]=(m[x]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function vFeed(){
+ setTitle('Seguimiento');
+ const sel=FB.find(x=>x.id===S.fb)||FB[0];const mon=S.fbm||'nov';const t=T.find(x=>x.id===sel.t);
+ const cl=sel.cls.concat((S.fbAdd||[]).filter(x=>x.r===sel.id)).filter(c=>c.m===mon);const done=cl.filter(c=>c.a);
+ const list=(arr)=>arr.length?`<ul style="padding-left:20px;margin:0">${arr.map(([k,n])=>`<li>${esc(k)}${n>1?` <span class="small muted">(${n} clases)</span>`:''}</li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Sin registros.</p>';
+ M.innerHTML=`<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <a href="#portal-apoderado">Portal del apoderado</a> / <span aria-current="page">Seguimiento</span></nav>
+ <h1 style="font-size:clamp(30px,4vw,44px)">Seguimiento de Martina ${EJ}</h1>
+ <p class="muted">Solo tú y cada profesor ven este apartado. El profesor escribe después de cada clase y aquí se reúne todo en un resumen mensual.</p>
+ <div class="filters" aria-label="Ramo y mes">
+  <fieldset class="fgp"><legend>Ramo</legend>${FB.map(x=>`<button type="button" class="chip" data-fb="${x.id}" aria-pressed="${x===sel}">${esc(x.ramo)}</button>`).join('')}</fieldset>
+  <fieldset class="fgp"><legend>Mes</legend>${[['nov','Noviembre'],['dic','Diciembre']].map(([k,n])=>`<button type="button" class="chip" data-fbm="${k}" aria-pressed="${k===mon}">${n}</button>`).join('')}</fieldset>
+ </div>
+ <div class="prof"><div>
+  <h2 style="font-size:24px">Feedback por clase</h2>
+  ${cl.length?cl.slice().reverse().map(c=>`<article class="box"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3 style="margin:0">${esc(c.f)} · ${esc(c.tema)}</h3><span class="small" style="font-weight:600;color:${c.a?'var(--ok)':'var(--demo)'}">${c.a?'✓ Asistió':'◐ No asistió'}</span></div>
+   ${c.a?`<dl class="kv" style="margin-top:10px"><dt>Aprendizaje</dt><dd>${esc(c.apr)}</dd><dt>Puntos fuertes</dt><dd>${esc(c.fu.join(', '))}</dd><dt>Por mejorar</dt><dd>${esc(c.me.join(', '))}</dd>${c.co?`<dt>Dificultades</dt><dd>${esc(c.co)}</dd>`:''}${c.mj?`<dt>Mejorías</dt><dd>${esc(c.mj)}</dd>`:''}</dl>`:`<p class="small" style="margin:8px 0 0">${esc(c.aus||'')}</p>`}
+   <p class="small muted" style="margin:8px 0 0">Escrito por ${esc(t.n)} · visible solo para el apoderado</p></article>`).join(''):'<div class="state"><h3>Aún no hay clases este mes</h3><p class="small" style="margin-inline:auto">El feedback aparece aquí después de cada clase.</p></div>'}
+ </div>
+ <aside class="side"><div class="box"><h2 style="font-size:22px">Resumen de ${mon==='nov'?'noviembre':'diciembre'}</h2>
+  <div class="sumrow"><span>Clases realizadas</span><strong>${done.length} de ${cl.length}</strong></div>
+  <h3 style="margin-top:14px">Lo que aprendió</h3>${done.length?`<ul style="padding-left:20px;margin:0">${done.map(c=>`<li>${esc(c.apr)}</li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Sin registros.</p>'}
+  <h3 style="margin-top:14px">Puntos fuertes</h3>${list(tally(done.flatMap(c=>c.fu)))}
+  <h3 style="margin-top:14px">Por mejorar</h3>${list(tally(done.flatMap(c=>c.me)))}
+  <h3 style="margin-top:14px">Mejorías</h3>${list(tally(done.filter(c=>c.mj).map(c=>c.mj)))}
+  <h3 style="margin-top:14px">Comentario del profesor</h3><p class="small" style="margin:0">${sel.com[mon]?esc(sel.com[mon]):'Se escribe al cerrar el mes.'}</p>
+  <p class="small muted" style="margin:12px 0 0">El resumen se arma solo con el feedback de cada clase. Envío por correo a fin de mes ${PD}</p>
+ </div></aside></div></div>`;
+}
+
+/* ---------- Portales conectados ---------- */
+// Hoy en el prototipo: viernes 4 de diciembre de 2026. h = horas que faltan para la clase.
+const CLS=[
+ {id:'c1',t:'camila-rojas',r:'paes-m2',ramo:'PAES Matemática M2',f:'Sáb 5 dic',hh:'10:00',mod:'Online',h:34,st:'confirmada'},
+ {id:'c2',t:'antonia-munoz',r:'ingles',ramo:'Inglés',f:'Mié 9 dic',hh:'19:00',mod:'Online',h:139,st:'confirmada'},
+ {id:'c3',t:'camila-rojas',r:'paes-m2',ramo:'PAES Matemática M2',f:'Sáb 12 dic',hh:'10:00',mod:'Presencial',h:202,st:'pendiente',sent:'hace 2 horas'},
+ {id:'c4',t:'camila-rojas',r:'',ramo:'PAES Matemática M1',f:'Hoy vie 4 dic',hh:'19:00',mod:'Online',h:18,st:'confirmada',est:'Benjamín'}
+];
+const allCls=()=>{const L=CLS.map(c=>({est:'Martina',...c,st:(S.cst||{})[c.id]||c.st}));if(S.res){const t=T.find(x=>x.id===S.res.t);L.push({id:'cr',t:S.res.t,r:'',ramo:t.s[0],f:S.res.slot,hh:'',mod:S.res.mod,h:96,st:(S.cst||{}).cr||'pendiente',sent:'recién'})}return L};
+const CHAT0=[{w:'prof',x:'Hola Martina, para el sábado trae los ejercicios 4 al 8 de geometría.',h:'Jue 18:02'},{w:'est',x:'Ok profe, el 7 no me salió.',h:'Jue 19:40'},{w:'prof',x:'Tranquila, lo vemos al inicio de la clase.',h:'Jue 19:45'}];
+const chat=()=>CHAT0.concat(S.msgs||[]);
+const REC=[{c:'Clase del 2 dic · Geometría',r:'PAES Matemática M2',hasta:'9 dic',reg:'clases semanales: disponible 1 semana'},{c:'Clase del 20 nov · Contar un viaje',r:'Inglés',hasta:'9 dic',reg:'disponible hasta la próxima clase'},{c:'Clase del 25 nov · Ensayo corto',r:'PAES Matemática M2',hasta:'',reg:'archivada automáticamente el 2 dic'}];
+const cchTxt=id=>{const x=(S.cch||{})[id];if(!x)return '';return x.who==='prof'?`<span class="small muted">Cancelada por el profesor${x.amt?' · cargo '+clp(x.amt)+' para el profesor':''}${x.strike?' · penalización':''}</span>`:x.em?'<span class="small muted">Emergencia en revisión: si envías la constancia, no se cobra</span>':x.amt?`<span class="small muted">Cargo de ${clp(x.amt)} en el cobro de fin de mes</span>`:'<span class="small muted">Sin cargo</span>'};
+const stTag=st=>st==='confirmada'?'<span class="st ok">✓ Confirmada</span>':st==='pendiente'?'<span class="st pe">◐ Esperando al profesor</span>':st==='cancelada'?'<span class="st no">Cancelada</span>':st==='pausada'?'<span class="st no" style="background:var(--err-bg);color:var(--err)">Pausada por alerta</span>':'<span class="st no">Rechazada</span>';
+const ptabs=cur=>`<nav class="ptabs" aria-label="Portales">${[['apoderado','Apoderado'],['estudiante','Estudiante'],['profesor','Profesor']].map(([k,n])=>`<a href="#portal-${k}" ${k===cur?'aria-current="page"':''}>${n}</a>`).join('')}</nav>`;
+const chatBox=(me,ro)=>`<div class="chat" id="chat" aria-live="polite">${chat().map(m=>`<div class="msg ${m.w}">${esc(m.x)}<small>${m.w==='prof'?'Camila Rojas':m.w==='est'?'Martina':'Paralelepípedo'} · ${esc(m.h)}</small></div>`).join('')}</div>
+ ${ro?'<p class="small muted" style="margin:8px 0 0">Vista de supervisión: puedes leer todo el chat, pero no escribir en él.</p>':`<form class="inl" id="chatf" style="display:flex;gap:8px;margin-top:10px"><label class="sr" for="chatin">Mensaje</label><input id="chatin" type="text" placeholder="Escribe un mensaje" style="flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px Inter"><button class="btn" type="submit">Enviar</button></form>`}`;
+function bindChat(me){const f=$('#chatf');if(!f)return;f.onsubmit=e=>{e.preventDefault();const v=$('#chatin').value.trim();if(!v)return;S.msgs=S.msgs||[];
+ if(/(\+?56)?\s?9\s?\d{4}\s?\d{4}|@|instagram|whatsapp|wsp|tiktok/i.test(v))S.msgs.push({w:'sys',x:'Ocultamos un mensaje porque tenía datos de contacto. Toda la comunicación ocurre aquí.',h:'ahora'});
+ else S.msgs.push({w:me,x:v,h:'ahora'});save();route()}}
+function recList(){return REC.map(r=>`<div class="cl"><div><strong>${esc(r.c)}</strong><br><span class="small muted">${esc(r.r)} · ${r.hasta?'disponible hasta el '+r.hasta:esc(r.reg)}</span></div>${r.hasta?`<button class="btn sec" type="button" data-play="${esc(r.c)}">Ver</button>`:'<span class="st no">Archivada</span>'}</div>`).join('')+`<p class="small muted" style="margin:10px 0 0">Se graba la imagen del profesor, lo compartido en pantalla y el audio de ambos; la imagen del estudiante nunca. Solo se reproduce aquí, sin descarga, con tu nombre como marca de agua. Se borra sola después de una semana (clases semanales) o un mes (clase mensual).</p>`}
+function portalHead(cur,title,sub){return `<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">Portales</span></nav>
+ <p class="small muted" style="margin:0">Prototipo: cambia de portal para ver cómo se conecta cada acción ${EJ}</p>${ptabs(cur)}
+ <div class="resh"><div><h1 style="font-size:clamp(30px,4vw,44px)">${title}</h1><p class="muted" style="margin:0">${sub}</p></div>`}
+
+function vPortalApo(){
+ setTitle('Portal del apoderado');const L=allCls().filter(c=>c.est==='Martina');
+ M.innerHTML=portalHead('apoderado','Hola, Paula','Apoderada de Martina · 3° medio')+`<button class="btn red" type="button" data-alert>Alerta roja</button></div>
+ ${(S.alerts||[]).length?`<div class="alert" role="status">Alerta roja enviada ${esc(S.alerts.slice(-1)[0].h)}. Una persona del equipo te contactará de inmediato para revisar juntos la grabación y decidir los pasos.</div>`:''}
+ <div class="pgrid">
+  <section class="box"><h2 style="font-size:22px">Próximas clases</h2>${L.map(c=>{const t=T.find(x=>x.id===c.t);return `<div class="cl"><div><strong>${esc(c.ramo)}</strong> · ${esc(t.n)}<br><span class="small">${esc(c.f)} ${esc(c.hh)} · ${esc(c.mod)}</span><br>${stTag(c.st)} ${cchTxt(c.id)}</div>${c.st==='cancelada'||c.st==='rechazada'?'':`<button class="btn sec" type="button" data-cancel="${c.id}">Cancelar</button>`}</div>`}).join('')}
+   <span class="also">Gratis hasta 48 h antes · 25% entre 48 y 24 h · 50% con menos de 24 h · sin cargo ante una emergencia justificada.</span></section>
+  <section class="box"><h2 style="font-size:22px">Estudiantes vinculados</h2><div class="cl"><div><strong>Martina</strong> · 3° medio<br><span class="small" style="color:var(--ok);font-weight:600">✓ Vínculo verificado con documento el 3 dic</span></div><button class="btn sec" type="button" data-revoke>${S.revoked?'Autorización revocada':'Revocar autorización'}</button></div>
+   <span class="also">Si revocas, se cancelan las clases futuras y el estudiante no puede reservar.</span></section>
+  <section class="box"><h2 style="font-size:22px">Feedback de los profesores</h2>${FB.map(f=>{const n=f.cls.length+(S.fbAdd||[]).filter(x=>x.r===f.id).length;return `<div class="cl"><div><strong>${esc(f.ramo)}</strong><br><span class="small muted">${n} clases con feedback</span></div><a class="btn sec" href="#seguimiento" data-fbgo="${f.id}">Ver</a></div>`}).join('')}<span class="also">Solo tú y cada profesor lo ven. El estudiante recibe solo los próximos pasos.</span></section>
+  <section class="box"><h2 style="font-size:22px">Chat de Martina con Camila</h2>${chatBox('apo',true)}<span class="also">Lo escriben el estudiante y el profesor. Tú lo supervisas.</span></section>
+  <section class="box"><h2 style="font-size:22px">Grabaciones</h2>${recList()}</section>
+  <section class="box"><h2 style="font-size:22px">Pagos</h2><div class="cl"><div>Clase 2 dic · Camila Rojas<br><span class="small muted">$30.000 + ${clp(HALF)} tarifa</span></div><strong>$32.500</strong></div><div class="cl"><div>Clase 20 nov · Antonia Muñoz<br><span class="small muted">$27.000 + ${clp(HALF)} tarifa</span></div><strong>$29.500</strong></div><span class="also">Medio de pago y comprobante ${PD}</span></section>
+ </div></div>`;
+ M.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>cancelDlg(b.dataset.cancel,'apo'));
+ M.querySelector('[data-revoke]').onclick=()=>{if(S.revoked)return;dlg('¿Revocar la autorización de Martina?',`<p>Se cancelarán sus clases futuras y no podrá reservar hasta que vuelvas a autorizar. Las clases ya pagadas se reembolsan según la política ${PD}</p><p><button class="btn red" type="button" id="dorev">Sí, revocar</button> <button class="btn sec" type="button" data-close>Volver</button></p>`);$('#dorev').onclick=()=>{S.revoked=true;S.cst=S.cst||{};allCls().forEach(c=>{if(c.st!=='rechazada')S.cst[c.id]='cancelada'});save();closeDlgSilent();vPortalApo()}};
+ M.querySelectorAll('[data-fbgo]').forEach(a=>a.onclick=()=>{S.fb=a.dataset.fbgo;save()});
+}
+function vPortalEst(){
+ setTitle('Portal del estudiante');const L=allCls().filter(c=>c.st==='confirmada'&&c.est==='Martina');const nx=L[0];
+ const steps=['Geometría: ejercicios 4 al 8 para el sábado','Repasar áreas de figuras compuestas','Inglés: preparar 5 frases sobre tu último viaje'];
+ M.innerHTML=portalHead('estudiante','Hola, Martina','Tu espacio para clases, chat y próximos pasos')+`<button class="btn sec" type="button" data-help style="border-color:var(--err);color:var(--err)">Necesito ayuda</button></div>
+ <div class="pgrid">
+  <section class="box"><h2 style="font-size:22px">Tu próxima clase</h2>${nx?(()=>{const t=T.find(x=>x.id===nx.t);return `<p style="font:800 26px var(--hf);margin:0">${esc(nx.f)} · ${esc(nx.hh)}</p><p style="margin:4px 0 12px">${esc(nx.ramo)} con ${esc(t.n)} · ${esc(nx.mod)}</p>${nx.mod==='Online'?'<button class="btn" type="button" disabled style="width:100%">Entrar a la Sala Paralelepípedo</button><span class="also">La sala se abre 10 minutos antes. Tu cámara no se graba nunca.</span>':'<span class="also">Presencial: tu profesor marcará el inicio y el término en la app.</span>'}`})():'<p class="muted">No tienes clases confirmadas.</p>'}
+   ${L.slice(1).map(c=>`<div class="cl"><div>${esc(c.ramo)}<br><span class="small">${esc(c.f)} ${esc(c.hh)} · ${esc(c.mod)}</span></div>${stTag(c.st)}</div>`).join('')}</section>
+  <section class="box"><h2 style="font-size:22px">Próximos pasos</h2><ul class="checks">${steps.map(x=>`<li><span class="i" aria-hidden="true">→</span><div>${esc(x)}</div></li>`).join('')}</ul><span class="also">Te los deja tu profesor después de cada clase. El feedback completo lo recibe tu apoderado.</span></section>
+  <section class="box"><h2 style="font-size:22px">Chat con Camila</h2>${chatBox('est',false)}<span class="also">Tu apoderado también ve este chat. No compartas teléfono, correo ni redes.</span></section>
+  <section class="box"><h2 style="font-size:22px">Grabaciones</h2>${recList()}</section>
+  <section class="box" style="background:var(--mus)"><h2 style="font-size:22px">¿Te da curiosidad otra cosa?</h2><div class="sugg">${['idiomas','musica','otras'].map(c=>`<a class="btn sec" href="#categoria-${c}">${CATS[c].n}</a>`).join('')}</div><span class="also">Tu apoderado autoriza cualquier clase nueva.</span></section>
+ </div></div>`;
+ bindChat('est');
+}
+function vPortalProf(){
+ setTitle('Portal del profesor');const t=T[0];const L=allCls().filter(c=>c.t===t.id);const pend=L.filter(c=>c.st==='pendiente');const conf=L.filter(c=>c.st==='confirmada');
+ M.innerHTML=portalHead('profesor','Hola, Camila','Pedagogía en Matemática · perfil verificado')+`</div>
+ <div class="pgrid">
+  <section class="box"><h2 style="font-size:22px">Solicitudes por confirmar</h2>${pend.length?pend.map(c=>`<div class="cl"><div><strong>${esc(c.ramo)}</strong> · Martina<br><span class="small">${esc(c.f)} ${esc(c.hh)} · ${esc(c.mod)} · recibida ${esc(c.sent||'')}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" type="button" data-conf="${c.id}">Confirmar</button><button class="btn sec" type="button" data-rej="${c.id}">Rechazar</button></div></div>`).join(''):'<p class="muted" style="margin:0">No tienes solicitudes pendientes.</p>'}
+   <span class="also">Confirma ${RULES.confirm} El apoderado y el estudiante ven tu respuesta al instante.</span></section>
+  <section class="box"><h2 style="font-size:22px">Agenda confirmada</h2>${(S.strikes||0)>=3?'<div class="alert">Tu cuenta fue cerrada por acumular 3 penalizaciones.</div>':''}${conf.map(c=>`<div class="cl"><div><strong>${esc(c.f)} ${esc(c.hh)}</strong><br><span class="small">${esc(c.ramo)} · ${esc(c.est)} · ${esc(c.mod)}</span></div>${(S.strikes||0)>=3?'':`<button class="btn sec" type="button" data-pcancel="${c.id}">Cancelar</button>`}</div>`).join('')||'<p class="muted">Sin clases.</p>'}
+   <div class="sumrow" style="margin-top:8px"><span>Penalizaciones</span><strong style="color:${(S.strikes||0)?'var(--err)':'var(--ok)'}">${S.strikes||0} de 3</strong></div>
+   <span class="also">Si cancelas: gratis con 48 h o más; 25% entre 48 y 24 h y 50% con menos de 24 h, que pagas a Paralelepípedo. Avisar con menos de 24 h o el mismo día suma una penalización. Con 3 penalizaciones la cuenta se cierra para siempre.</span></section>
+  <section class="box"><h2 style="font-size:22px">Feedback de la clase</h2><form class="inl" id="fbf">
+   <div class="f"><label class="l" for="ft">Tema de la clase</label><input type="text" id="ft" value="Geometría: figuras compuestas"></div>
+   <div class="f"><label class="l" for="fa">Lo que aprendió</label><textarea id="fa"></textarea></div>
+   <div class="f"><label class="l" for="ff">Puntos fuertes (separados por coma)</label><input type="text" id="ff"></div>
+   <div class="f"><label class="l" for="fm">Por mejorar (separados por coma)</label><input type="text" id="fm"></div>
+   <div class="f"><label class="l" for="fc">Dificultades</label><input type="text" id="fc"></div>
+   <div class="f"><label class="l" for="fj">Mejorías</label><input type="text" id="fj"></div>
+   <div class="f"><label class="l" for="fp">Próximos pasos para el estudiante</label><input type="text" id="fp"></div>
+   <p id="fbmsg" class="small" aria-live="polite"></p><button class="btn" type="submit">Enviar al apoderado</button></form>
+   <span class="also">Solo lo ve el apoderado. El estudiante recibe los próximos pasos. Se suma al resumen del mes.</span></section>
+  <section class="box"><h2 style="font-size:22px">Chat con Martina</h2>${chatBox('prof',false)}<span class="also">El apoderado supervisa este chat.</span></section>
+  <section class="box"><h2 style="font-size:22px">Mis documentos</h2><ul class="checks"><li><span class="i" aria-hidden="true">✓</span><div><strong>Inhabilidades con menores</strong> · vigente hasta el 12 may 2027</div></li><li><span class="i" aria-hidden="true">✓</span><div><strong>Certificado de antecedentes</strong> · vigente hasta el 12 may 2027</div></li><li><span class="i" aria-hidden="true">✓</span><div><strong>Pedagogía en Matemática</strong> · verificado</div></li></ul><span class="also">Se renuevan ${RULES.renov.toLowerCase()}. Te avisamos 30 días antes; si vencen, tu perfil se pausa. Solo el equipo de verificación ve tus documentos.</span></section>
+  <section class="box"><h2 style="font-size:22px">Ganancias de noviembre</h2><div class="sumrow"><span>Recibes por 3 clases × $30.000</span><strong>$90.000</strong></div><div class="sumrow"><span>Tu parte de la tarifa (3 × ${clp(HALF)})</span><span>$7.500</span></div>
+   <fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:600;margin-bottom:6px">¿Cómo pagas tu parte?</legend><div class="radio"><label><input type="radio" name="feem" value="clase" ${S.feem!=='mes'?'checked':''}> Se descuenta de cada clase</label><label><input type="radio" name="feem" value="mes" ${S.feem==='mes'?'checked':''}> Todo junto a fin de mes</label></div></fieldset>
+   <p class="small" id="feetxt" style="margin:8px 0 0">${S.feem==='mes'?'Recibes $90.000 por tus clases y el 30 de noviembre pagas $7.500.':'Recibes $27.500 por cada clase: $82.500 en total.'}</p><span class="also">Fecha de pago a profesores ${PD}</span></section>
+ </div></div>`;
+ M.querySelectorAll('[name=feem]').forEach(r=>r.onchange=()=>{S.feem=r.value;save();vPortalProf()});
+ M.querySelectorAll('[data-pcancel]').forEach(b=>b.onclick=()=>cancelDlg(b.dataset.pcancel,'prof'));
+ M.querySelectorAll('[data-conf],[data-rej]').forEach(b=>b.onclick=()=>{S.cst=S.cst||{};const id=b.dataset.conf||b.dataset.rej;S.cst[id]=b.dataset.conf?'confirmada':'rechazada';save();vPortalProf();$('#live').textContent='Listo. El apoderado y el estudiante ya lo ven.'});
+ $('#fbf').onsubmit=e=>{e.preventDefault();if(!$('#fa').value.trim()){$('#fbmsg').innerHTML='<span class="ferr">Escribe al menos lo que aprendió.</span>';$('#fa').focus();return}
+  const sp=v=>v.split(',').map(x=>x.trim()).filter(Boolean);S.fbAdd=S.fbAdd||[];S.fbAdd.push({r:'paes-m2',f:'4 dic',m:'dic',a:true,tema:$('#ft').value,apr:$('#fa').value,fu:sp($('#ff').value),me:sp($('#fm').value),co:$('#fc').value,mj:$('#fj').value});save();
+  $('#fbmsg').innerHTML='Enviado. Ya aparece en el <a href="#seguimiento">seguimiento del apoderado</a> (diciembre).';$('#fbf').reset()};
+ bindChat('prof');
+}
+function cancelDlg(id,who){const c=allCls().find(x=>x.id===id),t=T.find(x=>x.id===c.t),amt=charge(c.h,t.p),strike=who==='prof'&&c.h<24;
+ dlg('Cancelar la clase',`<p><strong>${esc(c.ramo)}</strong> · ${esc(c.f)} ${esc(c.hh)} · faltan ${c.h} horas.</p>
+ ${amt?`<div class="alert" style="background:var(--demo-bg);color:var(--demo);border-color:var(--demo)">${who==='prof'?'Pagarás a Paralelepípedo':'Se cobrará'} ${clp(amt)} (${c.h>24?'25%':'50%'} de la clase)${strike?' y sumarás una penalización ('+((S.strikes||0)+1)+' de 3)':''}.</div>`:'<p>Faltan 48 horas o más: no tiene cargo.</p>'}
+ ${who==='apo'&&amt?`<fieldset style="border:0;padding:0"><legend style="font-weight:600;margin-bottom:6px">Motivo</legend><div class="radio"><label><input type="radio" name="why" value="em"> Emergencia: enviaré una constancia</label><label><input type="radio" name="why" value="otro" checked> Otro motivo</label></div></fieldset><p class="small muted">Con una emergencia justificada no se cobra nada. Si no respondes o no hay justificación, el cargo se suma al cobro de fin de mes.</p>`:''}
+ ${who==='prof'?'<p class="small">La familia recibe el aviso al instante y le proponemos un reemplazo verificado.</p>':'<p class="small">El profesor recibe el aviso al instante.</p>'}
+ <p><button class="btn red" type="button" id="docancel">Confirmar cancelación</button> <button class="btn sec" type="button" data-close>Volver</button></p>`);
+ $('#docancel').onclick=()=>{const em=who==='apo'&&(M.ownerDocument.querySelector('[name=why]:checked')||{}).value==='em';S.cst=S.cst||{};S.cch=S.cch||{};S.cst[id]='cancelada';S.cch[id]={who,amt:em?0:amt,em,strike};if(strike)S.strikes=(S.strikes||0)+1;save();closeDlgSilent();route();$('#live').textContent='Clase cancelada. La otra parte ya fue avisada.'}}
+function alertDlg(){dlg('Alerta roja',`<form id="alf" novalidate><p>Llega de inmediato a los directores y al equipo de Paralelepípedo. Una persona calificada te contacta, revisamos la grabación en el momento exacto y decidimos contigo: aclarar y cerrar, tomar medidas con el profesor o acudir a las autoridades si es grave.</p>
+ <div class="f"><label class="l" for="alt">Profesor</label><select id="alt" style="min-height:48px;border-radius:12px;border:1px solid var(--line);font:16px Inter;padding:0 10px">${[...new Set(allCls().map(c=>c.t))].map(id=>`<option value="${id}">${esc(T.find(x=>x.id===id).n)}</option>`).join('')}</select></div>
+ <div class="f"><label class="l" for="ald">¿Qué pasó?</label><textarea id="ald" style="min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;font:16px Inter;width:100%"></textarea><span id="ald-e" class="ferr"></span></div>
+ <div class="sos" style="padding:16px;margin-bottom:12px"><p class="small" style="margin:0">Si hay riesgo inmediato, llama ahora al <strong>133</strong> (Carabineros) o al <strong>147</strong> (Fono Niños).</p></div>
+ <button class="btn red" type="submit" style="width:100%">Enviar alerta roja</button></form>`);
+ $('#alf').onsubmit=e=>{e.preventDefault();if(!$('#ald').value.trim()){$('#ald-e').textContent='Cuéntanos brevemente qué pasó.';$('#ald').focus();return}S.alerts=S.alerts||[];S.alerts.push({t:$('#alt').value,h:'hoy a las '+new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false})});save();
+  $('#dlg .db').innerHTML='<p style="font-weight:600">Alerta enviada.</p><p>Prototipo: en la versión real, una persona del equipo te llamaría de inmediato y revisaríamos juntos la grabación.</p><button class="btn" type="button" data-close>Cerrar</button>';if(location.hash==='#portal-apoderado')vPortalApo()}}
+
+/* ---------- Cómo verificamos ---------- */
+function vVer(){
+ setTitle('Cómo verificamos');
+ M.innerHTML=`<div class="wrap doc"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">Cómo verificamos</span></nav>
+ <h1>Cómo verificamos a los profesores</h1><p style="font-size:18px">Cada insignia abre esta lista. Una verificación es evidencia acotada a su alcance y su fecha: te decimos qué revisamos, cuándo, y también qué no cubre.</p>
+ <p class="small">Versión de este procedimiento: borrador del 3 de diciembre de 2026 · revisión jurídica ${PD}</p>
+ <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Comprobación</th><th>Qué hacemos</th><th>Qué no cubre</th><th>Tipo</th><th>Renovación</th></tr></thead><tbody>
+ ${CHECKS.map(([k,n,a,no,g,r])=>`<tr><td><strong>${n}</strong></td><td>${a}</td><td>${no}</td><td>${TIPO[g]}</td><td>${r}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h2>Qué es obligatorio</h2>
+ <p><strong>Sin estos dos requisitos nadie hace clases:</strong> no tener inhabilidades para trabajar con menores y un certificado de antecedentes sin anotaciones. Para publicar el perfil, además, el profesor debe acreditar formación en pedagogía o en una carrera afín a la materia. Identidad y entrevista se revisan según protocolo interno.</p>
+ <h2>Formación: pedagogía primero</h2><p>Priorizamos a quienes estudiaron pedagogía: aparecen primero y llevan la etiqueta «Pedagogo/a». También aceptamos un título profesional o una licenciatura de al menos 8 semestres en una carrera afín a la materia, o estudios cursados en ella. Es el mismo criterio de los programas chilenos que forman como profesores a licenciados y profesionales.</p>
+ <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Materia</th><th>Pedagogía (prioridad)</th><th>Carreras afines aceptadas</th></tr></thead><tbody>
+ <tr><td>Matemática</td><td>Pedagogía en Matemática</td><td>Licenciatura en Matemática, Licenciatura en Ciencias de la Ingeniería, Ingeniería Civil (todas las especialidades), Ingeniería Comercial, Ingeniería en Ejecución, Estadística</td></tr>
+ <tr><td>Física</td><td>Pedagogía en Física</td><td>Licenciatura en Física, Licenciatura en Astronomía, Ingeniería Civil</td></tr>
+ <tr><td>Química</td><td>Pedagogía en Química</td><td>Licenciatura en Química, Química y Farmacia, Bioquímica</td></tr>
+ <tr><td>Biología y Ciencias</td><td>Pedagogía en Biología o Ciencias</td><td>Licenciatura en Biología, Biología Marina, Bioquímica, Agronomía, Medicina Veterinaria, carreras de la salud (Medicina, Enfermería, Tecnología Médica, Nutrición, entre otras)</td></tr>
+ <tr><td>Lenguaje y Competencia Lectora</td><td>Pedagogía en Lenguaje y Comunicación</td><td>Licenciatura en Letras o Literatura, Lingüística, Periodismo, Licenciatura en Comunicaciones</td></tr>
+ <tr><td>Historia y Ciencias Sociales</td><td>Pedagogía en Historia y Ciencias Sociales</td><td>Licenciatura en Historia, Ciencia Política, Derecho, Geografía</td></tr>
+ <tr><td>Inglés y otros idiomas</td><td>Pedagogía en el idioma</td><td>Traducción e Interpretación, Licenciatura en Letras mención idiomas, Licenciatura en Lingüística. Certificación C1 o C2 como respaldo adicional</td></tr>
+ <tr><td>Música</td><td>Pedagogía en Música</td><td>Licenciatura en Música (Interpretación o Composición), Interpretación musical en conservatorio o escuela de música</td></tr>
+ <tr><td>Filosofía</td><td>Pedagogía en Filosofía</td><td>Licenciatura en Filosofía</td></tr>
+ <tr><td>Artes visuales</td><td>Pedagogía en Artes Visuales</td><td>Licenciatura en Artes Visuales, Diseño, Arquitectura</td></tr>
+ <tr><td>Programación y Tecnología</td><td>Pedagogía en Tecnología</td><td>Ingeniería Civil en Computación o Informática, Ingeniería en Ejecución en Informática, Ingeniería Civil Industrial</td></tr>
+ </tbody></table></div>
+ <p class="small">Casos dudosos (por ejemplo, Sociología o Psicología para Historia) los revisa una persona del equipo, igual que las anotaciones de los antecedentes.</p>
+ <h2>Qué significa cada estado</h2>
+ <ul class="checks"><li><span class="i" aria-hidden="true">✓</span><div><strong>Vigente</strong> · revisada y dentro de su plazo. Muestra la fecha de revisión.</div></li><li class="pend"><span class="i" aria-hidden="true">…</span><div><strong>Pendiente</strong> · la estamos revisando. Si no es obligatoria, el profesor puede seguir haciendo clases.</div></li><li class="venc"><span class="i" aria-hidden="true">!</span><div><strong>Vencida</strong> · pasó su plazo. Si es obligatoria, el perfil queda pausado y no recibe nuevas reservas hasta renovarla.</div></li></ul>
+ <p style="margin-top:16px">${badge(T[0])} ${badge(T[2])} ${badge(T[8])} ${EJ}</p>
+ <h2>Si algo cambia</h2><p>Si recibimos un reporte de conducta o vence un requisito obligatorio, pausamos las nuevas reservas mientras revisamos. Plazo de revisión ${PD}.</p>
+ <h2>Trato justo a los profesores</h2><p>Sus documentos tienen acceso restringido y solo los ve el equipo que verifica. Los requisitos se ajustan a la materia y al nivel que enseña. Si no está de acuerdo con una decisión, puede corregir sus datos y pedir una revisión.</p>
+ <h2>Tus datos y los del estudiante</h2><p>Pedimos solo los documentos necesarios: los del profesor para verificarlo y los del apoderado y el estudiante para confirmar el vínculo. Solo los ve el equipo de verificación y nunca publicamos datos de contacto de menores. El tratamiento de datos se revisará con la Ley 21.719 de protección de datos personales: plazos de conservación y eliminación ${PD}.</p>
+ <p class="small">Fuentes: <a href="https://www.chileatiende.gob.cl/fichas/74465">Consulta de inhabilidades (ChileAtiende)</a> · <a href="https://www.bcn.cl/leychile/Navegar?idNorma=1209272">Ley 21.719 (BCN)</a></p>
+ <p><a class="btn" href="#explorar">Explorar profesores</a> <a class="btn sec" href="#ayuda">Reglas con menores</a></p></div>`;
+}
+/* ---------- Ayuda ---------- */
+function vHelp(){
+ setTitle('Ayuda y protección');
+ const R=[['Vínculo verificado con documento','Un estudiante menor de 18 solo toma clases si su apoderado lo autorizó. Verificamos el vínculo con los documentos de identidad; si no alcanza para confirmar el parentesco, pedimos un certificado de nacimiento o la resolución de tutela.'],['Online o presencial, a elección de la familia','Ustedes eligen la modalidad que el profesor ofrece. Las reglas cambian un poco en cada caso.'],['Online: todo pasa dentro de la Sala Paralelepípedo','Videollamada y chat ocurren dentro de la plataforma, sin apps externas. Solo entran el estudiante y su profesor, y el apoderado puede ver el chat.'],['Grabaciones sin la imagen del estudiante','Se graba la imagen del profesor, lo que comparte en pantalla y el audio de ambos; la imagen del estudiante nunca se graba ni se muestra. Se reproducen solo aquí, sin descarga ni envío, y se borran solas: una semana después si hay clases semanales, o un mes si la clase es mensual.'],['Presencial: coordinación en el chat y un adulto cerca','Todo se acuerda por el chat de la plataforma. El profesor marca en la app el inicio y el término de la clase, y debe haber un adulto responsable en el lugar.'],['Ningún cambio de profesor sin tu confirmación','Si el profesor falta o deja de hacer clases, te proponemos un reemplazo verificado y le traspasamos el objetivo y el feedback solo si tú lo apruebas.'],['Alerta roja: primero revisamos, después decidimos juntos','El apoderado tiene un botón de alerta roja en su portal. Llega de inmediato a los directores y al equipo, y una persona calificada contacta a la familia. Revisamos la grabación en el momento exacto y decidimos con el apoderado: aclarar y cerrar, tomar medidas con el profesor o, si es grave, ir a las autoridades. Si el estudiante pide ayuda, avisamos a su apoderado.'],['Presencial: la supervisión es de la familia','En las clases en la casa del estudiante, un adulto responsable debe estar presente y atento. Paralelepípedo no puede supervisar lo que ocurre ahí.']];
+ const P=[['Agenda','Clase que no se hizo, atraso o cambio de horario.','Confirmamos que lo recibimos, te decimos quién lo lleva y te proponemos una solución o un reemplazo.'],['Dinero','Cobro, devolución, reembolso o comprobante.','Confirmamos que lo recibimos, revisamos el pago y te decimos el siguiente paso y su plazo.'],['Conducta','Algo incómodo, inapropiado o que te preocupa.','Alerta roja. Te contactamos de inmediato, revisamos la grabación y decidimos contigo: aclarar, tomar medidas con el profesor o acudir a las autoridades si es grave.']];
+ M.innerHTML=`<div class="wrap doc"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">Ayuda y protección</span></nav>
+ <h1>Ayuda y protección</h1><p style="font-size:18px">Reglas claras para clases con menores de edad, y dónde pedir ayuda dentro y fuera de la plataforma.</p>
+ <nav class="toc" aria-label="En esta página"><a href="#ayuda" data-jump="r">Reglas con menores</a><a href="#ayuda" data-jump="p">Reportar un problema</a><a href="#ayuda" data-jump="h">Contacto</a><a href="#ayuda" data-jump="u">Urgencias</a><a href="#ayuda" data-jump="f">Preguntas frecuentes</a></nav>
+ <h2 id="r">Reglas de comunicación con menores</h2>${R.map((x,i)=>`<div class="rule"><b class="n" aria-hidden="true">${i+1}</b><div><h3 style="margin:0 0 4px">${x[0]}</h3><p style="margin:0">${x[1]}</p></div></div>`).join('')}
+ <h2 id="p">Reportar un problema</h2><p>Elige el tipo para que lo atienda la persona correcta. Siempre te confirmamos que lo recibimos, quién es responsable y cuál es el siguiente paso.</p>
+ <div class="cats">${P.map(x=>`<div class="box" style="margin:0;${x[0]==='Conducta'?'border:2px solid var(--err)':''}"><h3>${x[0]}</h3><p class="small">${x[1]}</p><p class="small"><strong>Qué pasa después:</strong> ${x[2]}</p>${x[0]==='Conducta'?'<button class="btn" type="button" data-alert style="width:100%;background:var(--err);border-color:var(--err)">Activar alerta roja</button>':`<button class="btn sec" type="button" data-rep="${x[0]}" style="width:100%">Reportar: ${x[0].toLowerCase()}</button>`}</div>`).join('')}</div>
+ <p id="repmsg" class="small" aria-live="polite" style="margin-top:12px"></p>
+ <p class="small muted">Agenda y dinero: respuesta en horario de soporte, plazo ${PD} · Conducta: alerta roja, atención inmediata.</p>
+ <h2 id="h">Contacto con Paralelepípedo</h2><div class="box"><dl class="kv"><dt>Horario de soporte</dt><dd>${PD}</dd><dt>Chat de ayuda</dt><dd>${PD}</dd><dt>Correo</dt><dd>${PD}</dd><dt>Alertas rojas</dt><dd>Las ve todo el equipo de administración. Cualquier persona calificada del equipo atiende a la familia de inmediato, y los directores deciden los pasos siguientes junto al apoderado.</dd></dl></div>
+ <h2 id="u">Si hay riesgo para un niño, niña o adolescente</h2>
+ <div class="sos"><p>No esperes nuestra respuesta: llama a las autoridades.</p><div class="fg"><div><span class="num">133</span>Carabineros, emergencias</div><div><span class="num">147</span>Fono Niños de Carabineros</div><div><span class="num">134</span>PDI</div></div><p class="small" style="margin:16px 0 0;color:#D9DAE6">Revisar números con el equipo legal antes de publicar.</p></div>
+ <h2 id="f">Preguntas frecuentes</h2>
+ <details class="box"><summary style="min-height:44px;font-weight:600;cursor:pointer">¿Puedo cancelar una clase?</summary><p>Sí, gratis ${RULES.cancel} Si fue una emergencia, responde a nuestro mensaje con una constancia y no se cobra. Si no respondes o no hay justificación, el cargo se suma al cobro de fin de mes.</p></details>
+ <details class="box"><summary style="min-height:44px;font-weight:600;cursor:pointer">¿Cómo pago?</summary><p>Medios de pago y momento del cobro ${PD}</p></details>
+ <details class="box"><summary style="min-height:44px;font-weight:600;cursor:pointer">¿Qué pasa si el profesor deja de hacer clases?</summary><p>Te proponemos un reemplazo verificado para la misma materia y nivel. Solo cambia si lo confirmas, y el nuevo profesor recibe el objetivo y los próximos pasos.</p></details>
+ <details class="box"><summary style="min-height:44px;font-weight:600;cursor:pointer">¿Pueden buscar un profesor por mí?</summary><p>Sí, escríbenos por el chat de ayuda (${PD}).</p></details></div>`;
+}
+function vCond(){setTitle('Condiciones comerciales');M.innerHTML=`<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">Condiciones comerciales</span></nav><h1>Condiciones comerciales</h1></div>${condBlock()}`}
+function vGuide(){setTitle('Guía de fotografía');M.innerHTML=`<div class="wrap doc"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / <span aria-current="page">Guía de fotografía</span></nav>
+ <h1>Guía de dirección de arte</h1><p style="font-size:18px">Mientras no haya fotos reales, el sitio muestra marcadores rayados. Esta guía dice qué fotografiar para reemplazarlos.</p>
+ <h2>Foto protagonista de la portada</h2><table class="stack"><thead><tr><th>Aspecto</th><th>Indicación</th></tr></thead><tbody>
+ <tr><td>Escena</td><td>Clase real en una casa chilena: mesa de comedor, cuaderno y calculadora. Profesora o profesor y estudiante de 15 a 17 años, mirando el mismo ejercicio.</td></tr>
+ <tr><td>Confianza</td><td>Un adulto de la familia visible al fondo o entrando al cuadro. Puerta abierta. Nunca dormitorios.</td></tr>
+ <tr><td>Luz y color</td><td>Luz natural de tarde, cálida. Un toque de índigo, coral o ámbar en la ropa u objetos; nada de fondos grises de oficina.</td></tr>
+ <tr><td>Encuadre</td><td>Horizontal 5:4, sujetos a la izquierda; el tercio superior derecho queda libre para los planos del logo.</td></tr>
+ <tr><td>Variantes</td><td>Una foto por línea: PAES, reforzamiento con niño de básica, idiomas por videollamada, música con guitarra o piano.</td></tr>
+ <tr><td>Permisos</td><td>Autorización de imagen firmada por modelos y por apoderados de menores. Formato ${PD}</td></tr></tbody></table>
+ <h2>Retratos de profesores</h2><table class="stack"><thead><tr><th>Aspecto</th><th>Indicación</th></tr></thead><tbody>
+ <tr><td>Formato</td><td>Cuadrado, mínimo 800 × 800 px, rostro y hombros, mirada a cámara.</td></tr><tr><td>Fondo</td><td>Liso o pared clara; sin otras personas, sin menores en la foto.</td></tr>
+ <tr><td>Tono</td><td>Sonrisa natural, ropa con la que hace clases. Sin filtros ni lentes de sol.</td></tr><tr><td>Revisión</td><td>Se compara con la selfie de la verificación de identidad antes de publicar.</td></tr></tbody></table>
+ <p style="margin-top:20px"><a class="btn" href="#inicio">Volver al inicio</a></p></div>`}
+function vNF(){setTitle('Página no encontrada');M.innerHTML=`<div class="wrap band"><div class="state"><h1 style="font-size:32px">No encontramos esta página</h1><p style="margin-inline:auto">Puede que el enlace esté incompleto.</p><a class="btn" href="#inicio">Ir al inicio</a></div></div>`}
+
+/* ---------- Router ---------- */
+function go(r){if(location.hash==='#'+r)route();else location.hash=r}
+function route(){
+ const h=(location.hash||'#inicio').slice(1)||'inicio';closeDlgSilent();
+ if(h==='inicio')vHome();else if(h==='explorar')vResults();else if(h.startsWith('categoria-'))vCat(h.slice(10));
+ else if(h.startsWith('perfil-'))vProfile(h.slice(7));else if(h==='reserva')vBook();else if(h==='confirmacion')vDone();
+ else if(h==='seguimiento')vFeed();else if(h==='portal-apoderado')vPortalApo();else if(h==='portal-estudiante')vPortalEst();else if(h==='portal-profesor')vPortalProf();else if(h==='verificacion')vVer();else if(h==='ayuda')vHelp();else if(h==='condiciones')vCond();else if(h==='guia-fotos')vGuide();else vNF();
+ navCur(h);focusTop();
+}
+function closeDlgSilent(){const d=$('#dlg');if(d.open){try{d.close()}catch(e){d.removeAttribute('open')}}}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-gocat]');if(g){S.cat=g.dataset.gocat;S.q='';S.mod='';S.day='';S.vfull=false;save()}
+ const sb=e.target.closest('[data-sub]');if(sb){S.cat=sb.dataset.c;S.q=sb.dataset.sub;S.mod='';S.day='';save();go('explorar');return}
+ const sq=e.target.closest('[data-sq]');if(sq){S.q=sq.dataset.sq;S.cat='';S.mod='';S.day='';S.vfull=false;save();go('explorar');return}
+ const f=e.target.closest('[data-f]');if(f){const k=f.dataset.f;if(k==='vfull')S.vfull=!S.vfull;else S[k]=S[k]===f.dataset.v?'':f.dataset.v;if(k==='cat'&&detectCat(S.q)!==S.cat&&detectCat(S.q))S.q='';save();
+  f.parentElement.querySelectorAll('[data-f="'+k+'"]').forEach(x=>x.setAttribute('aria-pressed',k==='vfull'?S.vfull:S[k]===x.dataset.v));f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');loadRes();return}
+ const u=e.target.closest('[data-unset]');if(u){const k=u.dataset.unset;S[k]=k==='vfull'?false:'';save();vResults();return}
+ const fb=e.target.closest('[data-fb]');if(fb){S.fb=fb.dataset.fb;save();vFeed();M.querySelector('[data-fb="'+S.fb+'"]').focus();return}
+ const fm=e.target.closest('[data-fbm]');if(fm){S.fbm=fm.dataset.fbm;save();vFeed();M.querySelector('[data-fbm="'+S.fbm+'"]').focus();return}
+ const al=e.target.closest('[data-alert]');if(al){alertDlg();return}
+ const hp=e.target.closest('[data-help]');if(hp){dlg('Necesito ayuda',`<p>Esto llega al equipo de Paralelepípedo y a tu apoderado, no a tu profesor. Revisamos lo que pasó y lo conversamos con tu apoderado.</p><p><button class="btn red" type="button" data-close>Reportar algo que me incomodó</button></p><p><button class="btn sec" type="button" data-close>Tengo un problema con una clase</button></p><p class="small">Si estás en peligro, llama al 133 o al 147.</p>`);return}
+ const pl=e.target.closest('[data-play]');if(pl){dlg('Grabación',`<div class="rec">${esc(pl.dataset.play)}<br>Imagen del profesor y pantalla compartida<span>Visto por: Paula · no descargable</span></div><p class="small muted">Prototipo: aquí se reproduce el video.</p>`);return}
+ const rp=e.target.closest('[data-rep]');if(rp){$('#repmsg').textContent='Prototipo: aquí se abre el formulario de reporte de '+rp.dataset.rep.toLowerCase()+'. No se envía nada.';return}
+ const v=e.target.closest('[data-ver]');if(v){verDlg(T.find(t=>t.id===v.dataset.ver));return}
+ const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);el.tabIndex=-1;el.scrollIntoView();el.focus({preventScroll:true});return}
+ if(e.target.closest('[data-close]')){const a=e.target.closest('a[href]');if(a){closeDlgSilent()}else closeDlg()}
+});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-cmp]');if(!c)return;const id=c.dataset.cmp;
+ if(c.checked){if(S.cmp.length>=3){c.checked=false;$('#live').textContent='Puedes comparar hasta 3 profesores.';const tr=$('#tray .tray span');if(tr)tr.innerHTML='Máximo 3. Quita uno para sumar otro.';return}S.cmp.push(id)}else S.cmp=S.cmp.filter(x=>x!==id);save();drawTray()});
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))closeDlg()});
+$('#dlg').addEventListener('close',()=>{lastF&&lastF.focus&&lastF.focus()});
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(M,{childList:true,subtree:true});
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
